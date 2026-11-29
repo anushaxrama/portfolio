@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "audit:case-studies": "node scripts/audit-case-study-export.mjs"
   },
   "dependencies": {
     "@radix-ui/react-popover": "^1.1.15",

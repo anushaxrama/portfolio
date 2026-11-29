@@ -34,9 +34,9 @@ describe('Shared ombré reading callouts', () => {
     ['ToniPR', ToniCaseStudy, ['.toni-thesis-band', '.toni-edge-strip', '.toni-format-strip', '.toni-collaboration-takeaway']],
     ['Nexus', NexusCaseStudy, ['.refined-note']],
     ['NeuraNote', NeuraCaseStudy, ['.neura-problem', '.neura-note-block']],
-    ['FlowOps', FlowOpsCaseStudy, ['.flowops-problem', '.flowops-note-block', '.study-callout']],
+    ['FlowOps', FlowOpsCaseStudy, ['.refined-note']],
     ['HABITat', HabitatCaseStudy, ['.study-callout']],
-    ['Spotify', SpotifyCaseStudy, ['.study-callout']],
+    ['Spotify', SpotifyCaseStudy, ['.refined-note']],
   ] as const)('includes %s editorial callouts without recoloring product evidence', (_name, Page, selectors) => {
     const { container } = render(<Page />)
     for (const selector of selectors) {

@@ -58,7 +58,7 @@ export default function ToniProductSlideshow() {
         </div>
         <figcaption>
           <div className="toni-product-slide-copy" aria-live="polite" aria-atomic="true">
-            <h4>{slide.title}</h4>
+            <h3>{slide.title}</h3>
             <p>{slide.detail}</p>
             <a href={slide.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${slide.alt}`}>Open full image <span aria-hidden="true">↗</span></a>
           </div>

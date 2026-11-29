@@ -95,67 +95,13 @@ export const PRESENTATION_PROJECTS: PresentationProject[] = [
         caseStudySection: '02 · Research',
         title: 'The problem was trust, not speed',
         summary:
-          'The main issue was that people didn’t feel confident relying on a single AI answer, especially for more complex questions. Because of that, they often double-checked across different tools to be sure. I surveyed about **48 students** and ran a few usability sessions, and what stood out was how unsure people felt about the answers, not how they used the tools.',
+          'The main issue was that people didn’t feel confident relying on a single AI answer, especially for more complex questions. Because of that, they often double-checked across different tools to be sure. The research involved **48 students**, and what stood out was how unsure people felt about the answers, not how they used the tools.',
         bullets: [
           '**What we saw:** Students were switching between **ChatGPT**, **Claude**, and other tools to compare answers.',
           '**What that meant:** The problem wasn’t access to information, it was having to figure out which answer to trust.',
           '**Design direction:** Instead of showing multiple outputs, the goal became to provide one clear answer that users can rely on and act on.',
         ],
-        visuals: [
-          {
-            kind: 'chart',
-            title: 'What the research pointed to',
-            caption: 'Qualitative synthesis from the 48-student survey and usability sessions',
-            scaleLabel: 'Relative signal strength',
-            maxValue: 5,
-            series: [
-              {
-                id: 'pain-points',
-                label: 'Main pain points',
-                description: 'This view summarizes which issues showed up most strongly in the research.',
-                data: [
-                  {
-                    label: 'Trust in one answer',
-                    value: 5,
-                    note: 'The strongest issue was confidence, especially on more complex questions.',
-                  },
-                  {
-                    label: 'Need to verify',
-                    value: 4,
-                    note: 'People often felt they still had to confirm the answer themselves.',
-                  },
-                  {
-                    label: 'Speed of response',
-                    value: 2,
-                    note: 'Speed mattered, but it was not the main reason people kept switching tools.',
-                  },
-                ],
-              },
-              {
-                id: 'behaviors',
-                label: 'Observed behaviors',
-                description: 'This view shows the behaviors that followed when people did not trust a single output.',
-                data: [
-                  {
-                    label: 'Compare across tools',
-                    value: 5,
-                    note: 'Users regularly moved between ChatGPT, Claude, and other sources to compare answers.',
-                  },
-                  {
-                    label: 'Re-check before acting',
-                    value: 4,
-                    note: 'People slowed down and spent extra effort validating what they saw.',
-                  },
-                  {
-                    label: 'Use first answer directly',
-                    value: 1,
-                    note: 'This was uncommon when the question felt important or high stakes.',
-                  },
-                ],
-              },
-            ],
-          },
-        ],
+        visuals: [],
         bridgeHeading: 'Why this matters',
         internshipBridge:
           'When people don’t feel confident in an answer, they slow down and start doing extra work to verify it. That friction adds up quickly. In products where decisions matter, like financial tools, that kind of doubt can make people leave.',
@@ -223,16 +169,16 @@ export const PRESENTATION_PROJECTS: PresentationProject[] = [
       },
       {
         caseStudySection: '07 · Impact',
-        title: 'Impact',
+        title: 'Delivered work and evaluation',
         summary:
-          'In testing, people felt **more confident** in the answers and were **less likely to cross-check** across other tools. On the product side, we saw improvements in **onboarding and overall engagement**, along with strong positive feedback.',
+          'The internship produced interaction designs and working prototypes for the question, model-selection, and history flows. The available evidence establishes the design contribution; it does not establish growth or improved answer accuracy.',
         bullets: [
-          '**Results:** Sign-ups **increased by 40%** over three months. Onboarding became **2× faster** after the redesign.',
-          '**User signal:** **85% positive usability feedback**. **10,000+ active users** on the shipped experience.',
+          '**Delivered:** Interface flows and implementation references that make question entry, model context, and saved conversations easier to inspect.',
+          '**Next evaluation:** Check whether participants can identify the selected models, recover a previous conversation, and recognize when an answer needs independent verification.',
         ],
         visuals: [],
         internshipBridge:
-          'I focus on connecting design decisions to real outcomes. It’s not just about improving the experience, but showing how those changes impact user behavior and product metrics.',
+          'I separate the work delivered from outcomes that need measurement. Model selection and agreement between models do not establish that an answer is correct.',
       },
       {
         caseStudySection: '08 · Reflection',
@@ -354,12 +300,12 @@ export const PRESENTATION_PROJECTS: PresentationProject[] = [
       },
       {
         caseStudySection: '06 · Impact',
-        title: 'Projected impact',
+        title: 'What to evaluate next',
         summary:
-          'NeuraNote is a concept, but the expected impact is grounded in **learning science** and what we saw in testing.',
+          'NeuraNote is a concept informed by research and usability sessions. Its learning benefits remain hypotheses to evaluate over time.',
         bullets: [
-          '**What we expect:** Around a **40% reduction in review time** by spacing content more effectively. **Faster recall** when using concept maps compared to traditional linear notes. Most testers said they **would switch** from their current note-taking tools.',
-          '**What this shows:** The approach has strong potential to **improve how students study**, not just how they organize information.',
+          '**Next usability check:** Ask new participants to create a note, predict what concept extraction will do, find a related idea, and recover from an unclear result.',
+          '**Longer-term check:** Compare recall after a delay and observe repeat use before making claims about learning or time saved.',
           '**Key takeaway:** AI should support how people think, not replace it. The goal is to help students engage with the material, not automate learning away.',
         ],
         visuals: [],
@@ -394,7 +340,7 @@ export const PRESENTATION_PROJECTS: PresentationProject[] = [
         caseStudySection: '01 · Problem',
         title: 'The problem',
         summary:
-          'I designed FlowOps because a lot of internal tools make simple tasks feel more complicated than they should. Requests were spread across **email, Slack, and spreadsheets**, so it was hard to track what was going on and who was responsible.',
+          'I designed FlowOps because a lot of internal tools make simple tasks feel more complicated than they should. The concept assumes requests are spread across **email, Slack, and spreadsheets**, creating an ownership and tracking problem to design for.',
         bullets: [
           '**What that caused:** Confusion around ownership, delays in getting things done, and issues being noticed too late.',
           '**Who it affected:** Requesters, agents, and managers were all involved in the same request, but each person needed a different view.',
@@ -448,12 +394,12 @@ export const PRESENTATION_PROJECTS: PresentationProject[] = [
       },
       {
         caseStudySection: '05 · Testing',
-        title: 'What testing changed',
+        title: 'Designing for handoffs and recovery',
         summary:
-          'Some steps still felt unclear, especially when a request changed hands. Requesters didn’t always understand what was happening or why.',
+          'I reviewed the proposed flow at ownership changes, where missing context can prevent the next person from acting. These are scenario-based design decisions, not findings from a documented customer study.',
         bullets: [
           '**What I changed:** I made rejection reasons required so there was always clear feedback, simplified the wording, and improved progress indicators so status was easier to scan.',
-          '**The result:** The flow was easier to follow, ownership changes felt clearer, and users understood what was happening without needing to ask.',
+          '**Next evaluation:** Ask people in each role to complete a request, handle a clarification, and identify who acts next. Observe incorrect handoffs and stalled requests before claiming improvement.',
         ],
         visuals: [],
         internshipBridge: '',

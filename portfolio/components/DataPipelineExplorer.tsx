@@ -47,7 +47,7 @@ export default function DataPipelineExplorer({ slug, name, steps }: { slug: Data
     <StudyEvidenceSwitcher label={`Explore the ${name} data pipeline`} labels={steps}>
       {steps.map((step, index) => <section className="data-pipeline-stage" key={step}>
         <div className="data-pipeline-map" aria-hidden="true">{steps.map((_, position) => <span key={position} className={position === index ? 'is-current' : position < index ? 'is-upstream' : ''}>{String(position + 1).padStart(2, '0')}</span>)}</div>
-        <div className="data-pipeline-stage-copy"><span className="study-eyebrow">Data path / step {String(index + 1).padStart(2, '0')}</span><h4>{step}</h4><p>{notes[slug][index]}</p></div>
+        <div className="data-pipeline-stage-copy"><span className="study-eyebrow">Data path / step {String(index + 1).padStart(2, '0')}</span><h3>{step}</h3><p>{notes[slug][index]}</p></div>
         <div className="data-pipeline-handoff"><span><small>From</small>{steps[index - 1] ?? 'Source records'}</span><span aria-hidden="true">→</span><span><small>To</small>{steps[index + 1] ?? 'Analytical interface'}</span></div>
       </section>)}
     </StudyEvidenceSwitcher>

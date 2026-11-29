@@ -200,7 +200,7 @@ export default function KrokosCaseStudy() {
           <p>The redesign is live on Krokos Bio’s existing Squarespace site. The homepage and Press page share the refreshed visual language, while established content, contact, and newsletter destinations remain part of the experience.</p>
         </div>
         <div className="krokos-live-links"><a href="https://krokos.bio/" target="_blank" rel="noreferrer">Explore the live website <span aria-hidden="true">↗</span></a><a href="https://krokos.bio/press" target="_blank" rel="noreferrer">View the Press page <span aria-hidden="true">↗</span></a></div>
-        <p className="krokos-measurement-note">The outcome shown here is the shipped website. Contact engagement and newsletter completion would be useful next measures; no conversion lift is claimed.</p>
+        <p className="krokos-measurement-note">The outcome shown here is the shipped website. Before measuring conversion, check whether a new visitor can explain the plant-cell approach and find a relevant contact or Press story. Then inspect contact engagement and newsletter completion against a baseline; no conversion lift is claimed.</p>
       </section>
     </main>
   )

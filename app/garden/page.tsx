@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
 
 export default function GardenPage() {
-  redirect('/#work')
+  redirect('/#projects')
 }

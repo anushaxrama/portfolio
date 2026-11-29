@@ -91,7 +91,7 @@
     14px/1.6 ui-monospace,
     monospace;
 }
-.trace-case-model-detail h4 {
+.trace-case-model-detail :is(h3, h4) {
   font-size: 23px;
 }
 .trace-case-model-detail blockquote {
@@ -304,7 +304,7 @@
   .trace-case-model-detail {
     padding: 22px;
   }
-  .trace-case-model-detail h4 {
+  .trace-case-model-detail :is(h3, h4) {
     font-size: 21px;
   }
   .trace-case-model-detail blockquote {

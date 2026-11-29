@@ -10,7 +10,7 @@
 /* A steady canvas contains each complete screenshot at its own aspect ratio. */
 .case-study-experience .toni-product-slide-stage img { position: absolute; inset: 24px; display: block; width: calc(100% - 48px); height: calc(100% - 48px); max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; }
 .case-study-experience .toni-product-slide > figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 28px; padding: 24px 28px; }
-.case-study-experience .toni-product-slide-copy h4 { margin: 0; color: var(--foreground); font: 600 21px/1.4 'DM Sans', sans-serif; }
+.case-study-experience .toni-product-slide-copy :is(h3, h4) { margin: 0; color: var(--foreground); font: 600 21px/1.4 'DM Sans', sans-serif; }
 .case-study-experience .toni-product-slide-copy p { max-width: 64ch; margin: 10px 0 0; color: var(--muted-foreground); font: 400 15px/1.7 'DM Sans', sans-serif; }
 .case-study-experience .toni-product-slide-copy a { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--foreground); font: 500 14px/1.5 'DM Sans', sans-serif; text-decoration: underline; text-underline-offset: 4px; }
 .case-study-experience .toni-product-slide-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
@@ -24,6 +24,6 @@
   .case-study-experience .toni-product-slide-stage { aspect-ratio: 4 / 3; }
   .case-study-experience .toni-product-slide-stage img { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
   .case-study-experience .toni-product-slide > figcaption { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; }
-  .case-study-experience .toni-product-slide-copy h4 { font-size: 19px; }
+  .case-study-experience .toni-product-slide-copy :is(h3, h4) { font-size: 19px; }
   .case-study-experience .toni-product-slide-controls { justify-self: center; }
 }

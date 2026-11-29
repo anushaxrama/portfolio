@@ -198,13 +198,12 @@ export default function HabitatCaseStudy() {
           <article><span className="habitat-kicker">Delivered</span><h3>A connected mobile prototype</h3><p>Four core journeys, a safari visual direction, and an interactive Figma presentation.</p></article>
           <article><span className="habitat-kicker">Evidence</span><h3>Concept and usability feedback</h3><p>The prototype and participant feedback show the direction; they do not establish long-term retention.</p></article>
         </div>
-        <blockquote className="study-callout habitat-feedback"><p>“I actually want to open this app every day. The animals make me feel like I’m working toward something real, not just checking boxes.”</p><cite>Usability testing participant</cite></blockquote>
       </Section>
 
       <Section number="10" title="Reflection" id="habitat-reflection">
         <div className="habitat-reflection">
-          <div><h3>Connect the reward to the behavior.</h3><p>The habitat is most useful when it makes a completed habit meaningful. The tracking task still needs to stay clear and easy to reach.</p></div>
-          <div><h3>Test what happens after the first week.</h3><p>I would next test returning after missed days, different habit types, and whether the reward remains motivating over time.</p></div>
+          <div><h3>Connect the reward to the behavior.</h3><p>The collection should reinforce a completed habit, not become a second obligation. The tradeoff is novelty versus sustained motivation: tracking and recovery still need to work when the animal reward is no longer new.</p></div>
+          <div><h3>Test what happens after the first week.</h3><p>I would test returning after a missed day and completing different habit types. Check whether the routine is easy to resume and the reward remains meaningful, rather than treating a longer streak as proof of a healthier habit.</p></div>
         </div>
         <div className="habitat-team"><h3>The team</h3><p>Deepa Bhat · Anusha Ramachandran · Vaishnavi Chandrapati · Aaron Foronda</p></div>
       </Section>

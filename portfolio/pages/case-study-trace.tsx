@@ -89,7 +89,7 @@ function ModelExample() {
           <span className="trace-case-reference">
             {recordReference(item.kind, item.record.id)}
           </span>
-          <h4>{item.record.title}</h4>
+          <h3>{item.record.title}</h3>
           <blockquote>{body}</blockquote>
           <span className="trace-case-sample">
             Fictional sample record from the working app.
@@ -108,10 +108,10 @@ function ModelExample() {
 export default function TraceCaseStudy() {
   return (
     <main className="refined-story trace-case-story">
-      <section className="refined-chapter" id="trace-framing">
+      <section className="refined-chapter" id="trace-framing" aria-labelledby="trace-framing-heading">
         <div className="refined-heading">
           <p className="refined-kicker">01 / Product framing</p>
-          <h2>Keep the reasoning attached to the work.</h2>
+          <h2 id="trace-framing-heading">Keep the reasoning attached to the work.</h2>
           <p>
             A research note, an interpretation, and a product decision answer
             different questions. When they become disconnected, a polished
@@ -130,10 +130,10 @@ export default function TraceCaseStudy() {
         <p className="trace-case-scope-note">An independent product hypothesis for designers and researchers. I focused on linked records and recoverable editing; customer adoption and research-quality judgments remain outside this build.</p>
       </section>
 
-      <section className="refined-chapter" id="trace-process">
+      <section className="refined-chapter" id="trace-process" aria-labelledby="trace-process-heading">
         <div className="refined-heading">
           <p className="refined-kicker">02 / Structure before screens</p>
-          <h3>Define what each record means before designing a dashboard.</h3>
+          <h2 id="trace-process-heading">Define what each record means before designing a dashboard.</h2>
           <p>
             I began with the information model and its failure cases. An
             observation preserves what was heard or seen; an insight explains
@@ -189,10 +189,10 @@ export default function TraceCaseStudy() {
         </p>
       </section>
 
-      <section className="refined-chapter" id="trace-iteration">
+      <section className="refined-chapter" id="trace-iteration" aria-labelledby="trace-iteration-heading">
         <div className="refined-heading">
           <p className="refined-kicker">03 / Interface iteration</p>
-          <h3>Give the research a considered place to live.</h3>
+          <h2 id="trace-iteration-heading">Give the research a considered place to live.</h2>
           <p>
             The initial interface gave every note the same generic card
             treatment. In my interface review, source labels and actions needed
@@ -216,7 +216,7 @@ export default function TraceCaseStudy() {
         <div className="trace-case-decisions">
           <article>
             <span>Hierarchy</span>
-            <h4>Make the current task recognizable.</h4>
+            <h3>Make the current task recognizable.</h3>
             <p>
               Editorial headings identify the current view. The study context
               supports the work, while the darker navigation provides a clear
@@ -225,7 +225,7 @@ export default function TraceCaseStudy() {
           </article>
           <article>
             <span>Density</span>
-            <h4>Choose the right reading mode.</h4>
+            <h3>Choose the right reading mode.</h3>
             <p>
               Cards give each observation a readable hierarchy and keep its
               source close. The list aligns sources, connections, and dates for
@@ -234,7 +234,7 @@ export default function TraceCaseStudy() {
           </article>
           <article>
             <span>Visual system</span>
-            <h4>Let color carry context.</h4>
+            <h3>Let color carry context.</h3>
             <p>
               Ink navigation, warm paper surfaces, and terracotta actions
               establish the product identity. Topic colors repeat on labels and
@@ -250,10 +250,10 @@ export default function TraceCaseStudy() {
         </p>
       </section>
 
-      <section className="refined-chapter" id="trace-workflow">
+      <section className="refined-chapter" id="trace-workflow" aria-labelledby="trace-workflow-heading">
         <div className="refined-heading">
           <p className="refined-kicker">04 / The complete workflow</p>
-          <h3>Make synthesis deliberate, without making it cumbersome.</h3>
+          <h2 id="trace-workflow-heading">Make synthesis deliberate, without making it cumbersome.</h2>
           <p>
             A person can capture an observation with its source and tags, filter
             the library, and select several notes to create an insight. Those
@@ -268,7 +268,7 @@ export default function TraceCaseStudy() {
         />
         <div className="refined-two">
           <article>
-            <h4>A draft can be incomplete.</h4>
+            <h3>A draft can be incomplete.</h3>
             <p>
               Early synthesis should not require a polished conclusion. A draft
               can be saved without sources, but marking an insight ready
@@ -277,7 +277,7 @@ export default function TraceCaseStudy() {
             </p>
           </article>
           <article>
-            <h4>Ready is a review state, not a truth score.</h4>
+            <h3>Ready is a review state, not a truth score.</h3>
             <p>
               The app checks that evidence is attached. It does not decide
               whether the interpretation is sound, whether the study is
@@ -297,10 +297,10 @@ export default function TraceCaseStudy() {
         </div>
       </section>
 
-      <section className="refined-chapter" id="trace-review">
+      <section className="refined-chapter" id="trace-review" aria-labelledby="trace-review-heading">
         <div className="refined-heading">
           <p className="refined-kicker">05 / A decision can become stale</p>
-          <h3>Changing a source should reopen the question.</h3>
+          <h2 id="trace-review-heading">Changing a source should reopen the question.</h2>
           <p>
             A decision stores when its evidence was last reviewed. If a linked
             observation, insight, or the decision itself changes afterward, the
@@ -315,7 +315,7 @@ export default function TraceCaseStudy() {
         />
         <div className="refined-two">
           <article>
-            <h4>Preserve context while inspecting.</h4>
+            <h3>Preserve context while inspecting.</h3>
             <p>
               The side panel keeps the library visible behind the record. Source
               links lead from a decision to an insight to its original
@@ -324,7 +324,7 @@ export default function TraceCaseStudy() {
             </p>
           </article>
           <article>
-            <h4>Make removal a graph change.</h4>
+            <h3>Make removal a graph change.</h3>
             <p>
               Deleting evidence updates dependent links. If an insight loses its
               final observation, it returns to draft. A decision without
@@ -341,10 +341,10 @@ export default function TraceCaseStudy() {
         </p>
       </section>
 
-      <section className="refined-chapter" id="engineering">
+      <section className="refined-chapter" id="engineering" aria-labelledby="engineering-heading">
         <div className="refined-heading">
           <p className="refined-kicker">06 / Engineering decisions</p>
-          <h3>Keep data integrity outside the React view.</h3>
+          <h2 id="engineering-heading">Keep data integrity outside the React view.</h2>
           <p>
             The domain layer owns validation, acceptance rules, dependency
             cleanup, and review flags. React handles interaction and
@@ -373,7 +373,7 @@ export default function TraceCaseStudy() {
         </div>
         <div className="trace-case-engineering">
           <article>
-            <h4>Local storage as an intentional boundary</h4>
+            <h3>Local storage as an intentional boundary</h3>
             <p>
               A visitor can try real editing immediately without creating an
               account. IndexedDB saves structured records in the current
@@ -382,7 +382,7 @@ export default function TraceCaseStudy() {
             </p>
           </article>
           <article>
-            <h4>Validate imports before replacement</h4>
+            <h3>Validate imports before replacement</h3>
             <p>
               An imported file is treated as unknown data. The app checks the
               schema version, record limits, dates, IDs, allowed statuses, and
@@ -391,7 +391,7 @@ export default function TraceCaseStudy() {
             </p>
           </article>
           <article>
-            <h4>Keep a failed save visible</h4>
+            <h3>Keep a failed save visible</h3>
             <p>
               The UI distinguishes saving, saved, and failed states. If storage
               fails, the current work stays on screen with retry and export
@@ -400,7 +400,7 @@ export default function TraceCaseStudy() {
             </p>
           </article>
           <article>
-            <h4>Use native behavior where it helps</h4>
+            <h3>Use native behavior where it helps</h3>
             <p>
               Native dialogs provide keyboard focus handling and Escape
               behavior. Labeled controls, visible focus states, a study-scoped
@@ -417,7 +417,7 @@ export default function TraceCaseStudy() {
           />
           <div>
             <p className="refined-kicker">Responsive design</p>
-            <h4>Reflow the task, not just the sidebar.</h4>
+            <h3>Reflow the task, not just the sidebar.</h3>
             <p>
               On small screens, source and connection information move below the
               observation. Filters wrap into separate rows, navigation opens on
@@ -448,10 +448,10 @@ export default function TraceCaseStudy() {
         </p>
       </section>
 
-      <section className="refined-chapter" id="trace-validation">
+      <section className="refined-chapter" id="trace-validation" aria-labelledby="trace-validation-heading">
         <div className="refined-heading">
           <p className="refined-kicker">07 / Verification &amp; next steps</p>
-          <h3>Check the whole task, including the ways it can fail.</h3>
+          <h2 id="trace-validation-heading">Check the whole task, including the ways it can fail.</h2>
           <p>
             I verified the implemented workflow through automated checks and
             browser use. The important question was whether relationships and
@@ -525,7 +525,7 @@ export default function TraceCaseStudy() {
         </div>
         <div className="refined-two">
           <article>
-            <h4>Next product validation</h4>
+            <h3>Next product validation</h3>
             <p>
               Observe designers completing a synthesis task with their own
               notes. Check whether they understand the three record types, can
@@ -535,7 +535,7 @@ export default function TraceCaseStudy() {
             </p>
           </article>
           <article>
-            <h4>Next engineering boundary</h4>
+            <h3>Next engineering boundary</h3>
             <p>
               A shared service would need authentication, authorization,
               server-side validation, a database, and a strategy for conflicting

@@ -620,10 +620,10 @@ export default function CrusoeCaseStudy() {
         <section className="crusoe-clean-section crusoe-he-section" aria-labelledby="crusoe-he-outcome-title">
           <div className="crusoe-clean-heading">
             <span>05 · Outcome &amp; next steps</span>
-            <div><h3 id="crusoe-he-outcome-title">The evaluation became work the team could act on.</h3><p>Nine improvements shipped across the evaluation. My contribution included the prioritized findings, design recommendations, Jira scope, implementation support, and QA. The proposed frames in this story show additional design exploration; they are not all presented as shipped screens.</p></div>
+            <div><h3 id="crusoe-he-outcome-title">The evaluation became work the team could act on.</h3><p>The evaluation produced prioritized recommendations and scoped engineering work. My contribution included the prioritized findings, design recommendations, Jira scope, implementation support, and QA. The proposed frames in this story show additional design exploration; they are not all presented as shipped screens.</p></div>
           </div>
           <dl className="crusoe-story-context crusoe-story-deliverables" aria-label="Heuristic evaluation outcomes">
-            <div><dt>Shipped</dt><dd>Nine improvements across the three evaluated Console journeys</dd></div>
+            <div><dt>Delivery</dt><dd>Prioritized findings and scoped recommendations across three Console journeys</dd></div>
             <div><dt>My contribution</dt><dd>Prioritized findings, design recommendations, Jira tickets, and implementation review with engineering</dd></div>
             <div><dt>Additional exploration</dt><dd>Proposed design frames are labeled separately from the shipped improvements</dd></div>
           </dl>
@@ -641,7 +641,7 @@ export default function CrusoeCaseStudy() {
         <p>Crusoe · Product Design Internship</p>
         <h2>Thanks for taking a look.</h2>
         <div>
-          <Link href="/#work">More work</Link>
+          <Link href="/#all-work">More work</Link>
           <a href="mailto:anusharama100@gmail.com">Get in touch</a>
         </div>
       </footer>

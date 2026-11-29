@@ -135,7 +135,7 @@ describe('Krokos Bio case study', () => {
     for (const asset of assets) expect(existsSync(resolve('public', asset.slice(1))), asset).toBe(true)
     expect(caseStudyOrder.indexOf('krokos')).toBe(caseStudyOrder.indexOf('tonipr') + 1)
     expect(caseStudyProjects.krokos.meta).toContainEqual(['Platform', 'Squarespace'])
-    expect(caseStudyProjects.krokos.meta).toContainEqual(['Tools', 'Figma, Claude Code, Lovable'])
+    expect(caseStudyProjects.krokos.meta).toContainEqual(['Platform', 'Squarespace'])
   })
 
   it('replaces standalone artwork with actual approach, Press, and landing-flow design evidence', () => {

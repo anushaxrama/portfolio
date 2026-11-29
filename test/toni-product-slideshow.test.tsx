@@ -24,7 +24,7 @@ describe('ToniPR manual product slideshow', () => {
       fireEvent.click(within(chooser).getByRole('button', { name: `Show ToniPR ${slide.label.toLowerCase()} screen` }))
       expect(within(slideshow).getByRole('img')).toHaveAttribute('src', slide.src)
       expect(within(slideshow).getByRole('img')).toHaveAccessibleName(slide.alt)
-      expect(within(slideshow).getByRole('heading', { level: 4 })).toHaveTextContent(slide.title)
+      expect(within(slideshow).getByRole('heading', { level: 3 })).toHaveTextContent(slide.title)
       expect(within(slideshow).getByText(slide.detail)).toBeInTheDocument()
       expect(within(slideshow).getByRole('link')).toHaveAttribute('href', slide.src)
       expect(within(slideshow).getByRole('link')).toHaveAttribute('target', '_blank')

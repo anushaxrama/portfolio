@@ -1,18 +1,5 @@
 import type { Metadata } from 'next'
-import { DM_Sans, Fraunces } from 'next/font/google'
 import Script from 'next/script'
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-lc-sans',
-  display: 'swap',
-})
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-lc-serif',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'Anusha Ramachandran: LendingClub Interview Deck',
@@ -27,7 +14,7 @@ export default function LendingClubPresentationLayout({
 }) {
   return (
     <div
-      className={`${dmSans.variable} ${fraunces.variable} min-h-screen bg-[#F8FAFC] text-[#1E293B] antialiased`}
+      className="min-h-screen bg-[#F8FAFC] text-[#1E293B] antialiased"
     >
       <Script id="lc-reset-scroll" strategy="beforeInteractive">
         {`(() => {

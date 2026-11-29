@@ -1,5 +1,7 @@
 "use client"
 
+import StudyEvidenceSwitcher from './StudyEvidenceSwitcher'
+
 type Step = { label: string; kind?: 'entry' | 'action' | 'config' | 'success' }
 type Journey = { title: string; steps: Step[]; choices?: string[]; focus?: string }
 
@@ -44,15 +46,13 @@ const keyWorkflows: Journey[] = [
   ], focus: 'Visual escalation before breach; dashboard surfaces at-risk items without manual checks.' },
 ]
 
-export default function FlowOpsFlows({ type }: { type: 'roles' | 'workflows' }) {
+export default function FlowOpsFlows({ type, selectable = false }: { type: 'roles' | 'workflows'; selectable?: boolean }) {
   const journeys = type === 'roles' ? roleJourneys : keyWorkflows
-  return (
-    <div className="flowops-flow-stack">
-      {journeys.map((journey, index) => (
+  const panels = journeys.map((journey, index) => (
         <section className="flowops-journey" aria-label={journey.title} key={journey.title}>
           <header>
             <span>{type === 'roles' ? 'Role' : 'Flow'} {String(index + 1).padStart(2, '0')}</span>
-            <h4>{journey.title}</h4>
+            <h3>{journey.title}</h3>
           </header>
           <ol className="flowops-flow-path" aria-label={`${journey.title} steps`}>
             {journey.steps.map((step, stepIndex) => (
@@ -64,7 +64,7 @@ export default function FlowOpsFlows({ type }: { type: 'roles' | 'workflows' }) 
           </ol>
           {journey.choices && (
             <div className="flowops-flow-choices">
-              <p>Choose the appropriate decision</p>
+              <p>Decision branches</p>
               <ul aria-label="Approver decision options">
                 {journey.choices.map(choice => <li key={choice}>{choice}</li>)}
               </ul>
@@ -72,7 +72,10 @@ export default function FlowOpsFlows({ type }: { type: 'roles' | 'workflows' }) 
           )}
           {journey.focus && <p className="flowops-flow-focus"><strong>Design focus:</strong> {journey.focus}</p>}
         </section>
-      ))}
+      ))
+  return (
+    <div className="flowops-flow-stack">
+      {selectable ? <StudyEvidenceSwitcher label={type === 'roles' ? 'Choose a FlowOps role' : 'Choose a FlowOps workflow'} labels={journeys.map(journey => journey.title)}>{panels}</StudyEvidenceSwitcher> : panels}
       {type === 'roles' && (
         <div className="flowops-flow-legend" role="group" aria-label="Workflow color key">
           {(['Entry point', 'Action', 'Configuration', 'Success'] as const).map((label, index) => (

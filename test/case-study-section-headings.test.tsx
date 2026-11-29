@@ -18,10 +18,18 @@ beforeEach(() => vi.stubGlobal('IntersectionObserver', class { observe() {} unob
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 describe('Numbered case-study section headings', () => {
+  it.each([['Spotify', SpotifyCaseStudy], ['FlowOps', FlowOpsCaseStudy]] as const)('gives %s a coherent five-chapter h2 structure', (_name, Page) => {
+    const { container } = render(<Page />)
+    const chapters = [...container.querySelectorAll('.refined-chapter')]
+    expect(chapters).toHaveLength(5)
+    chapters.forEach((chapter, index) => {
+      expect(chapter.querySelector('.refined-kicker')).toHaveTextContent(String(index + 1).padStart(2, '0'))
+      expect(chapter.querySelector('.refined-heading h2')).toHaveAttribute('id', chapter.getAttribute('aria-labelledby'))
+    })
+  })
+
   it.each([
-    ['Spotify', SpotifyCaseStudy, 12],
     ['Habitat', HabitatCaseStudy, 11],
-    ['FlowOps', FlowOpsCaseStudy, 12],
   ] as const)('keeps every %s number immediately above its title in the shared layout shell', (_name, Page, count) => {
     const { container } = render(<Page />)
     const sections = [...container.querySelectorAll('.legacy-case-section')].filter(section => section.querySelector('.legacy-section-number'))

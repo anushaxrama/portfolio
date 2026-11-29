@@ -10,7 +10,7 @@ describe('Concise Nexus case study', () => {
     const { container } = render(<NexusCaseStudy />)
     expect(container.querySelectorAll('.refined-chapter')).toHaveLength(3)
     expect(container.querySelectorAll('.study-reasoning-explorer article')).toHaveLength(3)
-    expect(screen.getByText('48 survey respondents')).toBeInTheDocument()
+    expect(screen.getByText('48 students')).toBeInTheDocument()
     expect(container).toHaveTextContent('Agreement between models is not proof of correctness')
     expect(container).not.toHaveTextContent(/40%|85%|10,000|10k|2x/)
   })
@@ -23,7 +23,7 @@ describe('Concise Nexus case study', () => {
   })
   it('preserves the shared introduction and a working next-project destination', () => {
     const { container } = render(<CaseStudyExperience slug="nexus"><NexusCaseStudy /></CaseStudyExperience>)
-    expect(container.querySelector('.study-meta')).toHaveTextContent('48 survey respondents')
+    expect(container.querySelector('.study-meta')).toHaveTextContent('48 students')
     expect(container.querySelector('.study-project-actions')).toBeNull()
     expect(container.querySelector('.study-next')).toHaveAttribute('href', '/case-study/neuranote')
   })

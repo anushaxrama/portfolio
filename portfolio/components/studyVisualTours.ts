@@ -18,12 +18,12 @@ export const studyVisualTours: Partial<Record<CaseStudySlug, readonly TourScreen
     { label: 'Return to review', src: '/neuranote/neuranote-6.png', alt: 'NeuraNote active review interface', title: 'Make returning an active task.', note: 'Recall prompts provide a next step beyond rereading. The design proposes a review habit; learning gains are not measured.' },
   ],
   habitat: [
-    { label: 'The experience', src: '/habitat/habitat-hero.png', alt: 'HABITat habit tracking mobile app concept', title: 'Connect small habits with a growing habitat.', note: 'A playful reward system gives routine tracking a personal, encouraging direction.' },
+    { label: 'The experience', src: '/habitat/habitat-hero.png', alt: 'HABITat habit tracking mobile app concept', title: 'Connect small habits with a growing habitat.', note: 'The safari-themed mockups explore a playful reward system for the HABITat concept.' },
     { label: 'Today’s habits', src: '/habitat/home-screen.jpeg', alt: 'HABITat home screen with a calendar and habit streaks', title: 'Bring the next action and progress together.', note: 'The daily overview keeps the calendar, individual habits, and shared routines in one place.' },
     { label: 'Shared progress', src: '/habitat/shared-habits.jpeg', alt: 'HABITat shared routine with two people’s streaks and a reminder', title: 'Make the reminder feel connected to a person.', note: 'Each person’s progress sits beside the reminder, giving the social action a clear purpose.' },
   ],
   flowops: [
-    { label: 'Scan requests', src: '/landing/project-flowops.png', alt: 'FlowOps request dashboard', title: 'See where work stands.', note: 'Status, priority, and SLA indicators support a quick scan before opening an individual request.' },
+    { label: 'Scan requests', src: '/landing/project-flowops.png', alt: 'FlowOps request dashboard', title: 'See where work stands.', note: 'Status, priority, and service deadlines support a quick scan before opening an individual request.' },
     { label: 'Inspect a request', src: '/flowops2.png', alt: 'FlowOps request detail view with timeline and actions', title: 'Keep the handoff beside the work.', note: 'The request detail brings the timeline and available actions into the same context.' },
     { label: 'Triage the queue', src: '/flowops3.png', alt: 'FlowOps agent triage queue', title: 'Give the agent a role-specific view.', note: 'A priority-sorted queue supports the next operational decision without repeating the requester’s view.' },
   ],

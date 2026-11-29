@@ -6,8 +6,8 @@
 .case-study-experience .refined-heading h3 { font-size: clamp(27px, 2.7vw, 38px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 20px; font-weight: 600; }
 .case-study-experience .refined-story p { font-size: 20px; line-height: 1.75; margin: 0 0 20px; max-width: 78ch; color: #56505c; }
 .refined-story .refined-kicker { font-size: 16px; color: #625772; margin-bottom: 14px; }
-.refined-story strong, .case-study-experience .refined-story h4 { color: #242027; }
-.case-study-experience .refined-story h4 { font-size: 22px; line-height: 1.35; font-weight: 700; margin: 0 0 12px; }
+.refined-story strong, .case-study-experience .refined-story :is(h3, h4) { color: #242027; }
+.case-study-experience .refined-story :is(h3, h4) { font-size: 22px; line-height: 1.35; font-weight: 700; margin: 0 0 12px; }
 .refined-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 26px 0; margin: 28px 0 0; border-block: 1px solid #dedbe2; }
 .refined-facts dt { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
 .refined-facts dd { font-size: 18px; line-height: 1.7; margin: 0; color: #56505c; }
@@ -21,7 +21,7 @@
 .refined-split .refined-figure { margin: 0; }
 .refined-decisions { display: grid; gap: 26px; }
 .refined-decisions span { font-size: 15px; color: #796594; }
-.refined-decisions h4 { margin-top: 8px; }
+.refined-decisions :is(h3, h4) { margin-top: 8px; }
 .refined-two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 32px; }
 .refined-note { border-left: 3px solid #a146e7; background: linear-gradient(110deg, #f3e7ff, #ffe7f5 55%, #fff0dc); padding: 26px 30px; margin: 32px 0; }
 .refined-note strong { font-size: 18px; }

@@ -32,7 +32,7 @@ export default function CrusoeDecisionExplorer({ decisions }: { decisions: Cruso
     <section className="crusoe-decision-explorer" aria-labelledby="crusoe-decision-explorer-title">
       <header className="crusoe-decision-heading">
         <span>Inside the decisions</span>
-        <h4 id="crusoe-decision-explorer-title">Explore the reasoning, not just the final screens.</h4>
+        <h4 id="crusoe-decision-explorer-title">Inspect how each design decision developed.</h4>
         <p>Choose a design decision, then step through its evidence. Each story connects what I found, what I changed, and the constraints behind the choice.</p>
       </header>
 
