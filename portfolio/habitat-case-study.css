@@ -140,3 +140,6 @@
 .case-study-experience .habitat-campus-context { margin-top: var(--habitat-block-gap); }
 .case-study-experience .habitat-campus-context > p { margin-top: 14px; }
 .case-study-experience .habitat-campus-context .habitat-priorities { margin-top: 24px; }
+
+.case-study-experience .habitat-process-tradeoffs { margin-top: var(--habitat-block-gap); }
+.case-study-experience .habitat-process-tradeoffs p { margin-top: 16px; }

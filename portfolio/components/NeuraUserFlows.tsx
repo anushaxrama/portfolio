@@ -89,7 +89,7 @@ export default function NeuraUserFlows() {
         </section>
       })}
     </div>
-    <div className="neura-note-block"><p>I mapped research insights to six user journeys, each designed to minimize friction while maximizing learning: capture quickly, see connections automatically, review effectively.</p></div>
+    <div className="neura-note-block"><p>Together, the six journeys connect quick capture, concept inspection, and active review in the same workspace.</p></div>
   </div>
 }
 

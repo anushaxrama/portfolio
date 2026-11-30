@@ -4,9 +4,9 @@ import FlowOpsCaseStudy from '@/portfolio/pages/case-study-flowops'
 
 afterEach(cleanup)
 describe('FlowOps workflow reasoning', () => {
-  it('distinguishes a five-chapter concept story from a documented customer study', () => {
+  it('distinguishes the concept process from a documented customer study', () => {
     const { container } = render(<FlowOpsCaseStudy />)
-    expect(container.querySelectorAll('.refined-chapter')).toHaveLength(5)
+    expect(screen.getByRole('img', {name:'FlowOps permission matrix comparing requester, approver, agent, and administrator actions'})).toHaveAttribute('src', '/flowops-permission-matrix.png')
     expect(container).toHaveTextContent('design assumptions, not findings from a documented customer study')
     expect(container).toHaveTextContent('does not establish shorter resolution times')
     expect(container).not.toHaveTextContent(/research revealed|interviewed|faster by|improved by/)

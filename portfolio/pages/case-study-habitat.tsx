@@ -164,6 +164,7 @@ export default function HabitatCaseStudy() {
             ['03', 'Keep the routine clear', 'Daily logging needed to feel manageable.', 'Bring the calendar, habits, and streaks into one overview.'],
           ].map(([number, title, insight, response]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{insight}</p><div><h4>Design response</h4><p>{response}</p></div></article>)}
         </div>
+        <div className="refined-two habitat-process-tradeoffs"><article><h3>Why a collection, not only a streak?</h3><p>The survey responses pointed toward rewards. A growing habitat gives completion a visible result beyond a number, but novelty can fade. Logging and resuming a habit still need to work when collecting an animal is no longer the main incentive.</p></article><article><h3>Why shared progress, not a leaderboard?</h3><p>The responses also asked for sharing with friends. Showing the people in a shared routine keeps accountability personal. A competitive ranking could add pressure without helping someone recover after missing a day.</p></article></div>
       </Section>
 
       <Section number="05" title="User Flows" id="habitat-journeys">
@@ -190,6 +191,7 @@ export default function HabitatCaseStudy() {
             <figcaption><h3>{screen.title}</h3><p>{screen.description}</p></figcaption>
           </figure>)}
         </div>
+        <div className="refined-two habitat-process-tradeoffs"><article><h3>What the earlier structure resolved</h3><p>The mid-fidelity screens separate account entry, the habit list, a calendar, and personal progress. This establishes where a routine is created and where it will be found again before the reward system becomes the visual focus.</p></article><article><h3>What the final direction adds</h3><p>The final overview connects the day, streaks, and shared habits. The profile gives collected animals a home. This is the design development visible in the artifacts; a new evaluation would need to test whether those connections are clear to UC Davis students.</p></article></div>
       </Section>
 
       <Section number="08" title="Solution" id="habitat-solution">

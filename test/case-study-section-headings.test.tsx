@@ -18,10 +18,10 @@ beforeEach(() => vi.stubGlobal('IntersectionObserver', class { observe() {} unob
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 describe('Numbered case-study section headings', () => {
-  it.each([['Spotify', SpotifyCaseStudy], ['FlowOps', FlowOpsCaseStudy]] as const)('gives %s a coherent five-chapter h2 structure', (_name, Page) => {
+  it.each([['Spotify', SpotifyCaseStudy], ['FlowOps', FlowOpsCaseStudy]] as const)('gives %s a coherent numbered process structure', (_name, Page) => {
     const { container } = render(<Page />)
     const chapters = [...container.querySelectorAll('.refined-chapter')]
-    expect(chapters).toHaveLength(5)
+    expect(chapters.map(chapter => chapter.id)).toContain(_name === 'Spotify' ? 'spotify-prototype-review' : 'flowops-permissions')
     chapters.forEach((chapter, index) => {
       expect(chapter.querySelector('.refined-kicker')).toHaveTextContent(String(index + 1).padStart(2, '0'))
       expect(chapter.querySelector('.refined-heading h2')).toHaveAttribute('id', chapter.getAttribute('aria-labelledby'))

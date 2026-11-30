@@ -7,7 +7,8 @@ afterEach(cleanup)
 describe('Spotify Threads concept evidence', () => {
   it('keeps research scope separate from outcome and illustrative interface numbers', () => {
     const { container } = render(<SpotifyCaseStudy />)
-    expect(container.querySelectorAll('.refined-chapter')).toHaveLength(5)
+    expect(screen.getByRole('group', {name:'Spotify Threads concept tradeoffs'})).toHaveTextContent('A listening-history timeline')
+    expect(container.querySelector('#spotify-prototype-review')).toHaveTextContent('When the connection is wrong')
     expect(container).toHaveTextContent('24 survey respondents, with supporting research recordings')
     expect(container).toHaveTextContent('Percentages and tracks in these mockups are illustrative')
     expect(container).not.toHaveTextContent(/validated the designs|users have lost their personal relationship|increased 40%/)

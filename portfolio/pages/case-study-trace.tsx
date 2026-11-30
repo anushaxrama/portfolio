@@ -128,6 +128,7 @@ export default function TraceCaseStudy() {
           </p>
         </div>
         <p className="trace-case-scope-note">An independent product hypothesis for designers and researchers. I focused on linked records and recoverable editing; customer adoption and research-quality judgments remain outside this build.</p>
+        <div className="study-review-grid"><article><h3>Start with one complete task</h3><p>Capture an observation, use it in an insight, and document a decision with an alternative. This establishes whether the core relationships are useful before adding more dashboard features.</p></article><article><h3>Design around a change</h3><p>A source can be edited or deleted after a decision is recorded. The product needs to expose that change and let the team reconsider the decision rather than silently preserve a stale conclusion.</p></article><article><h3>Keep the build boundary explicit</h3><p>The workspace demonstrates linked records, local persistence, import/export, and recovery. Shared accounts, real-time collaboration, and organization-wide access control are separate product and engineering work.</p></article></div>
       </section>
 
       <section className="refined-chapter" id="trace-process" aria-labelledby="trace-process-heading">

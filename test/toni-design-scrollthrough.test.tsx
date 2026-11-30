@@ -118,7 +118,7 @@ describe('ToniPR reader-controlled design preview', () => {
     expect(collaboration).toHaveTextContent('I owned visual and interaction design')
     expect(collaboration).toHaveTextContent('With the founder')
     expect(collaboration).toHaveTextContent('with engineering')
-    expect(container.querySelector('#interview-design')).toHaveTextContent('outside that demo')
+    expect(container.querySelector('#toni-interview-states')).toHaveTextContent('outside that demo')
     expect(collaboration).toHaveTextContent('analytics are not available')
     expect(container).not.toHaveTextContent(/42%|7.8%|74%|180\+/)
   })

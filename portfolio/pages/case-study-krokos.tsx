@@ -82,7 +82,7 @@ export function KrokosMobileLayouts() {
   return (
     <section className="crusoe-case-section krokos-section" id="krokos-mobile" aria-labelledby="krokos-mobile-title" data-study-title="Mobile layouts">
       <div className="krokos-section-heading" data-study-reveal>
-        <p className="krokos-kicker">04 / Mobile layouts</p>
+        <p className="krokos-kicker">05 / Mobile layouts</p>
         <h2 id="krokos-mobile-title">The same story, on a smaller screen.</h2>
         <p>Actual mobile captures of the published redesign—not scaled-down desktop screens.</p>
       </div>
@@ -123,9 +123,15 @@ export default function KrokosCaseStudy() {
         <p className="krokos-design-question"><span>The design question</span>How can a biotechnology website feel credible and precise without feeling cold or difficult to enter?</p>
       </section>
 
+      <section className="crusoe-case-section krokos-section" id="krokos-discovery" aria-labelledby="krokos-discovery-title" data-study-title="Discovery and content audit">
+        <div className="krokos-section-heading"><p className="krokos-kicker">02 / Discovery &amp; content audit</p><h2 id="krokos-discovery-title">Find the reading problem before changing the visual style.</h2><p>I reviewed the existing homepage as a sequence of questions a new visitor would bring. The task was to improve orientation while preserving the company’s scientific message, established destinations, and recognizable identity.</p></div>
+        <ol className="study-trace-list" aria-label="Krokos content audit and design implications"><li><h3>What is this company building?</h3><p>The opening needed to connect rare botanicals to plant-cell science before asking for a newsletter commitment. I moved the explanation and an Explore action into a more deliberate introduction.</p></li><li><h3>Why does the approach matter?</h3><p>The supply-chain problem gives the scientific mechanism a purpose. I placed the need before the approach, then used the saffron focus to make the platform concrete.</p></li><li><h3>Why should someone trust it?</h3><p>The team and independent coverage provide different kinds of context. I kept both reachable rather than treating visual polish as sufficient evidence of credibility.</p></li></ol>
+        <div className="refined-note"><strong>Research boundary</strong><p>This was a website and content review within the redesign brief. The before/after captures document the change in reading order and presentation; they do not establish the results of a visitor study or a conversion experiment.</p></div>
+      </section>
+
       <section className="crusoe-case-section krokos-section" id="krokos-story" aria-labelledby="krokos-story-title" data-study-title="Content and storytelling">
         <div className="krokos-section-heading" data-study-reveal>
-          <p className="krokos-kicker">02 / Content hierarchy</p>
+          <p className="krokos-kicker">03 / Content hierarchy</p>
           <h2 id="krokos-story-title">Give readers one question at a time.</h2>
           <p>Plant cell culture is unfamiliar to many visitors. I organized the page as a progression: establish the need, explain the mechanism, make the product concrete, then introduce the people and the next step.</p>
         </div>
@@ -159,7 +165,7 @@ export default function KrokosCaseStudy() {
 
       <section className="crusoe-case-section krokos-section" id="krokos-visual-system" aria-labelledby="krokos-visual-title" data-study-title="Visual design decisions">
         <div className="krokos-section-heading" data-study-reveal>
-          <p className="krokos-kicker">03 / Visual direction</p>
+          <p className="krokos-kicker">04 / Visual direction</p>
           <h2 id="krokos-visual-title">Warm enough to invite. Clear enough to explain.</h2>
           <p>I kept the botanical identity recognizable while giving it a more editorial expression. The design balances organic imagery and warm color with a more deliberate type hierarchy and consistent section structure.</p>
         </div>
@@ -183,7 +189,7 @@ export default function KrokosCaseStudy() {
 
       <section className="crusoe-case-section krokos-section" id="krokos-delivery" aria-labelledby="krokos-delivery-title" data-study-title="Implementation and tradeoffs">
         <div className="krokos-section-heading" data-study-reveal>
-          <p className="krokos-kicker">05 / Making it work in production</p>
+          <p className="krokos-kicker">06 / Making it work in production</p>
           <h2 id="krokos-delivery-title">The finished experience had to fit the platform.</h2>
           <p>The richer prototype explored scroll sequences and pointer interactions. The live Squarespace plan did not support that custom JavaScript, so the published version prioritizes the design, the content, and reliable navigation without requiring an upgrade.</p>
         </div>
@@ -195,7 +201,7 @@ export default function KrokosCaseStudy() {
 
       <section className="crusoe-case-section krokos-section krokos-outcome" id="krokos-outcome" aria-labelledby="krokos-outcome-title" data-study-title="The live outcome">
         <div className="krokos-section-heading" data-study-reveal>
-          <p className="krokos-kicker">06 / The outcome</p>
+          <p className="krokos-kicker">07 / The outcome</p>
           <h2 id="krokos-outcome-title">A new presence, rooted in the same company.</h2>
           <p>The redesign is live on Krokos Bio’s existing Squarespace site. The homepage and Press page share the refreshed visual language, while established content, contact, and newsletter destinations remain part of the experience.</p>
         </div>
