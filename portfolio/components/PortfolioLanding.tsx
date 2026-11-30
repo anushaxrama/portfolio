@@ -124,10 +124,10 @@ const projectCatalog = [
   },
   {
     name: "HABITat",
-    title: "Small habits. A world worth growing.",
-    type: "Mobile app concept",
+    title: "Small habits for a busy Aggie day.",
+    type: "UC Davis student-life concept",
     description:
-      "A playful habit-building experience that turns small daily wins into a growing habitat, with rewards and shared goals that make consistency feel encouraging.",
+      "A habit-building concept for UC Davis students, connecting study routines, wellbeing, and shared goals through a growing habitat.",
     tags: ["Figma prototype", "Interaction design"],
     path: "habitat",
     images: [

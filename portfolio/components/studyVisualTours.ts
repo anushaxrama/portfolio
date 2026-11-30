@@ -18,7 +18,7 @@ export const studyVisualTours: Partial<Record<CaseStudySlug, readonly TourScreen
     { label: 'Return to review', src: '/neuranote/neuranote-6.png', alt: 'NeuraNote active review interface', title: 'Make returning an active task.', note: 'Recall prompts provide a next step beyond rereading. The design proposes a review habit; learning gains are not measured.' },
   ],
   habitat: [
-    { label: 'The experience', src: '/habitat/habitat-hero.png', alt: 'HABITat habit tracking mobile app concept', title: 'Connect small habits with a growing habitat.', note: 'The safari-themed mockups explore a playful reward system for the HABITat concept.' },
+    { label: 'The experience', src: '/habitat/habitat-hero.png', alt: 'HABITat habit tracking mobile app concept', title: 'Make room for routines in an Aggie day.', note: 'Complete a routine, collect an animal, and build a habitat alongside habits shared with friends.' },
     { label: 'Today’s habits', src: '/habitat/home-screen.jpeg', alt: 'HABITat home screen with a calendar and habit streaks', title: 'Bring the next action and progress together.', note: 'The daily overview keeps the calendar, individual habits, and shared routines in one place.' },
     { label: 'Shared progress', src: '/habitat/shared-habits.jpeg', alt: 'HABITat shared routine with two people’s streaks and a reminder', title: 'Make the reminder feel connected to a person.', note: 'Each person’s progress sits beside the reminder, giving the social action a clear purpose.' },
   ],

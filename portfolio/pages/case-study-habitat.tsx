@@ -96,13 +96,13 @@ export default function HabitatCaseStudy() {
         <div className="habitat-overview">
           <div className="habitat-prose">
             <h3 className="habitat-lead">A small daily action should feel worth returning to.</h3>
-            <p>HABITat is a habit-building concept for college students. Completing routines grows a personal collection of animals; shared habits let friends follow progress together.</p>
-            <p>Across a four-week sprint, our team connected student research, user flows, wireframes, and a high-fidelity Figma prototype.</p>
+            <p>HABITat is a habit-building concept for UC Davis students. It connects manageable study and wellbeing routines with a growing collection of animals; shared habits let friends follow progress together.</p>
+            <p>Across a four-week sprint, our team connected college-student research, user flows, wireframes, and a high-fidelity Figma prototype. The campus use case is a small routine that fits between classes and other commitments.</p>
           </div>
           <aside className="habitat-brief" aria-label="Project scope">
             <h3>The scope</h3>
             <dl>
-              <div><dt>Audience</dt><dd>College students building routines</dd></div>
+              <div><dt>Audience</dt><dd>UC Davis students building everyday routines</dd></div>
               <div><dt>My contribution</dt><dd>Research synthesis, user flows, and prototyping with a team of four designers</dd></div>
               <div><dt>Deliverable</dt><dd>Interactive mobile concept in Figma</dd></div>
             </dl>
@@ -110,7 +110,16 @@ export default function HabitatCaseStudy() {
         </div>
         <div className="study-callout habitat-design-question">
           <p className="habitat-kicker">The design question</p>
-          <p>How might habit tracking feel clear, rewarding, and easy to return to?</p>
+          <p>How might UC Davis students build routines that fit a busy campus day and feel easy to return to?</p>
+        </div>
+        <div className="habitat-campus-context">
+          <h3>What this could look like on a UC Davis day</h3>
+          <p className="habitat-section-intro">Illustrative campus scenarios connect the existing habit, reward, and shared-progress flows to student life.</p>
+          <div className="habitat-priorities">
+            <article><span>01</span><h3>Study in small sessions</h3><p>Set a short review routine between classes, then log the session from the daily overview.</p></article>
+            <article><span>02</span><h3>Make room for a break</h3><p>Choose a repeatable walk or movement habit, with a frequency that fits the student’s schedule.</p></article>
+            <article><span>03</span><h3>Keep a shared commitment</h3><p>Plan a regular tennis session with a friend and use shared progress to see who has checked in.</p></article>
+          </div>
         </div>
       </Section>
 
@@ -127,7 +136,7 @@ export default function HabitatCaseStudy() {
       </Section>
 
       <Section number="03" title="Research" id="habitat-research">
-        <p className="habitat-section-intro">We asked college students what made habits difficult to maintain and what would encourage them to keep going.</p>
+        <p className="habitat-section-intro">We asked college students what made habits difficult to maintain and what would encourage them to keep going. Their responses informed the rewards and shared-progress features. The campus scenarios illustrate how those features could support UC Davis student life.</p>
         <div className="habitat-research-grid">
           <div className="habitat-research-responses">
             <p className="habitat-kicker">What students asked for</p>
@@ -203,7 +212,7 @@ export default function HabitatCaseStudy() {
       <Section number="10" title="Reflection" id="habitat-reflection">
         <div className="habitat-reflection">
           <div><h3>Connect the reward to the behavior.</h3><p>The collection should reinforce a completed habit, not become a second obligation. The tradeoff is novelty versus sustained motivation: tracking and recovery still need to work when the animal reward is no longer new.</p></div>
-          <div><h3>Test what happens after the first week.</h3><p>I would test returning after a missed day and completing different habit types. Check whether the routine is easy to resume and the reward remains meaningful, rather than treating a longer streak as proof of a healthier habit.</p></div>
+          <div><h3>Test what happens after the first week.</h3><p>For a UC Davis-focused next iteration, I would test the study, movement, and shared-habit scenarios with students, including returning after a missed day. Check whether the routine is easy to resume and the reward remains meaningful, rather than treating a longer streak as proof of a healthier habit.</p></div>
         </div>
         <div className="habitat-team"><h3>The team</h3><p>Deepa Bhat · Anusha Ramachandran · Vaishnavi Chandrapati · Aaron Foronda</p></div>
       </Section>

@@ -59,12 +59,12 @@ export const caseStudyProjects = {
     summary: [['The challenge', 'Requests can stall when approvals, status, and ownership are spread across roles and tools.'], ['My contribution', 'Kept the request record shared while adapting the view and next action to requester, approver, agent, and administrator.'], ['The design direction', 'An end-to-end prototype with explicit success criteria. Operational improvements are proposed, not production results.']],
   },
   habitat: {
-    name: 'HABITat', category: 'Mobile behavior design · Team design sprint',
-    headline: 'Turn consistency into a world worth growing.',
-    description: 'I designed a habit experience for college students that uses progress, small rewards, and a growing habitat to make returning feel encouraging rather than punitive.',
+    name: 'HABITat', category: 'UC Davis student life · Mobile concept',
+    headline: 'Small habits for a busy Aggie day.',
+    description: 'A habit-building concept for UC Davis students, connecting study routines, wellbeing, and shared goals through small rewards and a growing habitat.',
     image: '/habitat/habitat-hero.png', imageAlt: 'HABITat mobile habit tracking experience', tone: 'green',
-    meta: [['Role', 'UX Designer'], ['Timeline', '4-week sprint'], ['Team', '4 designers'], ['Recognition', 'Most User-Centered Design']],
-    summary: [['The challenge', 'College students needed support building consistency without the pressure of punitive habit tracking.'], ['My contribution', 'Connected completed habits to visible rewards and shared progress, working with a team of four designers.'], ['Recognition', 'Awarded Most User-Centered Design. The full story includes research, iteration, and the final walkthrough.']],
+    meta: [['Role', 'UX Designer'], ['Timeline', '4-week sprint'], ['Team', '4 designers'], ['Context', 'UC Davis student life'], ['Recognition', 'Most User-Centered Design']],
+    summary: [['The challenge', 'How can UC Davis students fit small, repeatable routines around classes, studying, and time with friends?'], ['My contribution', 'Connected completed habits to visible rewards and shared progress, working with a team of four designers.'], ['Recognition', 'Awarded Most User-Centered Design. The full story includes research, iteration, and the final walkthrough.']],
   },
   spotify: {
     name: 'Spotify Threads', category: 'Music memory · Independent concept',
