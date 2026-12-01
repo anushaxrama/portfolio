@@ -546,6 +546,12 @@ export default function TraceCaseStudy() {
           </article>
         </div>
       </section>
+      <section className="refined-chapter" id="trace-pilot" aria-labelledby="trace-pilot-heading">
+        <div className="refined-heading"><p className="refined-kicker">08 / Research pilot</p><h2 id="trace-pilot-heading">Test whether the evidence chain helps with a real task.</h2><p>The next study is prepared for designers and student researchers who synthesize findings. Recruitment is the next step; no participant outcomes have been collected for this pilot.</p></div>
+        <div className="study-review-grid"><article><h3>Trace a decision</h3><p>Observe whether someone can find supporting evidence, change it, and explain why a decision needs review. Record independent and assisted completion separately.</p></article><article><h3>Inspect persistence</h3><p>Reload after a saved edit and check what remains. A software persistence check demonstrates behavior, while participant understanding needs a real session.</p></article><article><h3>Check return use</h3><p>Follow up after seven days about use for an actual task. A stated intention to return is not evidence of retention.</p></article></div>
+        <div className="refined-note"><strong>Research status: not collected</strong><p>Task success, time on task, and repeat-use results will be reported after real sessions. Fictional sample records and automated checks are kept separate from participant evidence.</p></div>
+        <div className="study-source-links"><a href="/lab/trace/?challenge=1">Try the hands-on review ↗</a><a href="/research/trace-pilot-guide.md" target="_blank" rel="noreferrer">Read the pilot protocol ↗</a><a href="/research/trace-session-sheet.csv" download>Download the session sheet ↓</a></div>
+      </section>
     </main>
   )
 }

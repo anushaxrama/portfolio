@@ -1,5 +1,7 @@
 'use client'
 
+import TraceChallenge from './TraceChallenge'
+
 import {
   useDeferredValue,
   useEffect,
@@ -549,6 +551,7 @@ export default function TraceApp() {
               </button>
             )}
           </div>
+          <TraceChallenge />
           {currentStudyId === 'study-sample' && (
             <div className="trace-study-context">
               <span className="trace-sample-label">Sample study</span>
