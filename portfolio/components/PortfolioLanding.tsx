@@ -13,7 +13,7 @@ import { FlowingArtwork } from "./FlowingArtwork";
 import { PortfolioHeader } from "./PortfolioHeader";
 import { krokosDesignPreviews } from "./krokosDesignEvidence";
 import { toniProjectPreviews } from "./toniProjectPreviews";
-import { traceWorkspaceUrl } from "./projectResources";
+import { traceWorkspaceUrl, projectResources } from "./projectResources";
 import AllWorkShelf from "./AllWorkShelf";
 import { Link } from "@/portfolio/compat";
 
@@ -369,6 +369,16 @@ export default function PortfolioLanding() {
                       View case study{" "}
                       <ArrowUpRight size={16} strokeWidth={1.5} />
                     </Link>
+                    {project.path === "tonipr" && (
+                      <a
+                        className="case-link project-demo-link"
+                        href={projectResources.tonipr.website!.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View published website <ArrowUpRight size={16} />
+                      </a>
+                    )}
                     {project.path === "trace" && (
                       <a
                         className="case-link project-demo-link"
