@@ -1,12 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/hooks/useScrollReveal";
 
 export const Hero = () => {
-  const [preview, setPreview] = useState<"note" | "recall">("note");
-  const [revealed, setRevealed] = useState(false);
   return (
     <section className="nn-color-hero relative overflow-hidden">
 
@@ -92,32 +89,44 @@ export const Hero = () => {
             </ScrollReveal>
           </div>
 
-<div className="nn-preview-column">        <div className="nn-notebook">
-          <div className="nn-notebook-top"><span>FROM THE NOTEBOOK</span><div className="nn-preview-tabs" role="tablist" aria-label="Notebook preview" onKeyDown={(event) => {
-            if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
-              event.preventDefault();
-              const next = event.key === "Home" ? "note" : event.key === "End" ? "recall" : preview === "note" ? "recall" : "note";
-              setPreview(next);
-              event.currentTarget.querySelector<HTMLButtonElement>(`#nn-${next}-tab`)?.focus();
-            }
-          }}><button id="nn-note-tab" tabIndex={preview === "note" ? 0 : -1} role="tab" aria-selected={preview === "note"} aria-controls="nn-preview" onClick={() => setPreview("note")}>Note</button><button id="nn-recall-tab" tabIndex={preview === "recall" ? 0 : -1} role="tab" aria-selected={preview === "recall"} aria-controls="nn-preview" onClick={() => setPreview("recall")}>Recall</button></div></div>
-          <div id="nn-preview" role="tabpanel" aria-labelledby={preview === "note" ? "nn-note-tab" : "nn-recall-tab"} className="nn-notebook-page">
-            <p className="nn-note-date">Learning journal <span>—</span> 01</p>
-            <h2>Why we remember.</h2>
-            {preview === "note" ? <>
-              <p>Reading something twice can make it feel familiar. But familiarity isn’t the same as understanding.</p>
-              <p>When we <mark>recall an idea in our own words</mark>, we begin to see what we know — and what still needs a little attention.</p>
-              <p className="nn-handwritten">A question to come back to:</p>
-              <blockquote>What can I explain<br />without looking?</blockquote>
-            </> : <>
-              <p className="nn-recall-label">A moment to reflect</p>
-              <blockquote>Why might recalling an idea help more than rereading it?</blockquote>
-              <button className="nn-reveal" aria-expanded={revealed} onClick={() => setRevealed(!revealed)}>{revealed ? "Hide the note" : "Compare with the note"} <span aria-hidden="true">{revealed ? "−" : "+"}</span></button>
-              {revealed && <p className="nn-recall-answer">Recalling an idea asks us to reconstruct it ourselves. That helps us notice gaps that familiarity alone can hide.</p>}
-            </>}
-          </div>
-          <div className="nn-notebook-bottom"><span>One idea. A few connections.</span><span className="nn-topic">Memory</span><span className="nn-topic">Active recall</span></div>
-        </div></div>
-</div></div></section>
-);
+          <Link to="/concept-map" className="nn-concept-visual" aria-label="Explore the NeuraNote concept map">
+            <svg viewBox="0 0 560 520" role="img" aria-labelledby="nn-map-title">
+              <title id="nn-map-title">Ideas, memory, connections, and recall connected through learning</title>
+              <defs>
+                <radialGradient id="nn-map-lavender" cx="35%" cy="25%" r="80%"><stop stopColor="#f3eaff" /><stop offset="1" stopColor="#d5c1ee" /></radialGradient>
+                <radialGradient id="nn-map-pink" cx="30%" cy="20%" r="85%"><stop stopColor="#fff0f7" /><stop offset="1" stopColor="#edcbdc" /></radialGradient>
+                <radialGradient id="nn-map-mint" cx="30%" cy="20%" r="85%"><stop stopColor="#effaf4" /><stop offset="1" stopColor="#cce5da" /></radialGradient>
+                <radialGradient id="nn-map-peach" cx="30%" cy="20%" r="85%"><stop stopColor="#fff5e9" /><stop offset="1" stopColor="#ecd9c9" /></radialGradient>
+              </defs>
+              <g fill="none" stroke="#b59bc9" strokeWidth="1.2" strokeOpacity=".6">
+                <path d="M105 115 C135 230 215 125 280 260" />
+                <path d="M280 260 C365 270 345 130 450 150" />
+                <path d="M280 260 C390 290 335 400 440 410" />
+                <path d="M280 260 C255 380 155 290 100 385" />
+                <path d="M105 115 C235 25 415 40 450 150" strokeOpacity=".3" />
+                <path d="M100 385 C170 490 350 490 440 410" strokeOpacity=".3" />
+              </g>
+              <g className="nn-map-dots" fill="#b49bc7">
+                <circle cx="169" cy="180" r="3" /><circle cx="378" cy="186" r="3" />
+                <circle cx="351" cy="339" r="3" /><circle cx="183" cy="333" r="3" />
+                <circle cx="273" cy="69" r="2.5" opacity=".6" /><circle cx="262" cy="455" r="2.5" opacity=".6" />
+              </g>
+              <g className="nn-map-nodes">
+                <circle cx="105" cy="115" r="45" fill="url(#nn-map-pink)" />
+                <circle cx="450" cy="150" r="53" fill="url(#nn-map-mint)" />
+                <circle cx="440" cy="410" r="46" fill="url(#nn-map-peach)" />
+                <circle cx="100" cy="385" r="58" fill="url(#nn-map-lavender)" opacity=".8" />
+                <circle cx="280" cy="260" r="73" fill="url(#nn-map-lavender)" />
+              </g>
+              <g textAnchor="middle" dominantBaseline="central" className="nn-map-labels">
+                <text x="105" y="115">Ideas</text><text x="450" y="150">Memory</text>
+                <text x="440" y="410">Recall</text><text x="100" y="385">Connections</text>
+                <text x="280" y="260" className="nn-map-center">Learning</text>
+              </g>
+            </svg>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
 };

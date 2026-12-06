@@ -316,39 +316,24 @@
   animation: float 4s ease-in-out infinite;
 }
 
-/* A seamless notebook preview, using the landing page's original palette. */
+/* The concept illustration shares the original pastel landing canvas. */
 .nn-color-hero { min-height: min(860px, 100svh); }
 .nn-color-grid { padding-top: 170px; padding-bottom: 100px; }
-.nn-preview-column { flex: 1; width: 100%; max-width: 500px; }
-.nn-notebook { color: #483b55; padding: 28px 0 28px 35px; border-left: 1px solid #b29ec538; }
-.nn-notebook-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #b29ec538; padding-bottom: 13px; gap: 14px; }
-.nn-notebook-top > span { font-size: 9px; letter-spacing: .12em; color: #9a83ad; }
-.nn-preview-tabs { display: flex; gap: 18px; }
-.nn-preview-tabs button { font-size: 12px; color: #a18aaf; padding: 5px 0; border-bottom: 1px solid transparent; }
-.nn-preview-tabs button[aria-selected=true] { color: #6e408c; border-color: #ac82c7; }
-.nn-preview-tabs button:focus-visible, .nn-reveal:focus-visible { outline: 2px solid #ac82c7; outline-offset: 5px; }
-.nn-notebook-page { padding: 32px 0 28px; min-height: 400px; }
-.nn-note-date { font-size: 11px; color: #a088b0; }
-.nn-note-date span { margin: 0 8px; }
-.nn-notebook-page h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 42px; line-height: 1.2; letter-spacing: -.02em; font-weight: 400; margin: 19px 0 24px; }
-.nn-notebook-page > p:not(.nn-note-date) { font-size: 14px; color: #87728f; line-height: 1.9; margin-bottom: 18px; max-width: 370px; }
-.nn-notebook-page mark { background: #ddc5ed80; color: #715087; padding: 2px 0; box-decoration-break: clone; }
-.nn-notebook-page > .nn-handwritten { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px !important; font-style: italic; color: #a484b4 !important; margin-top: 23px; margin-bottom: 6px !important; }
-.nn-notebook-page blockquote { font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; line-height: 1.15; color: #78558e; }
-.nn-notebook-bottom { display: flex; gap: 13px; align-items: center; border-top: 1px solid #b29ec538; padding-top: 17px; font-size: 10px; color: #9d86ab; }
-.nn-notebook-bottom > span:first-child { margin-right: auto; }
-.nn-topic { color: #8a669f; }
-.nn-recall-label { margin-top: 25px; }
-.nn-reveal { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; border-top: 1px solid #b29ec538; margin-top: 25px; padding-top: 16px; font-size: 12px; color: #84549f; }
-.nn-recall-answer { margin-top: 16px; }
+.nn-concept-visual { display: block; flex: 1; width: 100%; max-width: 530px; border-radius: 50%; }
+.nn-concept-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nn-concept-visual:focus-visible { outline: 2px solid #ac82c7; outline-offset: 8px; }
+.nn-map-labels { fill: #785c89; font-size: 13px; font-weight: 400; }
+.nn-map-center { font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; fill: #6e4886; }
+.nn-map-nodes, .nn-map-dots { transition: opacity .3s; }
+.nn-concept-visual:hover .nn-map-dots { opacity: .6; }
 @media (max-width: 1023px) {
  .nn-color-grid { padding-top: 140px; padding-bottom: 65px; }
- .nn-preview-column { margin-top: 25px; }
- .nn-notebook { border-left: 0; padding-left: 0; }
+ .nn-concept-visual { max-width: 480px; margin-top: 20px; }
 }
 @media (max-width: 480px) {
  .nn-color-grid { padding-top: 130px; }
- .nn-notebook-page h2 { font-size: 37px; }
- .nn-notebook-page > p:not(.nn-note-date) { font-size: 13px; }
- .nn-notebook-bottom { font-size: 9px; gap: 10px; }
+ .nn-map-labels { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .nn-map-nodes, .nn-map-dots { transition: none; }
 }
