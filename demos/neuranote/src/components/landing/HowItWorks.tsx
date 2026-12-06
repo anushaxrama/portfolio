@@ -10,11 +10,11 @@ const features = [
     description: "See your knowledge as a network of connected ideas. Watch relationships form as your understanding grows.",
   },
   {
-    title: "Spaced Review",
-    description: "Smart scheduling surfaces concepts at optimal times. No enforced schedules — just gentle reminders when it matters.",
+    title: "Recall Practice",
+    description: "Return to your saved concepts and practice explaining them in your own words. A little retrieval, at your own pace.",
   },
   {
-    title: "AI Reflection",
+    title: "Guided Reflection",
     description: "Gentle prompts encourage deeper thinking. Explain ideas in your own words, identify gaps, and build real understanding.",
   },
 ];

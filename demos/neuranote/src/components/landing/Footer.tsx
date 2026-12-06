@@ -22,11 +22,11 @@ export const Footer = () => {
             </div>
 
             {/* Links */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
+            <div className="grid grid-cols-2 gap-12">
               <div>
                 <h4 className="text-sm font-medium text-foreground mb-4">Product</h4>
                 <nav className="flex flex-col gap-3">
-                  <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <a href="#features" onClick={(event) => { event.preventDefault(); document.getElementById("features")?.scrollIntoView({ behavior: "smooth" }); }} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     Features
                   </a>
                   <Link to="/science" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -43,25 +43,9 @@ export const Footer = () => {
                   <Link to="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     About
                   </Link>
-                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Blog
-                  </a>
-                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Careers
-                  </a>
                 </nav>
               </div>
-              <div>
-                <h4 className="text-sm font-medium text-foreground mb-4">Legal</h4>
-                <nav className="flex flex-col gap-3">
-                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Privacy
-                  </a>
-                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Terms
-                  </a>
-                </nav>
-              </div>
+
             </div>
           </div>
         </ScrollReveal>
@@ -70,7 +54,7 @@ export const Footer = () => {
         <ScrollReveal delay={200}>
           <div className="mt-16 pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">
-              © 2024 NeuraNote. All rights reserved.
+              NeuraNote · An interactive product demo.
             </p>
             <p className="text-sm text-muted-foreground font-display-italic flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-violet-400" />

@@ -4,9 +4,9 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { ScrollReveal } from "@/hooks/useScrollReveal";
 
 const benefits = [
-  "Free to start",
+  "Free to explore",
   "No credit card required",
-  "Cancel anytime",
+  "Saved in your browser",
 ];
 
 export const CallToAction = () => {
@@ -24,8 +24,8 @@ export const CallToAction = () => {
 
             {/* Subtext */}
             <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed">
-              Join thousands of learners who have already discovered a calmer, 
-              more focused way to build knowledge that lasts.
+              Start with a thought, a lecture, or a question.
+              Find a calmer way to build knowledge that lasts.
             </p>
 
             {/* CTA Button */}

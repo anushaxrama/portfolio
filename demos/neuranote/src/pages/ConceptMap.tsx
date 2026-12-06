@@ -388,19 +388,29 @@ const ConceptMap = () => {
   const currentColor = expandedGroup?.color || groupColors[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex">
+    <div className="min-h-screen bg-[#FDFCFA] flex">
       <Sidebar />
       <main className="flex-1 relative overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div
+            className="gradient-blob gradient-blob-purple blob-float absolute"
+            style={{ width: '450px', height: '450px', top: '-10%', left: '10%' }}
+          />
+          <div
+            className="gradient-blob gradient-blob-mint blob-float-delayed absolute"
+            style={{ width: '400px', height: '400px', bottom: '5%', right: '10%' }}
+          />
+        </div>
         {totalConcepts === 0 ? (
-          <div className="absolute inset-0 flex items-center justify-center p-8">
-            <div className="text-center max-w-md">
-              <div className="w-20 h-20 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-6">
-                <Network className="w-10 h-10 text-blue-500" />
+          <div className="absolute inset-0 flex items-center justify-center p-8 z-10">
+            <div className="text-center max-w-lg animate-fade-up">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-violet-100 to-violet-200 flex items-center justify-center mx-auto mb-8">
+                <Network className="w-12 h-12 text-violet-600" />
               </div>
-              <h2 className="text-2xl font-semibold text-gray-800 mb-3">Your Concept Map</h2>
-              <p className="text-gray-500 mb-6">Create notes and extract concepts to see them organized by note.</p>
+              <h2 className="text-3xl font-medium text-foreground mb-4">Your Concept Map</h2>
+              <p className="text-muted-foreground mb-8 leading-relaxed">Create notes and extract concepts to see them organized by note.</p>
               <Link to="/notes">
-                <Button className="bg-blue-500 hover:bg-blue-600 text-white">
+                <Button className="btn-primary">
                   <PenLine className="w-4 h-4 mr-2" />Create Your First Note
                 </Button>
               </Link>
