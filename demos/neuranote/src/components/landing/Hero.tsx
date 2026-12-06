@@ -1,9 +1,15 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, FileText, Network, RefreshCw, Check } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { ScrollReveal } from "@/hooks/useScrollReveal";
 
-export const Hero = () => (
-  <section className="neura-hero relative overflow-hidden">
+export const Hero = () => {
+  const [preview, setPreview] = useState<"note" | "recall">("note");
+  const [revealed, setRevealed] = useState(false);
+  return (
+    <section className="nn-color-hero relative overflow-hidden">
+
       {/* Navigation */}
       <nav className="absolute top-0 left-0 right-0 z-20 px-6 py-6">
         <div className="w-full flex items-center">
@@ -14,17 +20,17 @@ export const Hero = () => (
             </div>
             <span className="text-xl font-medium tracking-tight">NeuraNote</span>
           </Link>
-          
+
           {/* Center nav links - absolutely centered */}
           <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#features" onClick={(event) => { event.preventDefault(); document.getElementById("features")?.scrollIntoView({ behavior: "smooth" }); }} className="hover:text-foreground transition-colors">Features</a>
             <Link to="/science" className="hover:text-foreground transition-colors">Science</Link>
             <Link to="/pricing" className="hover:text-foreground transition-colors">Pricing</Link>
           </div>
-          
+
           {/* Spacer to push CTA to right */}
           <div className="flex-1"></div>
-          
+
           {/* Right side CTA */}
           <div>
           <Link to="/dashboard">
@@ -37,44 +43,81 @@ export const Hero = () => (
         </div>
       </nav>
 
+      {/* Content */}
+      <div className="nn-color-grid relative z-10 max-w-7xl mx-auto px-6">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
+          {/* Left - Text */}
+          <div className="flex-1 text-center lg:text-left lg:max-w-xl">
+            <ScrollReveal delay={100}>
+              <p className="font-display-italic text-lg md:text-xl text-muted-foreground mb-6">
+          Your Mind, in Perfect Flow.
+        </p>
+            </ScrollReveal>
 
-    <div className="neura-hero-grid relative z-10 max-w-7xl mx-auto px-6">
-      <div className="neura-hero-copy">
-        <p className="neura-eyebrow"><span /> A LITTLE CLARITY. A LOT OF POSSIBILITY.</p>
-        <h1>Make room for<br /><span className="font-display-italic">your next idea.</span></h1>
-        <p className="neura-hero-description">Turn scattered thoughts into connected understanding. A calmer space to capture what matters, see the bigger picture, and make learning last.</p>
-        <div className="flex flex-wrap items-center gap-3 mt-8">
-          <Link to="/dashboard"><Button className="btn-primary"><Sparkles className="w-4 h-4 mr-2" />Open NeuraNote<ArrowRight className="w-4 h-4 ml-3" /></Button></Link>
-          <a href="#features" onClick={(event) => { event.preventDefault(); document.getElementById("features")?.scrollIntoView({ behavior: "smooth" }); }} className="neura-text-link">Explore the flow <ArrowRight className="w-4 h-4" /></a>
+            <ScrollReveal delay={200}>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium text-foreground leading-[1.1] mb-6 tracking-tight">
+          Think Clearer,<br />
+                <span className="font-display-italic">Learn Deeper</span>
+        </h1>
+            </ScrollReveal>
+
+            <ScrollReveal delay={300}>
+              <p className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed">
+          Take control of your learning with our cognitive note-taking app. Capture ideas,
+          connect concepts visually, and build lasting understanding — at your own pace.
+        </p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={400}>
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <Link to="/dashboard">
+                  <Button className="btn-primary text-base group">
+                    <Sparkles className="w-4 h-4 mr-2" />
+              Open NeuraNote
+              <ArrowRight className="w-5 h-5 ml-1 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
+          <a href="#features" onClick={(event) => { event.preventDefault(); document.getElementById("features")?.scrollIntoView({ behavior: "smooth" }); }}>
+                  <Button variant="ghost" size="lg" className="text-muted-foreground hover:text-foreground rounded-full">
+              See how it works
+            </Button>
+          </a>
         </div>
-        <p className="neura-hero-footnote"><Check className="w-3.5 h-3.5" /> No sign-up needed <span>·</span> Your notes stay in your browser</p>
-      </div>
-      <div className="neura-idea-garden" aria-label="Illustration of notes becoming connected ideas and review prompts">
-        <div className="neura-garden-orbit neura-garden-orbit-one" aria-hidden="true" />
-        <div className="neura-garden-orbit neura-garden-orbit-two" aria-hidden="true" />
-        <div className="neura-garden-label"><span /> YOUR IDEAS, FINDING THEIR FLOW</div>
-        <svg className="neura-garden-lines" viewBox="0 0 560 560" fill="none" aria-hidden="true"><path d="M180 205 C180 275 390 195 355 310 S180 355 185 425" stroke="#b6a1d7" strokeWidth="1.5" strokeDasharray="5 7" /><circle cx="180" cy="205" r="4" fill="#ab86cb" /><circle cx="185" cy="425" r="4" fill="#ab86cb" /></svg>
-        <article className="neura-note-card">
-          <div className="neura-card-meta"><span className="neura-card-icon"><FileText size={17} /></span> 01 / CAPTURE <span className="ml-auto">Just now</span></div>
-          <h2>Everything starts<br />with a little curiosity.</h2>
-          <p>How do the things we learn<br />become the things we remember?</p>
-          <div className="neura-note-underline" /><span className="neura-note-tag">Learning journal</span>
-        </article>
-        <article className="neura-connect-card">
-          <div className="neura-card-meta"><Network size={16} /> 02 / CONNECT</div>
-          <div className="neura-mini-map"><span className="neura-map-node neura-map-center">Memory</span><i className="neura-map-line neura-map-line-one" /><i className="neura-map-line neura-map-line-two" /><span className="neura-map-node neura-map-left">Meaning</span><span className="neura-map-node neura-map-right">Practice</span></div>
-          <p>A new perspective, connected.</p>
-        </article>
-        <article className="neura-recall-card">
-          <div className="neura-card-meta"><RefreshCw size={16} /> 03 / REMEMBER</div>
-          <h3>Make it yours.</h3><p>Explain it in your own words.<br />One small moment of recall.</p>
-          <Link to="/review" className="neura-review-link">Find your review <ArrowRight size={15} /></Link>
-        </article>
-        <span className="neura-garden-spark neura-garden-spark-one" aria-hidden="true">✳</span>
-        <span className="neura-garden-spark neura-garden-spark-two" aria-hidden="true">✧</span>
-        <p className="neura-garden-caption font-display-italic">From a passing thought to a lasting connection.</p>
-      </div>
-    </div>
-    <div className="neura-hero-bottom"><span>A gentler rhythm for a curious mind.</span><a href="#features" onClick={(event) => { event.preventDefault(); document.getElementById("features")?.scrollIntoView({ behavior: "smooth" }); }}>Discover how it works ↓</a></div>
-  </section>
+            </ScrollReveal>
+
+            <ScrollReveal delay={500}>
+              <p className="mt-10 text-sm text-muted-foreground/70">
+          Free to start • No pressure • Your pace, your way
+        </p>
+            </ScrollReveal>
+          </div>
+
+<div className="nn-preview-column">        <div className="nn-notebook">
+          <div className="nn-notebook-top"><span>FROM THE NOTEBOOK</span><div className="nn-preview-tabs" role="tablist" aria-label="Notebook preview" onKeyDown={(event) => {
+            if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+              event.preventDefault();
+              const next = event.key === "Home" ? "note" : event.key === "End" ? "recall" : preview === "note" ? "recall" : "note";
+              setPreview(next);
+              event.currentTarget.querySelector<HTMLButtonElement>(`#nn-${next}-tab`)?.focus();
+            }
+          }}><button id="nn-note-tab" tabIndex={preview === "note" ? 0 : -1} role="tab" aria-selected={preview === "note"} aria-controls="nn-preview" onClick={() => setPreview("note")}>Note</button><button id="nn-recall-tab" tabIndex={preview === "recall" ? 0 : -1} role="tab" aria-selected={preview === "recall"} aria-controls="nn-preview" onClick={() => setPreview("recall")}>Recall</button></div></div>
+          <div id="nn-preview" role="tabpanel" aria-labelledby={preview === "note" ? "nn-note-tab" : "nn-recall-tab"} className="nn-notebook-page">
+            <p className="nn-note-date">Learning journal <span>—</span> 01</p>
+            <h2>Why we remember.</h2>
+            {preview === "note" ? <>
+              <p>Reading something twice can make it feel familiar. But familiarity isn’t the same as understanding.</p>
+              <p>When we <mark>recall an idea in our own words</mark>, we begin to see what we know — and what still needs a little attention.</p>
+              <p className="nn-handwritten">A question to come back to:</p>
+              <blockquote>What can I explain<br />without looking?</blockquote>
+            </> : <>
+              <p className="nn-recall-label">A moment to reflect</p>
+              <blockquote>Why might recalling an idea help more than rereading it?</blockquote>
+              <button className="nn-reveal" aria-expanded={revealed} onClick={() => setRevealed(!revealed)}>{revealed ? "Hide the note" : "Compare with the note"} <span aria-hidden="true">{revealed ? "−" : "+"}</span></button>
+              {revealed && <p className="nn-recall-answer">Recalling an idea asks us to reconstruct it ourselves. That helps us notice gaps that familiarity alone can hide.</p>}
+            </>}
+          </div>
+          <div className="nn-notebook-bottom"><span>One idea. A few connections.</span><span className="nn-topic">Memory</span><span className="nn-topic">Active recall</span></div>
+        </div></div>
+</div></div></section>
 );
+};
