@@ -327,7 +327,6 @@ export default function PortfolioLanding() {
                 </span>
                 <span>view selected work</span>
               </a>
-              <a className="hero-task-link" href="/lab/trace/?challenge=1">Try a hands-on product review ↗</a>
             </div>
           </div>
         </section>
