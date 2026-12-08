@@ -45,11 +45,6 @@
 .data-project-evidence a { font-size: 18px; text-underline-offset: 5px; }
 @media (max-width: 760px) { .data-project-pipeline { grid-template-columns: 1fr; gap: 0; } .data-project-pipeline li { display: flex; align-items: baseline; gap: 18px; padding: 14px 0; border-top-width: 1px; } .data-project-pipeline span { margin-bottom: 0; } }
 
-.study-project-collection .study-cover-overview { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+.study-project-collection .study-cover-overview { display: block; }
 .study-project-collection .study-cover .study-eyebrow { flex-wrap: wrap; gap: 10px 22px; justify-content: flex-start; }
 .study-project-collection .study-cover .study-description { max-width: 60ch; }
-.study-crusoe-preview { margin: 0; min-width: 0; }
-.study-crusoe-preview a { display: block; background: #f7f8f7; border: 1px solid #dcdedc; border-radius: 8px; padding: 20px; }
-.study-crusoe-preview img { display: block; width: 100%; height: auto; }
-.study-crusoe-preview figcaption { font-size: 16px; color: #625d65; margin-top: 12px; }
-@media(max-width: 760px) { .study-project-collection .study-cover-overview { grid-template-columns: 1fr; gap: 30px; } .study-crusoe-preview { max-width: 500px; } }
