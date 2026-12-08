@@ -9,9 +9,13 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 describe('Crusoe evidence and claim integrity', () => {
   it('leads with the original problem and distinguishes the initial design from proposed V2', () => {
     const { container } = render(<CrusoeCaseStudy />)
+    fireEvent.click(screen.getByRole('button', { name: 'Read project 02: Empty-state system' }))
     const panel = screen.getByRole('tabpanel', { name: 'Empty-state system project' })
     const images = [...panel.querySelectorAll('img')].map(image => image.getAttribute('src'))
     expect(images.indexOf('/images/crusoe/current-resource-empty.png')).toBeLessThan(images.indexOf('/images/crusoe/final-instances-empty.png'))
+    const comparison = within(panel).getByRole('group', { name: 'Instances before and final V1 design' })
+    expect(within(comparison).getAllByRole('img').map(img => img.getAttribute('src'))).toEqual(['/images/crusoe/current-resource-empty.png', '/images/crusoe/final-instances-empty.png'])
+    expect(comparison).toHaveTextContent('After · Final V1 design')
     expect(panel).toHaveTextContent('Before · Existing Instances page')
     expect(panel).toHaveTextContent('After · Designed V1 guidance pattern')
     expect(panel).toHaveTextContent('Proposed V2')
@@ -33,7 +37,7 @@ describe('Crusoe evidence and claim integrity', () => {
   })
   it('preserves the supporting decision explorer and optional journey evidence', () => {
     render(<CrusoeCaseStudy />)
-    fireEvent.click(screen.getByRole('button', { name: 'Read project 02: Heuristic evaluation' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Read project 03: Heuristic evaluation' }))
     const panel = screen.getByRole('tabpanel', { name: 'Heuristic evaluation project' })
     expect(within(panel).getByText('Safer API-key defaults')).toBeInTheDocument()
     const dossiers = [...panel.querySelectorAll('.crusoe-journey-dossier')]

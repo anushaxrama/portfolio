@@ -1,11 +1,35 @@
 "use client"
 
+import { PortfolioImage } from './PortfolioImage'
 import { Image } from '@/portfolio/compat'
 import CrusoeCostWalkthrough from './CrusoeCostWalkthrough'
 import StudyEvidenceSwitcher from './StudyEvidenceSwitcher'
 import { CrusoeEvidenceChain, CrusoeProjectProcess, CrusoeProjectNextSteps, crusoeNarratives, usageToCostInsights } from './CrusoeStoryContent'
 
 const imageRoot = '/images/crusoe/usage-to-cost/story-screen-only'
+const finalScreens = [
+  ['billing-comparison', 'Billing overview', 'Dated totals, daily spend, and product charges.'],
+  ['product-detail', 'Product pricing', 'Usage, rates, and line items in the product detail panel.'],
+  ['usage-comparison', 'Usage comparison', 'Explicit measures and dated consumption comparisons.'],
+  ['workload-analytics', 'Workload analytics', 'Request volume, throughput, and response time.'],
+  ['request-evidence', 'Request logs', 'Individual requests, token counts, status, and timing.'],
+  ['activity-history', 'Account activity', 'Model updates and endpoint changes with timestamps.'],
+] as const
+
+function FinalProductScreens() {
+  return <section className="crusoe-cost-final-gallery" aria-labelledby="crusoe-cost-final-screens-title" id="crusoe-cost-final-screens">
+    <header><p className="refined-kicker">Final design / Six connected screens</p><h3 id="crusoe-cost-final-screens-title">The product I designed.</h3><p>Explore the final prototype screens below. Open any image at full size; the design decisions and process follow.</p></header>
+    <div className="crusoe-final-screen-grid">
+      {finalScreens.map(([file, title, description], index) => <a key={file} href={`${imageRoot}/${file}.jpg`} target="_blank" rel="noreferrer" aria-label={`Open final ${title} prototype screen at full size`}>
+        <PortfolioImage src={`${imageRoot}/${file}.jpg`} alt={`Final design prototype: ${title}. ${description}`} width={1280} height={690} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 43vw, 360px" />
+        <span className="crusoe-final-screen-title"><span>{String(index + 1).padStart(2, '0')} / {title}</span><span aria-hidden="true">↗</span></span>
+        <span className="crusoe-final-screen-note">{description}</span>
+      </a>)}
+    </div>
+    <p className="crusoe-final-source-note">Final prototype captures · Sample data · Not production-release evidence</p>
+  </section>
+}
+
 const questions = [
   ['01', 'What changed?', 'Compare the totals and dates, then inspect the daily pattern.'],
   ['02', 'Which product contributed?', 'Break the total into products, real pricing units, and inspectable detail.'],
@@ -39,17 +63,18 @@ function DecisionNote({ problem, decision, why }: { problem: string; decision: s
 export default function CrusoeUsageCostStory() {
   return (
     <section id="crusoe-panel-usage-to-cost" role="tabpanel" aria-label="Usage-to-cost project" className="crusoe-case-section project-section coral-section crusoe-project-panel crusoe-cost-story">
-      <div className="crusoe-section-label"><span>Project 03</span><strong>Intelligence Foundry · Usage &amp; billing</strong></div>
+      <div className="crusoe-section-label"><span>Project 01</span><strong>Intelligence Foundry · Usage &amp; billing</strong></div>
       <div className="crusoe-project-heading crusoe-project-heading-visual">
         <h2>Help teams understand what is behind an AI bill.</h2>
         <p>I designed a path from a billing total to product charges, consumption, and request evidence. The goal was to make the next investigative step clear while keeping project, dates, and units in view.</p>
         <figure className="crusoe-opening-preview">
-          <a href={`${imageRoot}/billing-comparison.jpg`} target="_blank" rel="noreferrer" aria-label="Open the proposed Billing overview preview">
-            <Image src={`${imageRoot}/billing-comparison.jpg`} alt="Proposed Billing overview with dated period totals and daily spending" width={1280} height={690} sizes="(max-width: 900px) 90vw, 520px" />
+          <a href={`${imageRoot}/billing-comparison.jpg`} target="_blank" rel="noreferrer" aria-label="Open the final Billing overview prototype screen">
+            <Image src={`${imageRoot}/billing-comparison.jpg`} alt="Final Billing overview prototype with dated period totals and daily spending" width={1280} height={690} sizes="(max-width: 900px) 90vw, 520px" />
           </a>
-          <figcaption>Proposed · Billing overview <span aria-hidden="true">↗</span></figcaption>
+          <figcaption>Final design · Billing overview <span aria-hidden="true">↗</span></figcaption>
         </figure>
       </div>
+      <FinalProductScreens />
       <dl className="refined-facts crusoe-cost-brief" aria-label="Usage and billing project brief">
         <div><dt>The customer</dt><dd>A developer or team member investigating an unexpected AI usage or cost change.</dd></div>
         <div><dt>My contribution</dt><dd>Workflow mapping, information hierarchy, interaction design, connected prototype, and cross-functional review.</dd></div>
@@ -60,7 +85,7 @@ export default function CrusoeUsageCostStory() {
         <div className="crusoe-clean-heading"><span>01 / Research &amp; framing</span><div><h3 id="crusoe-cost-problem-title">The customer had to assemble the explanation.</h3><p>I mapped the existing workflow across billing, usage, analytics, and logs. The recurring issue was continuity: each view held a useful fragment, but moving between them meant rebuilding scope and interpreting different measures.</p></div></div>
         <div className="crusoe-cost-flow-comparison" aria-label="Cost investigation before and after">
           <div className="crusoe-cost-workflow-before"><span>Before · Previous workflow</span><h4>The customer connected the evidence by hand.</h4><ol>{beforeFlow.map(step => <li key={step}>{step}</li>)}</ol><p>Workflow summary of the documented problem. This is not a screenshot of the old interface.</p></div>
-          <div className="crusoe-cost-workflow-after"><span>After · Proposed redesign</span><h4>Each question leads to the next relevant view.</h4><ol>{afterFlow.map(step => <li key={step}>{step}</li>)}</ol><p>The video and all six screenshots below demonstrate this proposed direction.</p></div>
+          <div className="crusoe-cost-workflow-after"><span>After · Proposed redesign</span><h4>Each question leads to the next relevant view.</h4><ol>{afterFlow.map(step => <li key={step}>{step}</li>)}</ol><p>The final prototype screens above and the walkthrough below demonstrate this direction.</p></div>
         </div>
         <CrusoeEvidenceChain rows={usageToCostInsights} caption="How the workflow analysis shaped the design" />
       </section>

@@ -5,11 +5,12 @@ import CrusoeCaseStudy from '@/portfolio/pages/case-study-crusoe'
 vi.mock('@/portfolio/compat', () => ({ Link: (props: Record<string, unknown>) => <a {...props} />, Image: ({fill: _f, priority: _p, ...props}: Record<string, unknown>) => <img {...props} /> }))
 beforeEach(() => { window.history.replaceState({}, '', '/case-study/crusoe/'); vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} }) })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
-const projects = [['01', 'Empty-state system', 'Empty-state system project', 'empty-state-system'], ['02', 'Heuristic evaluation', 'Heuristic evaluation project', 'heuristic-evaluation'], ['03', 'Usage → cost', 'Usage-to-cost project', 'usage-to-cost']] as const
+const projects = [['01', 'Usage → cost', 'Usage-to-cost project', 'usage-to-cost'], ['02', 'Empty-state system', 'Empty-state system project', 'empty-state-system'], ['03', 'Heuristic evaluation', 'Heuristic evaluation project', 'heuristic-evaluation']] as const
 describe('Crusoe project selection', () => {
-  it('starts on the primary story and exposes only one selected project', () => {
+  it('starts on Usage → cost and exposes only one selected project', () => {
     render(<CrusoeCaseStudy />)
-    expect(screen.getByRole('heading', { name: 'A first step for customers starting with nothing.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Help teams understand what is behind an AI bill.' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /^Read project/ }).map(button => button.textContent)).toEqual(['01Usage → cost↗', '02Empty-state system↗', '03Heuristic evaluation↗'])
     expect(screen.getAllByRole('button', { name: /^Read project/ })).toHaveLength(3)
     for (const [number, name, panel, hash] of projects) {
       const button = screen.getByRole('button', { name: `Read project ${number}: ${name}` })
@@ -31,10 +32,14 @@ describe('Crusoe project selection', () => {
   })
   it('honors incoming project and subsection links', async () => {
     const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView')
-    window.history.replaceState({}, '', '/case-study/crusoe/#usage-to-cost')
+    window.history.replaceState({}, '', '/case-study/crusoe/#empty-state-system')
     render(<CrusoeCaseStudy />)
-    expect(screen.getByRole('tabpanel', { name: 'Usage-to-cost project' })).toBeInTheDocument()
+    expect(screen.getByRole('tabpanel', { name: 'Empty-state system project' })).toBeInTheDocument()
     await waitFor(() => expect(scroll).toHaveBeenCalledWith({ behavior: 'instant', block: 'start' }))
+    cleanup()
+    window.history.replaceState({}, '', '/case-study/crusoe/#crusoe-empty-synthesis')
+    render(<CrusoeCaseStudy />)
+    expect(screen.getByRole('tabpanel', { name: 'Empty-state system project' })).toBeInTheDocument()
     cleanup()
     window.history.replaceState({}, '', '/case-study/crusoe/#crusoe-he-method-title-section')
     render(<CrusoeCaseStudy />)

@@ -5,8 +5,8 @@ export const caseStudyProjects = {
   crusoe: {
     name: 'Crusoe', category: 'Cloud infrastructure · Product design internship',
     headline: 'Make complex cloud workflows easier to understand.',
-    description: 'During my product design internship, I worked on first-run guidance, Console usability, and AI usage and billing. These three projects show how I mapped problems, made interaction decisions, and worked with product and engineering—from a reusable empty-state pattern to a connected cost investigation.',
-    image: '/images/crusoe/final-instances-empty.png', imageAlt: 'Designed Crusoe Instances empty state', tone: 'blue',
+    description: 'During my product design internship, I worked on AI usage and billing, first-run guidance, and Console usability. These three projects show how I mapped problems, made interaction decisions, and worked with product and engineering—from a connected cost investigation to a reusable empty-state pattern.',
+    image: '/images/crusoe/usage-to-cost/story-screen-only/billing-comparison.jpg', imageAlt: 'Crusoe final billing prototype with dated totals, daily spend, and product charges', tone: 'blue',
     meta: [['Role', 'Product Design Intern'], ['Timeline', '2026 internship'], ['Responsibility', 'Audit → design → handoff'], ['Team', 'Product, engineering, brand, writing']],
     summary: [['Problem', 'First-run screens offered actions without enough resource context.'], ['My contribution', 'Kept resource explanation, one primary action, and help consistent while adapting the content to each product.'], ['Delivery', 'Initial pattern and a separately labeled proposed V2.']],
   },

@@ -106,3 +106,33 @@
   .case-study-experience .crusoe-cost-current-chapter h4 { font-size: 21px; }
   .case-study-experience .crusoe-cost-moment-details { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
+
+/* Put the complete deliverable ahead of the process, with uncropped source links. */
+.case-study-experience .crusoe-cost-final-gallery {
+  display: block;
+  margin-block: var(--study-section-space, 64px);
+  padding-block: var(--study-block-space, 32px);
+  border-block: 1px solid var(--border);
+}
+.case-study-experience .crusoe-cost-final-gallery > header { max-width: 76ch; margin-bottom: 28px; }
+.case-study-experience .crusoe-cost-final-gallery h3 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 38px); line-height: 1.25; }
+.case-study-experience .crusoe-final-screen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.case-study-experience .crusoe-final-screen-grid > a {
+  display: flex; flex-direction: column; min-width: 0; padding: 0 0 18px;
+  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+  color: var(--foreground); background: var(--background); text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.case-study-experience .crusoe-final-screen-grid > a:hover { border-color: #52675b; box-shadow: 0 4px 16px #152d2010; }
+.case-study-experience .crusoe-final-screen-grid > a:focus-visible { outline: 3px solid #335e47; outline-offset: 4px; }
+.case-study-experience .crusoe-final-screen-grid img { display: block; width: 100%; height: auto; max-height: none; margin: 0; border-bottom: 1px solid var(--border); }
+.case-study-experience .crusoe-final-screen-title { display: flex; justify-content: space-between; gap: 12px; padding: 18px 18px 8px; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.case-study-experience .crusoe-final-screen-note { padding-inline: 18px; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.case-study-experience .crusoe-final-source-note { margin: 20px 0 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.7; }
+.case-study-experience .crusoe-version-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--study-block-space, 32px); align-items: start; margin-block: 32px; }
+.case-study-experience .crusoe-version-comparison .refined-figure { margin: 0; }
+@media (max-width: 1100px) { .case-study-experience .crusoe-final-screen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .case-study-experience :is(.crusoe-final-screen-grid, .crusoe-version-comparison) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .case-study-experience .crusoe-final-screen-grid > a { transition: none; } }

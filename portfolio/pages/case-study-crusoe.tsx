@@ -239,39 +239,39 @@ const heuristicDelivery = [
 
 const crusoeProjects = [
   {
-    id: 'empty-state-system',
+    id: 'usage-to-cost',
     number: '01',
+    tabLabel: 'Usage → cost',
+    title: 'Intelligence Foundry billing',
+    description: 'A clearer model connecting operational infrastructure usage to billing and cost investigation.',
+  },
+  {
+    id: 'empty-state-system',
+    number: '02',
     tabLabel: 'Empty-state system',
     title: 'Console empty states',
     description: 'A reusable first-run system spanning Compute, Orchestration, Storage, Metrics, and Access.',
   },
   {
     id: 'heuristic-evaluation',
-    number: '02',
+    number: '03',
     tabLabel: 'Heuristic evaluation',
     title: 'IaaS Console evaluation',
     description: 'An end-to-end audit of critical journeys, scored and translated into prioritized recommendations.',
-  },
-  {
-    id: 'usage-to-cost',
-    number: '03',
-    tabLabel: 'Usage → cost',
-    title: 'Intelligence Foundry billing',
-    description: 'A clearer model connecting operational infrastructure usage to billing and cost investigation.',
   },
 ] as const
 
 type CrusoeProjectId = (typeof crusoeProjects)[number]['id']
 
 export default function CrusoeCaseStudy() {
-  const [activeProject, setActiveProject] = useState<CrusoeProjectId>('empty-state-system')
+  const [activeProject, setActiveProject] = useState<CrusoeProjectId>('usage-to-cost')
   const initialHashScroll = useRef(true)
 
   useEffect(() => {
     const hash = window.location.hash.slice(1)
     const project = crusoeProjects.find(project => project.id === hash || `crusoe-panel-${project.id}` === hash)
     if (project) setActiveProject(project.id)
-    else if (hash.startsWith('crusoe-clean-')) setActiveProject('empty-state-system')
+    else if (hash.startsWith('crusoe-clean-') || hash.startsWith('crusoe-empty-')) setActiveProject('empty-state-system')
     else if (hash.startsWith('crusoe-he-')) setActiveProject('heuristic-evaluation')
     else if (hash.startsWith('crusoe-cost-')) setActiveProject('usage-to-cost')
   }, [])
@@ -325,7 +325,7 @@ export default function CrusoeCaseStudy() {
         aria-label="Heuristic evaluation project"
         className="crusoe-case-section project-section blue-section crusoe-project-panel crusoe-interactive-study"
       >
-        <div className="crusoe-section-label"><span>Project overview</span><strong>Cloud Console usability evaluation</strong></div>
+        <div className="crusoe-section-label"><span>Project 03</span><strong>Cloud Console usability evaluation</strong></div>
         <div className="crusoe-project-heading crusoe-project-heading-visual">
           <h2>A structured usability review became implemented improvements.</h2>
           <p>

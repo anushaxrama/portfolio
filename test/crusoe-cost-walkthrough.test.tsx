@@ -108,6 +108,22 @@ describe('Usage-to-cost edited walkthrough', () => {
     expect(container).not.toHaveTextContent(/usability testing|customer interviews|participants/i)
   })
 
+  it('exposes all six distinct final screens before the process, with direct full-size links', () => {
+    render(<CrusoeUsageCostStory />)
+    const gallery = screen.getByRole('region', { name: 'The product I designed.' })
+    const links = within(gallery).getAllByRole('link')
+    expect(links).toHaveLength(6)
+    const files = ['billing-comparison', 'product-detail', 'usage-comparison', 'workload-analytics', 'request-evidence', 'activity-history']
+    links.forEach((link, index) => {
+      const src = `/images/crusoe/usage-to-cost/story-screen-only/${files[index]}.jpg`
+      expect(link).toHaveAttribute('href', src)
+      expect(within(link).getByRole('img')).toHaveAttribute('src', src)
+      expect(link.closest('[hidden], details')).toBeNull()
+    })
+    expect(gallery).toHaveTextContent('Final prototype captures')
+    expect(gallery.compareDocumentPosition(screen.getByLabelText('Cost investigation before and after')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('separates the previous-workflow summary from the redesigned screen sequence', () => {
     const { container } = render(<CrusoeUsageCostStory />)
     expect(screen.queryByLabelText('How to read the design evidence')).not.toBeInTheDocument()
