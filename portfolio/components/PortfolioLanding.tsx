@@ -251,12 +251,6 @@ function ProjectImageSlideshow({ project }: { project: Project }) {
 }
 export default function PortfolioLanding() {
   const pageRef = useRef<HTMLDivElement>(null);
-  const [workView, setWorkView] = useState('all');
-  useEffect(() => { const view = new URLSearchParams(window.location.search).get('view'); if (view === 'design' || view === 'engineering') setWorkView(view); }, []);
-  const order = workView === 'design' ? ['crusoe','tonipr','krokos','nexus','trace','neuranote','habitat'] : workView === 'engineering' ? ['trace','neuranote','tonipr','crusoe','krokos','nexus','habitat'] : projects.map(project => project.path);
-  const visibleProjects = order.map(path => projectCatalog.find(project => project.path === path)!);
-
-
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
@@ -332,9 +326,8 @@ export default function PortfolioLanding() {
             <h2 id="work-title">Selected work</h2>
             <span>interfaces, interactions & code</span>
           </div>
-          <nav className="work-view-options" aria-label="Choose a portfolio focus">{[['all','All work'],['design','Product design'],['engineering','Engineering']].map(([view,label]) => <a key={view} href={`/?view=${view}#projects`} aria-current={workView === view ? 'true' : undefined} onClick={event => { event.preventDefault(); setWorkView(view); window.history.replaceState(null,'',`/?view=${view}#projects`); }}>{label}</a>)}</nav>
           <div className="projects-list">
-            {visibleProjects.slice(0, 4).map((project, index) => (
+            {projects.slice(0, 4).map((project, index) => (
               <article
                 className={`project-row ${index % 2 === 1 ? "reverse" : ""}`}
                 key={project.path}
@@ -391,7 +384,7 @@ export default function PortfolioLanding() {
             </p>
           </div>
           <div className="supporting-work-grid">
-            {visibleProjects.slice(4).map((project, index) => (
+            {projects.slice(4).map((project, index) => (
               <article className="supporting-project" key={project.path}>
                 <ProjectImageSlideshow project={project} />
                 <div className="supporting-project-copy" data-reveal>
@@ -400,7 +393,7 @@ export default function PortfolioLanding() {
                   </p>
                   <h3>{project.type}</h3>
                   <p>
-                    {workView !== "all" ? project.description : project.path === "nexus"
+                    {project.path === "nexus"
                       ? "A research-led question-to-answer experience with model controls and persistent history."
                       : project.path === "neuranote"
                         ? "A research-informed learning concept with a working browser prototype."

@@ -26,16 +26,13 @@ describe('Featured portfolio projects', () => {
     expect(screen.getByRole('link', { name: 'Try the workspace' })).toHaveAttribute('href', 'https://www.anusharamachandran.com/lab/trace/')
   })
 
-  it('changes reading priority without removing any featured work', () => {
-    const { container }=render(<PortfolioLanding />)
-    const first=()=>container.querySelector('.projects-list > article .case-link')?.getAttribute('href')
-    fireEvent.click(screen.getByRole('link',{name:'Engineering',exact:true}))
-    expect(first()).toBe('/case-study/trace/')
-    expect(container.querySelectorAll('.projects-list > article, .supporting-work-grid > article')).toHaveLength(7)
-    fireEvent.click(screen.getByRole('link',{name:'Product design',exact:true}))
-    expect(first()).toBe('/case-study/crusoe/')
-    fireEvent.click(screen.getByRole('link',{name:'All work',exact:true}))
-    window.history.replaceState({},'', '/')
+  it('keeps one curated order even when opening an old portfolio-focus link', () => {
+    window.history.replaceState({}, '', '/?view=engineering#projects')
+    const { container } = render(<PortfolioLanding />)
+    expect(screen.queryByRole('navigation', { name: 'Choose a portfolio focus' })).not.toBeInTheDocument()
+    const links = [...container.querySelectorAll('.projects-list > article, .supporting-work-grid > article')].map(article => article.querySelector('.case-link')!)
+    expect(links.map(link => link.getAttribute('href'))).toEqual(featuredCaseStudyOrder.map(slug => `/case-study/${slug}/`))
+    window.history.replaceState({}, '', '/')
   })
 
   it('uses the original HABITat designs in an operable case-study slideshow', () => {
