@@ -252,6 +252,13 @@ function ProjectImageSlideshow({ project }: { project: Project }) {
 export default function PortfolioLanding() {
   const pageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Retire saved focus links without changing the project destination or other parameters.
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('view')) return;
+    url.searchParams.delete('view');
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  }, []);
+  useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
     const reducedMotion = window.matchMedia(

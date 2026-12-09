@@ -27,11 +27,14 @@ describe('Featured portfolio projects', () => {
   })
 
   it('keeps one curated order even when opening an old portfolio-focus link', () => {
-    window.history.replaceState({}, '', '/?view=engineering#projects')
+    window.history.replaceState({ from: 'saved-link' }, '', '/?view=engineering&ref=portfolio#projects')
     const { container } = render(<PortfolioLanding />)
     expect(screen.queryByRole('navigation', { name: 'Choose a portfolio focus' })).not.toBeInTheDocument()
     const links = [...container.querySelectorAll('.projects-list > article, .supporting-work-grid > article')].map(article => article.querySelector('.case-link')!)
     expect(links.map(link => link.getAttribute('href'))).toEqual(featuredCaseStudyOrder.map(slug => `/case-study/${slug}/`))
+    expect(window.location.search).toBe('?ref=portfolio')
+    expect(window.location.hash).toBe('#projects')
+    expect(window.history.state).toEqual({ from: 'saved-link' })
     window.history.replaceState({}, '', '/')
   })
 
