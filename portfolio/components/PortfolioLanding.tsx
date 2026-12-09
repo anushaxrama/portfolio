@@ -311,8 +311,7 @@ export default function PortfolioLanding() {
               </span>
             </h1>
             <p className="hero-description">
-              I design complex workflows and build them
-              <br className="desktop-break" /> in React and TypeScript.
+              I turn complex workflows into clear, thoughtful product experiences.
             </p>
             <ul className="hero-stack" aria-label="Frontend tools">
               <li>React</li>
