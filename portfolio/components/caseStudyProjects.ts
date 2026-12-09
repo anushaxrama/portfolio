@@ -77,6 +77,7 @@ export const caseStudyProjects = {
 } as const
 
 export type CaseStudySlug = keyof typeof caseStudyProjects
-export const caseStudyOrder: CaseStudySlug[] = ['crusoe', 'trace', 'tonipr', 'krokos', 'nexus', 'neuranote', 'habitat', 'flowops', 'spotify', ...dataProjectSlugs]
+// Keep one showcase order across the homepage, numbering, and next-project links.
+export const featuredCaseStudyOrder: CaseStudySlug[] = ['crusoe', 'nexus', 'neuranote', 'trace', 'tonipr', 'krokos', 'habitat']
 // Keep older case-study routes available without inserting them into selected work.
-export const featuredCaseStudyOrder: CaseStudySlug[] = ['crusoe', 'trace', 'tonipr', 'krokos', 'nexus', 'neuranote', 'habitat']
+export const caseStudyOrder: CaseStudySlug[] = [...featuredCaseStudyOrder, 'flowops', 'spotify', ...dataProjectSlugs]

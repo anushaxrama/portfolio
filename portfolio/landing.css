@@ -500,6 +500,7 @@ a:hover .circle-arrow { background: var(--primary); color: var(--primary-foregro
 .supporting-project p { font-size: 16px; line-height: 1.7; color: #665f6b; }
 .supporting-project-copy > p:not(.project-number) { margin: 0 0 24px; }
 .supporting-project .case-link { margin-top: auto; font-size: 16px; }
+.supporting-project-copy > .project-entry-links { margin-top: auto; }
 
 .all-work-shelf { padding: 64px 0 72px; margin-top: 64px; border-top: 1px solid var(--border); text-transform: none; }
 .all-work-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 28px; }

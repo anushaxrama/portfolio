@@ -13,14 +13,19 @@ beforeEach(() => vi.stubGlobal('IntersectionObserver', class { observe() {} unob
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 describe('Featured portfolio projects', () => {
-  it('curates four primary projects and three supporting concepts, with HABITat last', () => {
+  it('curates four primary projects and three supporting projects, with HABITat last', () => {
     const { container } = render(<PortfolioLanding />)
     const primary = [...container.querySelectorAll('.projects-list > article')]
     const supporting = [...container.querySelectorAll('.supporting-work-grid > article')]
+    expect(primary.map(row => row.querySelector('.project-number')?.textContent)).toEqual(['01 / Crusoe', '02 / Nexus', '03 / NeuraNote', '04 / Trace'])
+    expect(supporting.map(row => row.querySelector('.project-number')?.textContent)).toEqual(['05 / ToniPR', '06 / Krokos Bio', '07 / HABITat'])
     expect(primary).toHaveLength(4)
     expect(supporting).toHaveLength(3)
     expect([...primary, ...supporting].map(row => row.querySelector('.case-link')?.getAttribute('href'))).toEqual(featuredCaseStudyOrder.map(slug => `/case-study/${slug}/`))
     expect(supporting.at(-1)).toHaveTextContent('07 / HABITat')
+    expect(supporting[0]).toHaveTextContent('onboarding, interview setup, and content review')
+    expect(within(supporting[0]).getByRole('link', { name: 'View published website' })).toHaveAttribute('href', 'https://tonipr.com/')
+    expect(supporting[1]).toHaveTextContent('published Squarespace build')
     expect(featuredCaseStudyOrder).not.toContain('flowops')
     expect(caseStudyOrder).toContain('flowops')
     expect(screen.getByRole('link', { name: 'Try the workspace' })).toHaveAttribute('href', 'https://www.anusharamachandran.com/lab/trace/')
@@ -58,7 +63,7 @@ describe('Featured portfolio projects', () => {
     expect(displayedAsset()).toBe(assets[2])
   })
 
-  it.each([['crusoe', 'trace'], ['habitat', 'crusoe']] as const)('takes %s to %s in the featured reading sequence', (slug: CaseStudySlug, next) => {
+  it.each([['crusoe', 'nexus'], ['nexus', 'neuranote'], ['neuranote', 'trace'], ['trace', 'tonipr'], ['tonipr', 'krokos'], ['krokos', 'habitat'], ['habitat', 'crusoe']] as const)('takes %s to %s in the featured reading sequence', (slug: CaseStudySlug, next) => {
     const { container } = render(<CaseStudyExperience slug={slug}><p>Project story</p></CaseStudyExperience>)
     expect(container.querySelector('.study-next')).toHaveAttribute('href', `/case-study/${next}`)
     if (slug === 'habitat') expect(container.querySelector('.study-cover .study-eyebrow')).toHaveTextContent('selected work / 07')

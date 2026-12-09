@@ -15,6 +15,7 @@ import { krokosDesignPreviews } from "./krokosDesignEvidence";
 import { toniProjectPreviews } from "./toniProjectPreviews";
 import { traceWorkspaceUrl, projectResources } from "./projectResources";
 import AllWorkShelf from "./AllWorkShelf";
+import { featuredCaseStudyOrder } from "./caseStudyProjects";
 import { Link } from "@/portfolio/compat";
 
 const ribbon = "/landing/editorial-flow.jpg";
@@ -149,18 +150,10 @@ const projectCatalog = [
   },
 ];
 
-const projects = [
-  "crusoe",
-  "trace",
-  "tonipr",
-  "krokos",
-  "nexus",
-  "neuranote",
-  "habitat",
-].map((path) => projectCatalog.find((project) => project.path === path)!);
+const projects = featuredCaseStudyOrder.map((path) => projectCatalog.find((project) => project.path === path)!);
 type Project = (typeof projects)[number];
 
-function ProjectImageSlideshow({ project }: { project: Project }) {
+function ProjectImageSlideshow({ project, compact = false }: { project: Project; compact?: boolean }) {
   const [activeImage, setActiveImage] = useState(0);
   const currentImage = project.images[activeImage] ?? project.images[0]!;
 
@@ -199,7 +192,7 @@ function ProjectImageSlideshow({ project }: { project: Project }) {
             src={currentImage.src}
             alt={currentImage.alt}
             loading="lazy"
-            sizes={['nexus', 'neuranote', 'habitat'].includes(project.path) ? '(max-width: 600px) calc(100vw - 40px), (max-width: 850px) 45vw, 320px' : '(max-width: 760px) calc(100vw - 40px), 464px'}
+            sizes={compact ? '(max-width: 600px) calc(100vw - 40px), (max-width: 850px) 45vw, 320px' : '(max-width: 760px) calc(100vw - 40px), 464px'}
           />
         )}
       </Link>
@@ -385,33 +378,30 @@ export default function PortfolioLanding() {
             ))}
           </div>
           <div className="supporting-work-heading" data-reveal>
-            <h2>More explorations</h2>
+            <h2>More work</h2>
             <p>
-              Responsive web, learning tools, and mobile interaction design.
+              Product interfaces, published websites, and mobile interaction design.
             </p>
           </div>
           <div className="supporting-work-grid">
             {projects.slice(4).map((project, index) => (
               <article className="supporting-project" key={project.path}>
-                <ProjectImageSlideshow project={project} />
+                <ProjectImageSlideshow project={project} compact />
                 <div className="supporting-project-copy" data-reveal>
                   <p className="project-number">
                     0{index + 5} / {project.name}
                   </p>
                   <h3>{project.type}</h3>
-                  <p>
-                    {project.path === "nexus"
-                      ? "A research-led question-to-answer experience with model controls and persistent history."
-                      : project.path === "neuranote"
-                        ? "A research-informed learning concept with a working browser prototype."
-                        : "A four-week mobile design sprint exploring encouraging habit formation."}
-                  </p>
+                  <p>{project.description}</p>
+                  <div className="project-entry-links">
                   <Link
                     className="case-link"
                     href={`/case-study/${project.path}/`}
                   >
                     View case study <ArrowUpRight size={16} />
                   </Link>
+                  {project.path === "tonipr" && <a className="case-link project-demo-link" href={projectResources.tonipr.website!.href} target="_blank" rel="noopener noreferrer">View published website <ArrowUpRight size={16} /></a>}
+                  </div>
                 </div>
               </article>
             ))}
