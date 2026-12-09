@@ -12,12 +12,12 @@ export const crusoeNarratives = {
       { title: 'Research', body: 'Audit first-run screens and compare cloud-product patterns.' },
       { title: 'Synthesize', body: 'Identify gaps in purpose, actions, and setup guidance.' },
       { title: 'Design', body: 'Build one pattern; adapt it to each resource.' },
-      { title: 'Review', body: 'Refine with the team; separate V1 from proposed V2.' },
+      { title: 'Review', body: 'Refine V1 with the team; design setup and recovery states for the next cycle.' },
     ],
     collaborationTitle: 'Refining the guidance with the people building it.',
     collaboration: [
       { title: 'Agree on the first-run gaps', partner: 'Design + product', body: 'Review the audit together and focus the system on the explanations and next actions a new customer needs.' },
-      { title: 'Separate V1 from V2', partner: 'Product + engineering', body: 'Keep the first-release pattern focused; document setup recommendations and state-aware guidance as a proposed next iteration.' },
+      { title: 'Separate V1 from V2', partner: 'Product + engineering', body: 'Keep the first-release pattern focused; design setup recommendations and state-aware guidance as V2 for the next cycle.' },
       { title: 'Refine words and visuals', partner: 'Design + brand + writing', body: 'Review the illustration, terminology, and amount of guidance so each product feels consistent without losing its specific context.' },
       { title: 'Make the states buildable', partner: 'Design + engineering', body: 'Document product variants, actions, and edge cases so the handoff explains behavior as well as the final screen.' },
     ],
@@ -28,7 +28,7 @@ export const crusoeNarratives = {
     takeaways: [
       { title: 'An empty state is a starting point.', body: 'Explain the resource, offer one action, and keep help nearby.' },
       { title: 'Consistency needs room for context.', body: 'Reuse the hierarchy, not identical copy for every product.' },
-      { title: 'Separate the foundation from the future.', body: 'Keep V1 buildable; document richer setup guidance as V2.' },
+      { title: 'Separate the foundation from the future.', body: 'Keep V1 buildable; design V2 setup, recovery, and completion as a connected system.' },
     ],
     next: 'Test first-resource creation and next-step comprehension by product and cohort.',
   },
