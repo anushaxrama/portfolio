@@ -313,12 +313,6 @@ export default function PortfolioLanding() {
             <p className="hero-description">
               I turn complex workflows into clear, thoughtful product experiences.
             </p>
-            <ul className="hero-stack" aria-label="Frontend tools">
-              <li>React</li>
-              <li>TypeScript</li>
-              <li>Next.js</li>
-              <li>HTML + CSS</li>
-            </ul>
             <div className="hero-actions">
               <a className="hero-cta" href="#projects">
                 <span className="circle-arrow">
