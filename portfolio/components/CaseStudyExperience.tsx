@@ -38,6 +38,7 @@ export default function CaseStudyExperience({ slug, children, preview }: { slug:
 
   return (
     <div ref={experience} data-study-slug={slug} className={`case-study-experience study-tone-${project.tone}${isProjectCollection ? ' study-project-collection' : ''}`}>
+      <nav className="study-return-nav" aria-label="Case study navigation"><div className="study-width"><Link href="/#projects" className="study-return-link"><span aria-hidden="true">←</span>Back to all projects</Link></div></nav>
       <div className="study-intro">
         <div className="study-intro-art" aria-hidden="true">
           <PortfolioImage src="/landing/editorial-flow.jpg" alt="" width={1376} height={768} decoding="async" />
@@ -68,7 +69,7 @@ export default function CaseStudyExperience({ slug, children, preview }: { slug:
         <div className="study-width">
           <p className="study-eyebrow">next case study / {next.category}</p>
           <Link href={`/case-study/${nextSlug}`} className="study-next"><div><h2>{next.name}</h2><p>{next.headline}</p></div><span aria-hidden="true">↗</span></Link>
-          <div className="study-footer-bottom"><Link href="/#all-work">← Browse all work</Link><a href="mailto:anusharama100@gmail.com">Let’s make something meaningful ↗</a><a href="#study-top">Back to top ↑</a></div>
+          <div className="study-footer-bottom"><Link href="/#projects">← Browse all work</Link><a href="mailto:anusharama100@gmail.com">Let’s make something meaningful ↗</a><a href="#study-top">Back to top ↑</a></div>
         </div>
       </footer>
     </div>
