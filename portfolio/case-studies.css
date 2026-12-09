@@ -919,7 +919,7 @@ html:has(.case-study-experience), body:has(.case-study-experience) { overflow: v
 .case-study-experience .crusoe-cost-flow-comparison li { position: relative; color: var(--foreground); font-size: 17px; line-height: 1.5; }
 .case-study-experience .crusoe-cost-flow-comparison li:not(:last-child)::after { position: absolute; right: -20px; content: '→'; color: var(--muted-foreground); }
 .case-study-experience .crusoe-cost-flow-comparison > div > p { margin: 16px 0 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
-.case-study-experience .crusoe-cost-story .crusoe-cost-evidence-note { max-width: 100ch; margin: 14px 0 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
+.case-study-experience .crusoe-cost-story .crusoe-cost-evidence-note { max-width: none; margin: 14px 0 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.7; }
 .case-study-experience .crusoe-cost-walkthrough { width: 100%; max-width: 1040px; margin: 28px auto 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--background); }
 .case-study-experience .crusoe-cost-walkthrough-media { background: #111916; }
 .case-study-experience .crusoe-cost-walkthrough-media video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 802; object-fit: contain; }
