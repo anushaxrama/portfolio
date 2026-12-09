@@ -131,7 +131,7 @@ const NEXUS_IMAGES = [
   { src: '/narbl/narbl-6.png', label: '5. Trusted by top students who need accuracy', why: 'Design decision: Accuracy matters for STEM. We leaned into that.' },
   { src: '/narbl/narbl-7.png', label: '6. Seamless integrations for homework and research', why: 'Design decision: Fit into existing workflows. No new habits required.' },
   { src: '/narbl/narbl-8.png', label: '7. Why choose Nexus: one answer, backed by many', why: 'Design decision: One answer. Backed by many. That\'s the differentiator.' },
-  { src: '/narbl/narbl-9.png?v=5', label: '8. The final experience, ready for the next question', why: 'Design decision: The chat is the core. Model selector visible. Ready for the next question.' },
+  { src: '/narbl/nexus-workspace-neutral.png', label: '8. The final experience, ready for the next question', why: 'Design decision: The chat is the core. Model selector visible. Ready for the next question.' },
 ]
 
 const FIGMA_IMAGES = [

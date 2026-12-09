@@ -22,7 +22,7 @@ const ribbon = "/landing/editorial-flow.jpg";
 const crusoeImage = "/landing/project-crusoe.png";
 const crusoeImage2 = "/landing/project-crusoe-2.png";
 const crusoeImage3 = "/landing/project-crusoe-3.png";
-const neuranoteImage = "/landing/project-neuranote.png";
+const neuranoteImage = "/neuranote/landing-current.jpg";
 const neuranoteImage2 = "/landing/project-neuranote-2.png";
 const neuranoteImage3 = "/landing/project-neuranote-3.png";
 
@@ -73,7 +73,7 @@ const projectCatalog = [
     path: "nexus",
     images: [
       {
-        src: "/narbl/narbl-9.png?v=5",
+        src: "/narbl/nexus-workspace-neutral.png",
         alt: "Nexus question composer, model controls, and conversation history",
       },
       {
@@ -95,7 +95,7 @@ const projectCatalog = [
     tags: ["React + TypeScript", "Stateful interfaces"],
     path: "neuranote",
     images: [
-      { src: neuranoteImage, alt: "NeuraNote learning dashboard" },
+      { src: neuranoteImage, alt: "Updated NeuraNote landing page with a connected concept-map illustration" },
       { src: neuranoteImage2, alt: "NeuraNote concept mapping interface" },
       { src: neuranoteImage3, alt: "NeuraNote review experience" },
     ],

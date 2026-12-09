@@ -57,6 +57,10 @@
     "width": 1024,
     "height": 502
   },
+  "/flowops-request-lifecycle.png": {
+    "width": 1024,
+    "height": 545
+  },
   "/flowops-role-admin.png": {
     "width": 1024,
     "height": 495
@@ -135,6 +139,12 @@
     "width": 1045,
     "height": 431
   },
+  "/images/crusoe/figjam-first-time-journey.png": {
+    "width": 1450,
+    "height": 1300,
+    "srcSet": "/media/328f73ae5273abe4-640.webp 640w, /media/328f73ae5273abe4-1280.webp 1280w",
+    "preview": "/media/328f73ae5273abe4-1280.webp"
+  },
   "/images/crusoe/figjam-research-synthesis.png": {
     "width": 1220,
     "height": 820,
@@ -210,12 +220,6 @@
   "/images/crusoe/final-instances-empty.png": {
     "width": 838,
     "height": 768
-  },
-  "/images/crusoe/final-instances-provisioning.png": {
-    "width": 1440,
-    "height": 900,
-    "srcSet": "/media/e3ff7c6332952573-640.webp 640w, /media/e3ff7c6332952573-1280.webp 1280w",
-    "preview": "/media/e3ff7c6332952573-1280.webp"
   },
   "/images/crusoe/usage-to-cost/story-screen-only/activity-history.jpg": {
     "width": 1280,
@@ -427,12 +431,6 @@
     "srcSet": "/media/339101c88a417efb-640.webp 640w, /media/339101c88a417efb-1280.webp 1280w, /media/339101c88a417efb-1920.webp 1920w",
     "preview": "/media/339101c88a417efb-1280.webp"
   },
-  "/landing/project-neuranote.png": {
-    "width": 2880,
-    "height": 1414,
-    "srcSet": "/media/8425d670b9d700cc-640.webp 640w, /media/8425d670b9d700cc-1280.webp 1280w, /media/8425d670b9d700cc-1920.webp 1920w",
-    "preview": "/media/8425d670b9d700cc-1280.webp"
-  },
   "/midfi-calendar.png": {
     "width": 854,
     "height": 1800,
@@ -521,15 +519,21 @@
     "srcSet": "/media/af3caa2f1ad9d727-640.webp 640w, /media/af3caa2f1ad9d727-1280.webp 1280w, /media/af3caa2f1ad9d727-1920.webp 1920w",
     "preview": "/media/af3caa2f1ad9d727-1280.webp"
   },
-  "/narbl/narbl-9.png": {
-    "width": 1024,
-    "height": 497
-  },
   "/narbl/narbl-figma.png": {
     "width": 1426,
     "height": 1356,
     "srcSet": "/media/00394a7ff6a80ba9-640.webp 640w, /media/00394a7ff6a80ba9-1280.webp 1280w",
     "preview": "/media/00394a7ff6a80ba9-1280.webp"
+  },
+  "/narbl/nexus-workspace-neutral.png": {
+    "width": 1800,
+    "height": 874,
+    "srcSet": "/media/c90bf70819d8d435-640.webp 640w, /media/c90bf70819d8d435-1280.webp 1280w, /media/c90bf70819d8d435-1800.webp 1800w",
+    "preview": "/media/c90bf70819d8d435-1280.webp"
+  },
+  "/neuranote/landing-current.jpg": {
+    "width": 1469,
+    "height": 772
   },
   "/neuranote/lofi-sketches-1.png": {
     "width": 1024,
@@ -542,6 +546,12 @@
     "height": 436,
     "srcSet": "/media/c5fb87efaab4d32b-640.webp 640w, /media/c5fb87efaab4d32b-1012.webp 1012w",
     "preview": "/media/c5fb87efaab4d32b-1012.webp"
+  },
+  "/neuranote/midfi-review.png": {
+    "width": 1706,
+    "height": 312,
+    "srcSet": "/media/e624b12b03433f8a-640.webp 640w, /media/e624b12b03433f8a-1280.webp 1280w, /media/e624b12b03433f8a-1706.webp 1706w",
+    "preview": "/media/e624b12b03433f8a-1280.webp"
   },
   "/neuranote/midfi-wireframes.png": {
     "width": 1758,

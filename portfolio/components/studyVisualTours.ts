@@ -13,7 +13,7 @@ export const studyVisualTours: Partial<Record<CaseStudySlug, readonly TourScreen
     { label: 'The credibility', src: '/krokos/redesign-press-coverage.jpg', alt: 'Krokos Press page with publishers, dates, headlines, and article links', title: 'Give the story an inspectable source.', note: 'Publisher names, dates, and article links carry the same visual language into the Press page.' },
   ],
   neuranote: [
-    { label: 'Enter the workspace', src: '/landing/project-neuranote.png', alt: 'NeuraNote learning workspace introduction', title: 'A quieter starting point for learning.', note: 'Capture, connections, and review belong to the same learning system, rather than three disconnected tasks.' },
+    { label: 'Enter the workspace', src: '/neuranote/landing-current.jpg', alt: 'NeuraNote landing page with ideas, memory, recall, and connections linked to learning', title: 'A quieter starting point for learning.', note: 'Capture, connections, and review belong to the same learning system, rather than three disconnected tasks.' },
     { label: 'Connect ideas', src: '/neuranote/neuranote-5.png', alt: 'NeuraNote concept map interface', title: 'Turn isolated notes into connected concepts.', note: 'The concept map makes relationships visible so the learner can inspect how ideas fit together.' },
     { label: 'Return to review', src: '/neuranote/neuranote-6.png', alt: 'NeuraNote active review interface', title: 'Make returning an active task.', note: 'Recall prompts provide a next step beyond rereading. The design proposes a review habit; learning gains are not measured.' },
   ],

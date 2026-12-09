@@ -19,7 +19,7 @@ describe('Nexus process and evidence', () => {
   it('shows relevant captured UI and removes unrelated Figma exports', () => {
     const { container } = render(<NexusCaseStudy />)
     const image = screen.getByRole('img')
-    expect(image).toHaveAttribute('src', '/narbl/narbl-9.png?v=5')
+    expect(image).toHaveAttribute('src', '/narbl/nexus-workspace-neutral.png')
     expect(image.closest('a')).toHaveAttribute('href', image.getAttribute('src'))
     expect(container.querySelector('img[src*="figma-iteration"]')).toBeNull()
   })

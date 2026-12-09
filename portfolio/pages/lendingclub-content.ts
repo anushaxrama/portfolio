@@ -209,7 +209,7 @@ export const PRESENTATION_PROJECTS: PresentationProject[] = [
           { kind: 'image', src: '/narbl/narbl-6.png', caption: 'Trust signals' },
           { kind: 'image', src: '/narbl/narbl-7.png', caption: 'Integrations' },
           { kind: 'image', src: '/narbl/narbl-8.png', caption: 'Value proposition' },
-          { kind: 'image', src: '/narbl/narbl-9.png', caption: 'Final product overview' },
+          { kind: 'image', src: '/narbl/nexus-workspace-neutral.png', caption: 'Final product overview' },
         ],
         internshipBridge: '',
       },

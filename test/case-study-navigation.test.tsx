@@ -13,7 +13,7 @@ describe('Case study section navigation', () => {
     const { container } = render(<CaseStudyExperience slug="neuranote"><p>Project story</p></CaseStudyExperience>)
     expect(container.firstElementChild).toHaveClass('study-tone-purple')
     expect(container.firstElementChild).not.toHaveClass('study-tone-green')
-    expect(container.querySelector('.study-product-stage img')).toHaveAttribute('src', '/landing/project-neuranote.png')
+    expect(container.querySelector('.study-product-stage img')).toHaveAttribute('src', '/neuranote/landing-current.jpg')
   })
 
   it('reuses the landing-page rainbow as a decorative background confined to the introduction', () => {

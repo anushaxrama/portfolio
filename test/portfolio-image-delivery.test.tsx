@@ -7,14 +7,14 @@ import media from '@/portfolio/components/responsive-media.json'
 afterEach(cleanup)
 describe('Portfolio image delivery', () => {
   it('preserves the evidence source while supplying a compact responsive delivery', () => {
-    render(<PortfolioImage src="/landing/project-neuranote.png" alt="Learning preview" />)
+    render(<PortfolioImage src="/narbl/nexus-workspace-neutral.png" alt="Workspace preview" />)
     const image = screen.getByRole('img')
-    expect(image).toHaveAttribute('src', '/landing/project-neuranote.png')
+    expect(image).toHaveAttribute('src', '/narbl/nexus-workspace-neutral.png')
     expect(image.getAttribute('srcset')).toMatch(/640w.*1280w/)
     expect(image).toHaveAttribute('loading', 'lazy')
     expect(image).toHaveAttribute('decoding', 'async')
-    expect(image).toHaveAttribute('width', '2880')
-    expect(image).toHaveAttribute('height', '1414')
+    expect(image).toHaveAttribute('width', '1800')
+    expect(image).toHaveAttribute('height', '874')
   })
   it('loads critical art eagerly and leaves unknown or external images usable', () => {
     const { rerender } = render(<PortfolioImage src="/landing/editorial-flow.jpg" alt="Art" fetchPriority="high" />)
