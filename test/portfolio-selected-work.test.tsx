@@ -1,7 +1,5 @@
-import { existsSync } from 'node:fs'
-import { resolve } from 'node:path'
 import type { ComponentProps } from 'react'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import PortfolioLanding from '@/portfolio/components/PortfolioLanding'
 import CaseStudyExperience from '@/portfolio/components/CaseStudyExperience'
@@ -43,24 +41,17 @@ describe('Featured portfolio projects', () => {
     window.history.replaceState({}, '', '/')
   })
 
-  it('uses the original HABITat designs in an operable case-study slideshow', () => {
+  it('shows only the centered phone composition in the HABITat homepage preview', () => {
     render(<PortfolioLanding />)
-    const gallery = screen.getByLabelText('HABITat image slideshow')
-    const displayedAsset = () => {
-      const image = gallery.querySelector('img, svg image')
-      return image?.getAttribute('data-original-src') ?? image?.getAttribute('src') ?? image?.getAttribute('href')
-    }
-    const assets = ['/habitat/habitat-hero.png', '/habitat/home-screen.jpeg', '/habitat/shared-habits.jpeg']
-    expect(within(gallery).getByRole('link', { name: 'View HABITat case study' })).toHaveAttribute('href', '/case-study/habitat/')
-    for (const [index, asset] of assets.entries()) {
-      fireEvent.click(within(gallery).getByRole('button', { name: `Show HABITat image ${index + 1}` }))
-      expect(displayedAsset()).toBe(asset)
-      expect(existsSync(resolve('public', asset.slice(1)))).toBe(true)
-    }
-    fireEvent.click(within(gallery).getByRole('button', { name: 'Next HABITat image' }))
-    expect(displayedAsset()).toBe(assets[0])
-    fireEvent.click(within(gallery).getByRole('button', { name: 'Previous HABITat image' }))
-    expect(displayedAsset()).toBe(assets[2])
+    const preview = screen.getByLabelText('HABITat project preview')
+    expect(preview).toHaveClass('project-card-slideshow-single')
+    expect(within(preview).queryByRole('button')).not.toBeInTheDocument()
+    expect(within(preview).getAllByRole('img')).toHaveLength(1)
+    const artwork = within(preview).getByRole('img')
+    expect(artwork).toHaveAttribute('viewBox', '60 48 476 380')
+    expect(artwork).toHaveAttribute('preserveAspectRatio', 'xMidYMid meet')
+    expect(artwork.querySelector('image')).toHaveAttribute('data-original-src', '/habitat/habitat-hero.png')
+    expect(within(preview).getByRole('link', { name: 'View HABITat case study' })).toHaveAttribute('href', '/case-study/habitat/')
   })
 
   it.each([['crusoe', 'nexus'], ['nexus', 'neuranote'], ['neuranote', 'trace'], ['trace', 'tonipr'], ['tonipr', 'krokos'], ['krokos', 'habitat'], ['habitat', 'crusoe']] as const)('takes %s to %s in the featured reading sequence', (slug: CaseStudySlug, next) => {

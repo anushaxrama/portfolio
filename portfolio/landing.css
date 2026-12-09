@@ -335,13 +335,20 @@ a:hover .circle-arrow { background: var(--primary); color: var(--primary-foregro
 }
 
 .project-card-slideshow .image-slideshow-controls {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  justify-items: center;
+  margin-inline: auto;
   position: static;
   transform: none;
   width: 250px;
   max-width: 100%;
-  justify-content: space-between;
   box-shadow: none;
 }
+.project-card-slideshow .image-slideshow-dots { justify-content: center; }
+/* Keep the full ToniPR screen centered independently of the control count. */
+.project-card-slideshow-tonipr .project-image-stage { display: grid; place-items: center; }
+.project-card-slideshow-tonipr .project-image-stage > img { position: static; inset: auto; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
 
 /* Phone captures use the same canvas, with room around the complete device. */
 .project-card-slideshow-habitat .project-image-stage {

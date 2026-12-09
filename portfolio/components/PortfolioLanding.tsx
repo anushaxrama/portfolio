@@ -135,16 +135,8 @@ const projectCatalog = [
       {
         src: "/habitat/habitat-hero.png",
         alt: "HABITat sign-in and habitat profile phone previews",
-        // Frame the visible phones, excluding the source's transparent top margin.
-        artworkBounds: "68 55 458 366",
-      },
-      {
-        src: "/habitat/home-screen.jpeg",
-        alt: "HABITat home screen with habit progress and animal rewards",
-      },
-      {
-        src: "/habitat/shared-habits.jpeg",
-        alt: "HABITat shared habits and social accountability interface",
+        // Center the complete phone artwork with balanced transparent margins.
+        artworkBounds: "60 48 476 380",
       },
     ],
   },
@@ -167,8 +159,8 @@ function ProjectImageSlideshow({ project, compact = false }: { project: Project;
 
   return (
     <div
-      className={`project-image-link project-card-slideshow${project.images.length === 1 ? " project-card-slideshow-single" : ""}${project.path === "habitat" ? " project-card-slideshow-habitat" : ""}${project.images.length > 5 ? " project-card-slideshow-expanded" : ""}`}
-      aria-label={`${project.name} image slideshow`}
+      className={`project-image-link project-card-slideshow${project.images.length === 1 ? " project-card-slideshow-single" : ""}${project.path === "habitat" ? " project-card-slideshow-habitat" : ""}${project.path === "tonipr" ? " project-card-slideshow-tonipr" : ""}${project.images.length > 5 ? " project-card-slideshow-expanded" : ""}`}
+      aria-label={`${project.name} ${project.images.length === 1 ? "project preview" : "image slideshow"}`}
       data-reveal
     >
       <Link
@@ -181,6 +173,7 @@ function ProjectImageSlideshow({ project, compact = false }: { project: Project;
             key={`${project.path}-${activeImage}`}
             className="project-preview-artwork"
             viewBox={currentImage.artworkBounds}
+            preserveAspectRatio="xMidYMid meet"
             role="img"
             aria-label={currentImage.alt}
           >
@@ -196,7 +189,7 @@ function ProjectImageSlideshow({ project, compact = false }: { project: Project;
           />
         )}
       </Link>
-      <div className="project-slideshow-navigation">
+      <div className="project-slideshow-navigation" aria-hidden={project.images.length === 1 ? true : undefined}>
         {project.images.length > 1 && (
           <div
             className="image-slideshow-controls"
