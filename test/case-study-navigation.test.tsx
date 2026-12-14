@@ -9,22 +9,18 @@ vi.mock('@/portfolio/compat', () => ({ Link: (props: ComponentProps<'a'>) => <a 
 afterEach(cleanup)
 
 describe('Case study section navigation', () => {
-  it('uses a purple NeuraNote backdrop while preserving its product preview', () => {
+  it('preserves the NeuraNote product preview and its internal theme', () => {
     const { container } = render(<CaseStudyExperience slug="neuranote"><p>Project story</p></CaseStudyExperience>)
     expect(container.firstElementChild).toHaveClass('study-tone-purple')
     expect(container.firstElementChild).not.toHaveClass('study-tone-green')
     expect(container.querySelector('.study-product-stage img')).toHaveAttribute('src', '/neuranote/landing-current.jpg')
   })
 
-  it('reuses the landing-page rainbow as a decorative background confined to the introduction', () => {
-    const { container } = render(<CaseStudyExperience slug="crusoe"><p>Project story</p></CaseStudyExperience>)
-    const artwork = container.querySelector('.study-intro-art')!
-    expect(artwork).toHaveAttribute('aria-hidden', 'true')
-    expect(artwork.querySelector('img')).toHaveAttribute('src', '/landing/editorial-flow.jpg')
-    expect(artwork.querySelector('img')).toHaveAttribute('alt', '')
-    expect(container.querySelector('.study-intro .study-header')).toBeNull()
-    expect(container.querySelector('.study-intro .study-cover')).toBeInTheDocument()
-    expect(container.querySelector('.study-original-content .study-intro-art')).toBeNull()
+  it.each(caseStudyOrder)('opens %s without decorative background artwork', slug => {
+    const { container } = render(<CaseStudyExperience slug={slug}><p>Project story</p></CaseStudyExperience>)
+    expect(container.querySelector('.study-intro-art')).toBeNull()
+    expect(container.querySelector('.study-cover')).toBeInTheDocument()
+    expect(container.querySelector('img[src="/landing/editorial-flow.jpg"]')).toBeNull()
   })
 
   it.each(caseStudyOrder)('opens %s with a return control and without the portfolio masthead', slug => {

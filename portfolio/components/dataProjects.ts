@@ -20,7 +20,7 @@ export const dataProjects = {
     headline: 'Keep forecasts, observations, and estimates distinct.',
     description: 'A pipeline and dashboard for the carbon associated with each unit of electricity on Great Britain’s grid. I built ingestion, revision handling, analytical queries, and an interface that distinguishes recorded observations from forecasts and missing data.',
     image: '/data-projects/signalflow.jpg', imageAlt: 'SignalFlow grid carbon intensity dashboard', tone: 'green',
-    meta: [['Role', 'Independent designer & engineer'], ['Stack', 'Python, SQL, FastAPI, Kafka, dbt'], ['Source', 'NESO Carbon Intensity API'], ['Status', 'Recorded local execution']],
+    meta: [['Role', 'Independent designer & engineer'], ['Stack', 'Python, SQL, FastAPI, Kafka, dbt'], ['Source', 'NESO Carbon Intensity API'], ['Status', 'Local direct + container paths verified']],
     summary: [['Problem', 'Delayed actuals and revised forecasts can produce misleading comparisons.'], ['Built', 'Preserved revisions and missing actuals so the interface does not compare a forecast as if it were an observation.'], ['Evidence', 'Source code, recorded ingestion, exact replay, and quality checks.']],
   },
   'patient-journey': {
@@ -84,8 +84,8 @@ export const dataProjectStories: Record<DataProjectSlug, {
       { title: 'Keep missing values meaningful.', body: 'Unknown actuals stay null and are excluded from forecast-error calculations. The workload comparison rejects incomplete windows rather than quietly filling gaps.' },
       { title: 'Start with a complete, small data path.', body: 'SQLite and FastAPI provide a working vertical slice before optional PostgreSQL, Kafka, dbt, and Airflow services. Both ingestion paths share validation and materialization logic.' },
     ],
-    result: 'The recorded seven-day backfill contains 672 source events and 336 intensity intervals. Exact replay added no events. Historical workload comparisons demonstrate timing sensitivity, not measured operational savings.',
-    next: 'Extend the recorded replay and domain checks into broker/database outage recovery. Verify freshness, offset recovery, and alert delivery under realistic load before claiming distributed throughput or operating savings.',
+    result: 'The recorded direct-path backfill contains 672 source events and 336 intensity intervals; exact replay added no events. A separate PostgreSQL/Kafka snapshot replayed 674 payloads without changing counts and reached zero lag. The December 14 update connects requirements to acceptance checks and explains the ingestion trade study. Historical workload comparisons demonstrate timing sensitivity, not measured operational savings.',
+    next: 'Extend the documented commit-order and replay checks into controlled broker/database outage recovery. Compare throughput and recovery time on the same snapshot and hardware, then verify freshness and alert delivery before making operating claims.',
     evidence: [{ label: 'Verification record', href: 'https://github.com/anusharama100/signalflow/blob/main/docs/verification.md' }, { label: 'Architecture', href: 'https://github.com/anusharama100/signalflow/blob/main/docs/architecture.md' }],
   },
   'patient-journey': {

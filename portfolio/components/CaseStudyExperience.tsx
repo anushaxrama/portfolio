@@ -40,9 +40,6 @@ export default function CaseStudyExperience({ slug, children, preview }: { slug:
     <div ref={experience} data-study-slug={slug} className={`case-study-experience study-tone-${project.tone}${isProjectCollection ? ' study-project-collection' : ''}`}>
       <nav className="study-return-nav" aria-label="Case study navigation"><div className="study-width"><Link href="/#projects" className="study-return-link"><span aria-hidden="true">←</span>Back to all projects</Link></div></nav>
       <div className="study-intro">
-        <div className="study-intro-art" aria-hidden="true">
-          <PortfolioImage src="/landing/editorial-flow.jpg" alt="" width={1376} height={768} decoding="async" />
-        </div>
         <header className="study-cover" id="study-top">
           <div className="study-width">
             <div className={`study-cover-overview${isProjectCollection ? '' : ' study-cover-overview-visual'}`}><div className="study-cover-copy">

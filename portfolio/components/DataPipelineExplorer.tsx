@@ -24,7 +24,7 @@ const notes: Record<DataProjectSlug, readonly string[]> = {
     'Validation preserves the source payload and distinguishes exact repeats from changed records.',
     'The storage model retains revisions and prevents a delayed forecast from replacing a known actual.',
     'Queries preserve missing actuals and reject incomplete comparison windows.',
-    'The dashboard presents historical comparisons with their freshness and uncertainty visible.',
+    'The dashboard presents historical comparisons with freshness and uncertainty visible. The separate dbt mart is an analytical consumption layer; the API queries base tables directly.',
   ],
   'patient-journey': [
     'Demonstration records are synthetic. This path does not connect to a hospital EHR.',

@@ -54,8 +54,6 @@
 @media (max-width: 899px) { .case-study-experience { --study-return-height: 64px; } .case-study-experience .study-return-link { min-height: 44px; padding: 8px 16px; font-size: 15px; } }
 @media print { .case-study-experience .study-return-nav { display: none; } }
 .study-intro { position: relative; isolation: isolate; }
-.study-intro-art { position: absolute; z-index: -1; top: 0; right: 0; width: min(980px, 78%); height: 520px; overflow: hidden; pointer-events: none; user-select: none; mask-image: linear-gradient(to bottom, black 28%, transparent 100%); }
-.study-intro-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: .42; filter: saturate(1.08); mask-image: linear-gradient(to right, transparent, black 34%); }
 .study-intro :is(.study-eyebrow, .study-description, .study-meta dt) { color: oklch(.4 0 0); }
 .study-cover { padding: 60px 0 0; }
 .study-eyebrow { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted-foreground); text-transform: lowercase; font: 400 12px/1.6 'DM Sans', sans-serif; letter-spacing: 0; }

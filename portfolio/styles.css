@@ -22,6 +22,7 @@
 @import "./case-study-editorial.css";
 @import "./case-study-interactions.css";
 @import "./case-study-polish.css";
+@import "./data-case-studies.css";
 
 @custom-variant dark (&:is(.dark *));
 

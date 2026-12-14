@@ -66,7 +66,7 @@ export const dataProjectProcess: Record<DataProjectSlug, Process> = {
     verification: [
       ['Seven-day backfill', 'The recorded run contains 672 source events and 336 intensity intervals.', 'Recorded local run'],
       ['Exact replay and domain rules', 'Exact replay added no events. Existing domain checks cover missing actuals, source revisions, and comparison eligibility.', 'Recorded replay and checks'],
-      ['Distributed operation', 'Broker/database outage recovery, freshness, and alert delivery under load need additional execution evidence.', 'Next operational check'],
+      ['Container integration', 'A separate PostgreSQL/Kafka replay reached zero lag without changing counts. Two dbt models and 12 checks passed; outage recovery under load remains separate follow-up work.', 'Recorded local integration'],
     ],
     reflection: 'The most important interface state can be the absence of a number. Preserving missingness and source revisions made both the calculation and its explanation more honest.',
   },

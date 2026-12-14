@@ -3,6 +3,10 @@
 .study-cover-visual { min-width: 0; }
 .case-study-experience .study-cover-visual :is(.study-width, .study-visual-tour) { width: 100%; max-width: none; margin: 0; }
 .study-cover-still { border: 1px solid var(--border); border-radius: 10px; }
+/* A neutral opening lets each product's own visual language lead. */
+.case-study-experience .study-cover .study-product-stage,
+.case-study-experience .study-cover .study-tour-frame { background: var(--background); }
+.case-study-experience .study-cover .data-project-preview { border: 1px solid var(--border); border-radius: 8px; }
 .study-cover-still > a { display: block; }
 .study-cover-still img { display: block; width: 100%; height: auto; max-height: 500px; object-fit: contain; }
 .study-evidence-switcher { min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow: clip; background: var(--background); }
