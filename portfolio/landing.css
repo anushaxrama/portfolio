@@ -356,7 +356,7 @@ a:hover .circle-arrow { background: var(--primary); color: var(--primary-foregro
   background: #f4f7f0;
 }
 
-/* Reveal each block once; keep the screenshot canvas and its controls together. */
+/* Animate on entry only: no hidden waiting state or layout shifts. */
 .landing-page [data-reveal].reveal-ready {
   opacity: 1;
   transform: none;
@@ -368,7 +368,24 @@ a:hover .circle-arrow { background: var(--primary); color: var(--primary-foregro
 .landing-page [data-reveal].reveal-ready.is-visible {
   opacity: 1;
   transform: none;
-  animation: project-image-in .28s ease-out;
+  animation: landing-scroll-in 620ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.landing-page :is(.project-info, .supporting-project-copy).reveal-ready.is-visible {
+  animation-delay: 70ms;
+}
+.landing-page [data-reveal]:focus-within {
+  animation: none !important;
+}
+@keyframes landing-scroll-in {
+  from { opacity: .35; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .landing-page [data-reveal].reveal-ready.is-visible { animation-duration: 520ms; animation-delay: 0ms; }
+  @keyframes landing-scroll-in {
+    from { opacity: .5; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing-page [data-reveal].reveal-ready {

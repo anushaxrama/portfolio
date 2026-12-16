@@ -16,6 +16,7 @@ import { toniProjectPreviews } from "./toniProjectPreviews";
 import { traceWorkspaceUrl, projectResources } from "./projectResources";
 import AllWorkShelf from "./AllWorkShelf";
 import { featuredCaseStudyOrder } from "./caseStudyProjects";
+import { useLandingMotion } from "./useLandingMotion";
 import { Link } from "@/portfolio/compat";
 
 const ribbon = "/landing/editorial-flow.jpg";
@@ -237,43 +238,13 @@ function ProjectImageSlideshow({ project, compact = false }: { project: Project;
 }
 export default function PortfolioLanding() {
   const pageRef = useRef<HTMLDivElement>(null);
+  useLandingMotion(pageRef);
   useEffect(() => {
     // Retire saved focus links without changing the project destination or other parameters.
     const url = new URL(window.location.href);
     if (!url.searchParams.has('view')) return;
     url.searchParams.delete('view');
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
-  }, []);
-  useEffect(() => {
-    const page = pageRef.current;
-    if (!page) return;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion || !("IntersectionObserver" in window)) return;
-
-    const elements = page.querySelectorAll<HTMLElement>("[data-reveal]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
-    );
-    elements.forEach((element) => {
-      element.classList.add("reveal-ready");
-      observer.observe(element);
-    });
-    return () => {
-      observer.disconnect();
-      elements.forEach((element) =>
-        element.classList.remove("reveal-ready", "is-visible"),
-      );
-    };
   }, []);
 
   return (
@@ -424,7 +395,7 @@ export default function PortfolioLanding() {
               </span>
             </a>
           </div>
-          <div className="footer-bottom">
+          <div className="footer-bottom" data-reveal>
             <span>
               © {new Date().getUTCFullYear()}{" "}
               <span className="person-name">Anusha Ramachandran</span>
