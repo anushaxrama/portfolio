@@ -1,0 +1,297 @@
+{
+  "version": "grouped-discharge-v2-da21942c25a1-754e99f2",
+  "executed_at": "2026-12-16T18:00:05.172387+00:00",
+  "dataset_sha256": "da21942c25a10a51a8842907ab01a8530b06232616b17d317441d592a20c4359",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "aarch64",
+    "sklearn": "1.7.1",
+    "numpy": "2.2.6",
+    "xgboost": "3.0.5"
+  },
+  "rows": 101766,
+  "unique_patients": 71518,
+  "target": "readmitted == <30",
+  "prediction_moment": "At discharge; uses stay and discharge attributes.",
+  "train_encounters": 81613,
+  "validation_encounters": 20153,
+  "train_patients": 57214,
+  "validation_patients": 14304,
+  "patient_overlap": 0,
+  "seed": 42,
+  "validation_prevalence": 0.10673348881059892,
+  "prevalence_baseline_brier": 0.09534145117691667,
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.6625683953397192,
+      "average_precision": 0.20015673357324834,
+      "brier_score": 0.22510390717690448,
+      "fit_seconds": 0.717,
+      "calibration": {
+        "mean_predicted": [
+          0.2484612267808761,
+          0.35158536027089293,
+          0.38015332877427527,
+          0.4051683129498918,
+          0.4303536373255446,
+          0.4586436969300476,
+          0.4939723500735547,
+          0.5336783872889183,
+          0.5930924312359701,
+          0.736503753915363
+        ],
+        "observed_fraction": [
+          0.03670634920634921,
+          0.054094292803970226,
+          0.06650124069478908,
+          0.07642679900744417,
+          0.08630952380952381,
+          0.1032258064516129,
+          0.11364764267990074,
+          0.1325062034739454,
+          0.14937965260545905,
+          0.24851190476190477
+        ]
+      },
+      "subgroups": {
+        "gender": [
+          {
+            "group": "Female",
+            "encounters": 10871,
+            "prevalence": 0.10642995124643546,
+            "roc_auc": 0.6580108118996738,
+            "average_precision": 0.19261234166024677
+          },
+          {
+            "group": "Male",
+            "encounters": 9280,
+            "prevalence": 0.10711206896551724,
+            "roc_auc": 0.6680228000880009,
+            "average_precision": 0.21066500893723442
+          },
+          {
+            "group": "Unknown/Invalid",
+            "encounters": 2,
+            "prevalence": 0.0,
+            "roc_auc": null,
+            "average_precision": null
+          }
+        ],
+        "age": [
+          {
+            "group": "[0-10)",
+            "encounters": 38,
+            "prevalence": 0.05263157894736842,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          {
+            "group": "[10-20)",
+            "encounters": 137,
+            "prevalence": 0.0364963503649635,
+            "roc_auc": 0.759090909090909,
+            "average_precision": 0.26853858248104734
+          },
+          {
+            "group": "[20-30)",
+            "encounters": 285,
+            "prevalence": 0.08070175438596491,
+            "roc_auc": 0.622967142383007,
+            "average_precision": 0.1297346862599395
+          },
+          {
+            "group": "[30-40)",
+            "encounters": 804,
+            "prevalence": 0.12313432835820895,
+            "roc_auc": 0.6562934307615158,
+            "average_precision": 0.2462273961268335
+          },
+          {
+            "group": "[40-50)",
+            "encounters": 1893,
+            "prevalence": 0.10195456946645536,
+            "roc_auc": 0.7009295946357816,
+            "average_precision": 0.22928222451931113
+          },
+          {
+            "group": "[50-60)",
+            "encounters": 3518,
+            "prevalence": 0.10119386014781126,
+            "roc_auc": 0.6929727309553759,
+            "average_precision": 0.2063361940937663
+          },
+          {
+            "group": "[60-70)",
+            "encounters": 4511,
+            "prevalence": 0.10308135668366215,
+            "roc_auc": 0.6601725320109069,
+            "average_precision": 0.1954977275410622
+          },
+          {
+            "group": "[70-80)",
+            "encounters": 5125,
+            "prevalence": 0.10926829268292683,
+            "roc_auc": 0.6605468627757786,
+            "average_precision": 0.20914982931222242
+          },
+          {
+            "group": "[80-90)",
+            "encounters": 3314,
+            "prevalence": 0.1216053108026554,
+            "roc_auc": 0.6316317075727986,
+            "average_precision": 0.1989748270151387
+          },
+          {
+            "group": "[90-100)",
+            "encounters": 528,
+            "prevalence": 0.08522727272727272,
+            "roc_auc": 0.5751552795031055,
+            "average_precision": 0.1186149423718415
+          }
+        ]
+      }
+    },
+    "xgboost": {
+      "roc_auc": 0.6702852144482526,
+      "average_precision": 0.21106598585464523,
+      "brier_score": 0.09113003426496827,
+      "fit_seconds": 0.518,
+      "calibration": {
+        "mean_predicted": [
+          0.03611091736771443,
+          0.057397512492559685,
+          0.06745580719141452,
+          0.07686743421235097,
+          0.08766528651753944,
+          0.10236155977541993,
+          0.11854131968678079,
+          0.13696728549879184,
+          0.16885519436659943,
+          0.26284182181079235
+        ],
+        "observed_fraction": [
+          0.03720238095238095,
+          0.04962779156327544,
+          0.06799007444168735,
+          0.07295285359801489,
+          0.0798611111111111,
+          0.1032258064516129,
+          0.11116625310173697,
+          0.13101736972704714,
+          0.15732009925558313,
+          0.2569444444444444
+        ]
+      },
+      "subgroups": {
+        "gender": [
+          {
+            "group": "Female",
+            "encounters": 10871,
+            "prevalence": 0.10642995124643546,
+            "roc_auc": 0.6643301802333248,
+            "average_precision": 0.20297179643109603
+          },
+          {
+            "group": "Male",
+            "encounters": 9280,
+            "prevalence": 0.10711206896551724,
+            "roc_auc": 0.6772133525264549,
+            "average_precision": 0.22245381086521526
+          },
+          {
+            "group": "Unknown/Invalid",
+            "encounters": 2,
+            "prevalence": 0.0,
+            "roc_auc": null,
+            "average_precision": null
+          }
+        ],
+        "age": [
+          {
+            "group": "[0-10)",
+            "encounters": 38,
+            "prevalence": 0.05263157894736842,
+            "roc_auc": null,
+            "average_precision": null
+          },
+          {
+            "group": "[10-20)",
+            "encounters": 137,
+            "prevalence": 0.0364963503649635,
+            "roc_auc": 0.7878787878787878,
+            "average_precision": 0.18167224080267558
+          },
+          {
+            "group": "[20-30)",
+            "encounters": 285,
+            "prevalence": 0.08070175438596491,
+            "roc_auc": 0.6448722203783603,
+            "average_precision": 0.1446288486371522
+          },
+          {
+            "group": "[30-40)",
+            "encounters": 804,
+            "prevalence": 0.12313432835820895,
+            "roc_auc": 0.6661795257539939,
+            "average_precision": 0.2421206900291262
+          },
+          {
+            "group": "[40-50)",
+            "encounters": 1893,
+            "prevalence": 0.10195456946645536,
+            "roc_auc": 0.690408412069491,
+            "average_precision": 0.24547046437036096
+          },
+          {
+            "group": "[50-60)",
+            "encounters": 3518,
+            "prevalence": 0.10119386014781126,
+            "roc_auc": 0.6948569387885637,
+            "average_precision": 0.21598705880707608
+          },
+          {
+            "group": "[60-70)",
+            "encounters": 4511,
+            "prevalence": 0.10308135668366215,
+            "roc_auc": 0.6622234092878139,
+            "average_precision": 0.19481288559286897
+          },
+          {
+            "group": "[70-80)",
+            "encounters": 5125,
+            "prevalence": 0.10926829268292683,
+            "roc_auc": 0.6710833594116727,
+            "average_precision": 0.23030291509442008
+          },
+          {
+            "group": "[80-90)",
+            "encounters": 3314,
+            "prevalence": 0.1216053108026554,
+            "roc_auc": 0.6457157884059183,
+            "average_precision": 0.21834016625060038
+          },
+          {
+            "group": "[90-100)",
+            "encounters": 528,
+            "prevalence": 0.08522727272727272,
+            "roc_auc": 0.5814814814814815,
+            "average_precision": 0.11491685852194732
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "One patient-grouped holdout; no temporal or external validation.",
+    "Probabilities are not calibrated for care decisions; balanced logistic regression changes the class prior.",
+    "Historical observational data and subgroup proportions do not establish causality."
+  ],
+  "reproduction": {
+    "version": "grouped-discharge-v2-da21942c25a1-754e99f2",
+    "same_environment": true,
+    "max_metric_difference": 0.0,
+    "patient_overlap": 0,
+    "scope": "Fresh full-data fit; same container image and fixed patient-grouped split"
+  }
+}

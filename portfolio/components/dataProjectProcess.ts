@@ -71,43 +71,103 @@ export const dataProjectProcess: Record<DataProjectSlug, Process> = {
     reflection: 'The most important interface state can be the absence of a number. Preserving missingness and source revisions made both the calculation and its explanation more honest.',
   },
   'patient-journey': {
-    audience: 'A reviewer examining how synthetic records become cost and readmission views across a file-based analysis and warehouse design.',
-    success: 'Explain a derived field from extraction through cleaning to the dashboard, while keeping the demonstrated file path separate from the unfinished warehouse integration.',
-    inspection: [
-      ['Name the data correctly', 'The default extraction generates synthetic demonstration records. The project does not demonstrate a hospital EHR integration or real patient outcomes.'],
-      ['Keep layers reviewable', 'Raw bronze and cleaned silver Parquet layers expose what transformations do before warehouse loading. Derived fields should be traceable across both.'],
-      ['Check readiness by path', 'The dashboard can read silver files independently. That does not establish that the PostgreSQL loader and analytical schema run together from a clean environment.'],
+  "audience": "A reviewer examining how synthetic records become cost and readmission views across a file-based analysis and warehouse design.",
+  "success": "Reconcile the same synthetic population through files and SQL, keep filter definitions consistent, and preserve a valid publication after an interrupted replacement.",
+  "inspection": [
+    [
+      "Name the data correctly",
+      "The default extraction generates synthetic demonstration records. The project does not demonstrate a hospital EHR integration or real patient outcomes."
     ],
-    workflow: [
-      ['Inspect a source record', 'Begin with the synthetic record and the fields available for analysis. Avoid treating a generated example as evidence about a real clinical population.'],
-      ['Follow cleaning and derivation', 'Compare the bronze and silver representations before interpreting the cost and readmission views.'],
-      ['Choose the demonstrated path', 'Use the file-backed dashboard to review the analysis. Treat a complete warehouse execution as pending until the schema mismatch is resolved and outputs are reconciled.'],
+    [
+      "Keep layers reviewable",
+      "Raw bronze and cleaned silver Parquet layers expose what transformations do before warehouse loading. Derived fields should be traceable across both."
     ],
-    verification: [
-      ['Available implementation', 'Extraction, transformation, analytical SQL, a Streamlit interface, and an Airflow definition are present.', 'Implementation evidence'],
-      ['File-backed analysis', 'The dashboard has a silver-file path that is independent of PostgreSQL.', 'Bounded interface path'],
-      ['Fresh warehouse execution', 'Schema selection and end-to-end row reconciliation still need integration work.', 'Not established'],
+    [
+      "Check readiness by path",
+      "The dashboard can read silver files independently. The completed native and container runs also exercise the PostgreSQL path and reconcile its output."
+    ]
+  ],
+  "workflow": [
+    [
+      "Inspect a source record",
+      "Begin with the synthetic record and the fields available for analysis. Avoid treating a generated example as evidence about a real clinical population."
     ],
-    reflection: 'Being explicit about an incomplete boundary makes the project easier to assess. A working interface and a complete data platform are different deliverables and should have separate evidence.',
-  },
+    [
+      "Follow cleaning and derivation",
+      "Compare the bronze and silver representations before interpreting the cost and readmission views."
+    ],
+    [
+      "Compare the two input paths",
+      "Choose Parquet or PostgreSQL explicitly and inspect the same date/state cohort. The interface, analytical totals and exported claim rows follow the shared selection."
+    ]
+  ],
+  "verification": [
+    [
+      "Full pipeline",
+      "30,100 synthetic records across four entities reconcile between files and the warehouse.",
+      "Executed"
+    ],
+    [
+      "Recovery",
+      "Repeat load, constraints and rollback pass in the isolated test database.",
+      "Nine integration tests"
+    ],
+    [
+      "Orchestration",
+      "All three Airflow stages completed in the isolated DAG test.",
+      "Executed"
+    ]
+  ],
+  "reflection": "Completing the publication boundary required shared definitions, constraints and actual failure checks. The interface and warehouse now have separate, executed verification."
+},
   'diabetes-readmission': {
-    audience: 'A reviewer comparing historical encounter patterns and two predictive-model approaches in an educational application.',
-    success: 'Make the evaluation population, patient-level split, and comparison metrics visible without presenting exploratory model output as a clinical decision tool.',
-    inspection: [
-      ['Separate encounters from people', 'One patient can have multiple hospital encounters. Counts and evaluation splits need to identify which unit they represent.'],
-      ['Prevent patient overlap', 'Grouping the split by patient identifier avoids placing one person’s encounters in both training and validation sets.'],
-      ['Define the evaluation question', 'Readmission within 30 days is the target. Descriptive subgroup patterns, predictive discrimination, probability calibration, and threshold decisions answer different questions.'],
+  "audience": "A reviewer comparing historical encounter patterns and two predictive-model approaches in an educational application.",
+  "success": "Make the evaluation population, patient-level split, and comparison metrics visible without presenting exploratory model output as a clinical decision tool.",
+  "inspection": [
+    [
+      "Separate encounters from people",
+      "One patient can have multiple hospital encounters. Counts and evaluation splits need to identify which unit they represent."
     ],
-    workflow: [
-      ['Explore the historical population', 'Use subgroup charts to inspect the available encounter data. The charts describe patterns; they do not identify the cause of readmission.'],
-      ['Compare models on the same split', 'Examine logistic regression and XGBoost using ROC-AUC and average precision. Keep the split and target definition consistent across the comparison.'],
-      ['Interpret predictions cautiously', 'A form can demonstrate model interaction, but it does not establish useful thresholds, calibration, or clinical readiness. Those require separate evaluation.'],
+    [
+      "Prevent patient overlap",
+      "Grouping the split by patient identifier avoids placing one person’s encounters in both training and validation sets."
     ],
-    verification: [
-      ['Leakage boundary', 'The implementation uses GroupShuffleSplit with patient identifiers.', 'Code-level evidence'],
-      ['Score reproduction', 'Earlier scores have not been reproduced for the current portfolio review, so no performance score is used as a headline result.', 'Reproduction pending'],
-      ['Generalization and thresholds', 'Calibration, subgroup performance, external validation, and threshold selection remain open.', 'Not established'],
+    [
+      "Define the evaluation question",
+      "Readmission within 30 days is the target. Descriptive subgroup patterns, predictive discrimination, probability calibration, and threshold decisions answer different questions."
+    ]
+  ],
+  "workflow": [
+    [
+      "Explore the historical population",
+      "Use subgroup charts to inspect the available encounter data. The charts describe patterns; they do not identify the cause of readmission."
     ],
-    reflection: 'The model comparison only becomes meaningful when its unit of evaluation is clear. The interface should make methodological choices inspectable instead of giving a small score difference more authority than it deserves.',
-  },
+    [
+      "Compare models on the same split",
+      "Examine logistic regression and XGBoost using ROC-AUC and average precision. Keep the split and target definition consistent across the comparison."
+    ],
+    [
+      "Inspect a saved model output",
+      "Load the documented example and compare the two validated outputs. The app displays the model version and assigns no unvalidated clinical risk category."
+    ]
+  ],
+  "verification": [
+    [
+      "Grouped evaluation",
+      "The full-data split has zero patient overlap.",
+      "Executed"
+    ],
+    [
+      "Reproduction",
+      "A second same-image fit matched ROC-AUC, average precision and Brier score exactly.",
+      "Executed"
+    ],
+    [
+      "Application",
+      "Saved-model serving, labels, validation and readiness pass the application suite.",
+      "14 tests"
+    ]
+  ],
+  "reflection": "The model comparison only becomes meaningful when its unit of evaluation is clear. The interface should make methodological choices inspectable instead of giving a small score difference more authority than it deserves."
+},
 }

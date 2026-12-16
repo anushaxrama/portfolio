@@ -24,21 +24,87 @@ export const dataProjects = {
     summary: [['Problem', 'Delayed actuals and revised forecasts can produce misleading comparisons.'], ['Built', 'Preserved revisions and missing actuals so the interface does not compare a forecast as if it were an observation.'], ['Evidence', 'Source code, recorded ingestion, exact replay, and quality checks.']],
   },
   'patient-journey': {
-    name: 'Patient Journey Insights', category: 'Data engineering · Synthetic healthcare analytics',
-    headline: 'Connect the pipeline to the questions a dashboard answers.',
-    description: 'A healthcare analytics project connecting synthetic claims, patients, providers, and prescriptions. The work follows extraction, cleaning, and warehouse loading through to a Streamlit dashboard.',
-    image: '/data-projects/patient-journey.svg', imageAlt: 'Pipeline schematic from synthetic records through transformation to analytical views', tone: 'blue',
-    meta: [['Role', 'Data analysis & engineering'], ['Stack', 'Python, Parquet, PostgreSQL, SQL'], ['Interface', 'Streamlit'], ['Data', 'Synthetic demonstration records']],
-    summary: [['Question', 'How do source records become usable cost and readmission views?'], ['Built', 'Separated raw, cleaned, and analytical layers; gave the dashboard a reviewable file-based path.'], ['Scope', 'Synthetic data; the file-based dashboard and warehouse path have different readiness levels.']],
-  },
+  "name": "Patient Journey Insights",
+  "category": "Data engineering · Synthetic healthcare analytics",
+  "headline": "Connect the pipeline to the questions a dashboard answers.",
+  "description": "A complete synthetic-data pipeline and analytics application. I connected seeded extraction, cleaned Parquet layers, transactional PostgreSQL publication, and a working Streamlit interface, then verified the same measures through both data paths.",
+  "image": "/data-projects/patient-journey-dashboard.jpg",
+  "imageAlt": "Working Patient Journey dashboard with synthetic claim metrics, data-source selection, date/state controls and analytical charts",
+  "tone": "blue",
+  "meta": [
+    [
+      "Role",
+      "Data analysis & engineering"
+    ],
+    [
+      "Stack",
+      "Python, Parquet, PostgreSQL, SQL"
+    ],
+    [
+      "Interface",
+      "Streamlit + Plotly"
+    ],
+    [
+      "Status",
+      "Native, Docker and Airflow execution verified"
+    ]
+  ],
+  "summary": [
+    [
+      "Problem",
+      "A rendered dashboard concealed an incomplete warehouse path, inconsistent units and inactive filters."
+    ],
+    [
+      "Built",
+      "Completed a constrained transaction-based publication and shared cohort logic across the file and SQL paths."
+    ],
+    [
+      "Evidence",
+      "30,100 synthetic records processed; nine integration tests and all three Airflow tasks passed."
+    ]
+  ]
+},
   'diabetes-readmission': {
-    name: 'Diabetes Readmission Explorer', category: 'Data analysis · Applied machine learning',
-    headline: 'Make model comparison easier to inspect.',
-    description: 'An educational analysis of historical hospital encounters involving diabetes. The application brings descriptive charts, a patient-grouped validation split, and a comparison of logistic regression and XGBoost into one interface.',
-    image: '/data-projects/diabetes-readmission.svg', imageAlt: 'Analysis schematic showing encounter exploration, patient-grouped splitting, and model comparison', tone: 'rose',
-    meta: [['Role', 'Data analyst'], ['Stack', 'Python, pandas, scikit-learn, XGBoost'], ['Interface', 'Flask, Express, JavaScript'], ['Scope', 'Educational model exploration']],
-    summary: [['Question', 'What can encounter data reveal about readmission patterns and model behavior?'], ['Approach', 'Split evaluation by patient and separated descriptive subgroup charts from predictive model comparison.'], ['Scope', 'Historical exploratory analysis; clinical calibration and external validation remain open.']],
-  },
+  "name": "Diabetes Readmission Explorer",
+  "category": "Data analysis · Applied machine learning",
+  "headline": "Make model comparison easier to inspect.",
+  "description": "A working historical encounter explorer with explicit training, saved model artifacts, patient-grouped evaluation, and a validated example workflow. I corrected the population and metric labels, reproduced the full-data comparison, and made the model version and interpretation visible.",
+  "image": "/data-projects/diabetes-readmission-evaluation.jpg",
+  "imageAlt": "Working Diabetes Readmission Explorer showing the patient-grouped evaluation and reproduced logistic regression and XGBoost metrics",
+  "tone": "rose",
+  "meta": [
+    [
+      "Role",
+      "Data analyst & application developer"
+    ],
+    [
+      "Stack",
+      "Python, pandas, scikit-learn, XGBoost"
+    ],
+    [
+      "Interface",
+      "Flask, JavaScript, optional Express"
+    ],
+    [
+      "Status",
+      "Full-data fit and clean-container application verified"
+    ]
+  ],
+  "summary": [
+    [
+      "Problem",
+      "Implicit training, inaccurate population labels and unvalidated risk categories obscured what the model comparison meant."
+    ],
+    [
+      "Built",
+      "Separated fitting from serving, saved versioned artifacts, and exposed accurate evaluation with validated inputs."
+    ],
+    [
+      "Evidence",
+      "101,766 encounters, 71,518 patients, zero split overlap; 14 application tests and exact same-image score reproduction."
+    ]
+  ]
+},
 } as const
 
 export type DataProjectSlug = keyof typeof dataProjects
@@ -89,27 +155,57 @@ export const dataProjectStories: Record<DataProjectSlug, {
     evidence: [{ label: 'Verification record', href: 'https://github.com/anusharama100/signalflow/blob/main/docs/verification.md' }, { label: 'Architecture', href: 'https://github.com/anusharama100/signalflow/blob/main/docs/architecture.md' }],
   },
   'patient-journey': {
-    question: 'What needs to happen between raw synthetic records and a dashboard that can explain costs and readmissions?',
-    source: 'The default extraction path generates demonstration records. These are synthetic examples, not a hospital EHR connection or evidence of clinical outcomes.',
-    pipeline: ['Synthetic records', 'Bronze Parquet', 'Cleaned silver layer', 'PostgreSQL + SQL', 'Streamlit analysis'],
-    decisions: [
-      { title: 'Keep intermediate layers inspectable.', body: 'Bronze and silver Parquet outputs separate extraction from cleaning, making it easier to inspect derived fields before warehouse loading.' },
-      { title: 'Give the dashboard a file-based path.', body: 'The Streamlit interface can read checked-in silver-layer files when PostgreSQL is unavailable. That makes the visual analysis reviewable independently of the full stack.' },
-      { title: 'Separate interface readiness from pipeline readiness.', body: 'A working file-based dashboard is not proof of a completed warehouse load. The loader’s schema selection still needs integration work, so the case study keeps those claims separate.' },
-    ],
-    result: 'The project includes extraction and transformation modules, analytical SQL, dashboard views, and an Airflow definition. A fresh full-stack execution has not been established, so no operational improvement metric is presented.',
-    next: 'Resolve the warehouse schema mismatch, run from a clean install, and reconcile row counts and derived fields between Parquet and SQL. Only then treat the warehouse path as demonstrated. Source remains private.',
-  },
+  "question": "What needs to happen between raw synthetic records and a dashboard that can explain costs and readmissions?",
+  "source": "The default extraction path generates demonstration records. These are synthetic examples, not a hospital EHR connection or evidence of clinical outcomes.",
+  "pipeline": [
+    "Synthetic records",
+    "Bronze Parquet",
+    "Cleaned silver layer",
+    "PostgreSQL + SQL",
+    "Streamlit analysis"
+  ],
+  "decisions": [
+    {
+      "title": "Keep intermediate layers inspectable.",
+      "body": "Bronze and silver Parquet outputs separate extraction from cleaning, making it easier to inspect derived fields before warehouse loading."
+    },
+    {
+      "title": "Give the dashboard a file-based path.",
+      "body": "The Streamlit interface can read checked-in silver-layer files when PostgreSQL is unavailable. That makes the visual analysis reviewable independently of the full stack."
+    },
+    {
+      "title": "Publish a verified snapshot.",
+      "body": "An explicit-schema transaction preserves constraints and views. Repeat-load and injected-failure checks verify the replacement boundary."
+    }
+  ],
+  "result": "The completed native and Docker runs processed 5,000 patients, 100 providers, 10,000 claims and 15,000 prescriptions. File and warehouse measures reconciled. Nine integration tests passed, the analytical SQL executed, and all three Airflow tasks succeeded. These are synthetic execution results, not patient or financial improvements.",
+  "next": "Extend the bounded snapshot loader with explicit schema migrations, versioned serving snapshots and larger-volume measurements. Keep future operational and data-governance requirements separate from the completed synthetic demonstration."
+},
   'diabetes-readmission': {
-    question: 'How can a model comparison show what was evaluated without presenting exploratory scores as clinical readiness?',
-    source: 'Historical hospital encounters involving diabetes, with readmission within 30 days as the target. Encounters and unique patients are different units and should not share one count label.',
-    pipeline: ['Encounter exploration', 'Feature preparation', 'Patient-grouped split', 'Logistic regression + XGBoost', 'Validation + charts'],
-    decisions: [
-      { title: 'Split by patient, not by encounter.', body: 'GroupShuffleSplit separates training and validation by patient identifier. This reduces leakage from encounters belonging to the same person appearing on both sides of the split.' },
-      { title: 'Compare discrimination and precision.', body: 'The application exposes ROC-AUC and average precision for logistic regression and XGBoost. A modest difference between models should not be presented as a large product outcome.' },
-      { title: 'Separate description from causation.', body: 'Age, medication, admission, and length-of-stay charts describe the dataset. They do not establish why a patient returns or validate the application’s probability thresholds.' },
-    ],
-    result: 'The implementation brings subgroup exploration, model comparison, and a prediction form into one workflow. Earlier reported scores have not been reproduced for this portfolio update, so they are not used as headline metrics.',
-    next: 'Reproduce the patient-grouped evaluation with versioned inputs, inspect calibration and subgroup performance, and correct encounter-versus-patient labels. Keep threshold choices exploratory. This educational project’s source remains private.',
-  },
+  "question": "How can a model comparison show what was evaluated without presenting exploratory scores as clinical readiness?",
+  "source": "Historical hospital encounters involving diabetes, with readmission within 30 days as the target. Encounters and unique patients are different units and should not share one count label.",
+  "pipeline": [
+    "Encounter exploration",
+    "Feature preparation",
+    "Patient-grouped split",
+    "Logistic regression + XGBoost",
+    "Validation + charts"
+  ],
+  "decisions": [
+    {
+      "title": "Split by patient, not by encounter.",
+      "body": "GroupShuffleSplit separates training and validation by patient identifier. This reduces leakage from encounters belonging to the same person appearing on both sides of the split."
+    },
+    {
+      "title": "Compare discrimination and precision.",
+      "body": "The application exposes ROC-AUC and average precision for logistic regression and XGBoost. A modest difference between models should not be presented as a large product outcome."
+    },
+    {
+      "title": "Separate description from causation.",
+      "body": "Age, medication, admission, and length-of-stay charts describe the dataset. They do not establish why a patient returns or establish useful clinical decision thresholds."
+    }
+  ],
+  "result": "The full-data evaluation uses 101,766 encounters from 71,518 patients. A seed-42 grouped holdout has zero patient overlap and 20,153 validation encounters. In the recorded Linux run, XGBoost achieved ROC-AUC 0.6703 and average precision 0.2111. Fourteen application tests passed; a second fit in the same image reproduced all three comparison metrics exactly.",
+  "next": "Add repeated grouped and temporal evaluations, investigate calibration, and assess external validity before considering decision thresholds. The current application is a complete educational workflow, with its private source and execution limits kept explicit."
+},
 }

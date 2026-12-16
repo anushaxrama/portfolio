@@ -1,0 +1,68 @@
+{
+  "executed_at": "2026-12-16T17:58:35.059799+00:00",
+  "data": "synthetic demonstration",
+  "counts": {
+    "claims": 10000,
+    "patients": 5000,
+    "providers": 100,
+    "prescriptions": 15000
+  },
+  "as_of_date": "2024-01-01",
+  "files": {
+    "claims": 10000,
+    "patients": 4281,
+    "providers": 100,
+    "cost": 50097767.89,
+    "readmissions": 1500,
+    "readmission_proportion": 0.15
+  },
+  "database": {
+    "claims": 10000,
+    "patients": 4281,
+    "providers": 100,
+    "cost": 50097767.89,
+    "readmissions": 1500,
+    "readmission_proportion": 0.15
+  },
+  "database_counts": {
+    "patients": 5000,
+    "providers": 100,
+    "claims": 10000,
+    "prescriptions": 15000
+  },
+  "counts_match": true,
+  "metric_parity": true,
+  "silver_fingerprints": {
+    "claims": "5ce345c2d1c4b5fc699185f9cb295e51abbf9219679dfc104e4986f36d967928",
+    "patients": "df644744d7814826aba6e4c94873f7f4399dff59d723330bf798259232f45cc9",
+    "providers": "3bad1a38936f69d96025e6ff4eac7624ebec8344bfb6c846ac9d82adb73f5ed0",
+    "prescriptions": "b4b9ddf68ee033207b3c104d12971c14f130b3eb292e6a5f1b6e4307928603a5"
+  },
+  "checks": {
+    "date": "2026-12-16",
+    "integration_tests": 9,
+    "database": "isolated PostgreSQL 16 test database",
+    "checks": [
+      "repeat-load counts and views",
+      "partial-failure rollback",
+      "foreign keys",
+      "file/database analytical parity",
+      "SQL percentage units",
+      "date/state filters",
+      "same-day cost and readmission boundaries",
+      "explicit source failure"
+    ],
+    "airflow_tasks": 3,
+    "analytical_sql_file_completed": true,
+    "data_scope": "synthetic demonstration; no measured patient or business outcomes"
+  },
+  "airflow": {
+    "dag": "healthcare_etl_pipeline",
+    "tasks": {
+      "extract": "success",
+      "publish": "success",
+      "transform": "success"
+    },
+    "mode": "isolated local DAG test; not a production schedule"
+  }
+}

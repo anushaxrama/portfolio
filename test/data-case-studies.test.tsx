@@ -40,10 +40,12 @@ describe('Data case studies', () => {
     expect(evidence).toHaveTextContent('December 14')
   })
 
-  it.each(['patient-journey', 'diabetes-readmission'] as const)('keeps %s findings distinct from completed fixes and measured outcomes', slug => {
+  it.each(['patient-journey', 'diabetes-readmission'] as const)('shows executed %s results while keeping private source and records private', slug => {
     const { container } = render(<DataProjectCaseStudy slug={slug} />)
-    expect(container.querySelector('.data-proof-metrics')).toBeNull()
-    expect(screen.getAllByText('Review finding · not yet fixed')).toHaveLength(2)
+    expect(container.querySelectorAll('.data-proof-metrics > div')).toHaveLength(3)
+    expect(screen.queryByText('Review finding · not yet fixed')).toBeNull()
+    expect(screen.getByRole('link', { name: /Executed .* record/ })).toHaveAttribute('href', dataProjectDossiers[slug].execution!.href)
+    expect(container).toHaveTextContent('December 16, 2026')
     expect(container.querySelector('a[href*="github.com"]')).toBeNull()
     expect(container).toHaveTextContent('private repository')
     expect(container).toHaveTextContent('not published here')

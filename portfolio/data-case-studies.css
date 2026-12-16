@@ -96,3 +96,6 @@
   .data-project-story :is(.data-decision-panel, .data-iterations) dd { font-size: 18px; }
   .data-product-artifact > a, .case-study-experience .data-project-preview { padding: 14px; }
 }
+
+.case-study-experience .data-source-review .data-execution-link { margin-bottom: 18px; }
+.data-execution-link a { color: var(--study-link); text-decoration: underline; text-underline-offset: 4px; }

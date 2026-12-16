@@ -44,3 +44,15 @@ Public evidence links are pinned to these reviewed heads, so later edits cannot 
 The refreshed portfolio tests verify rendering, interaction, evidence separation, snapshot-pinned links, and original preview destinations. They do not substitute for executing the five underlying project stacks.
 
 Public analytical examples now follow a question through calculation and interpretation: gap-safe returns in MarketPulse, the recorded 13,260-trip Midtown Center ranking in AtlasIQ, and SignalFlow’s 240 kWh historical workload comparison. These remain conditional findings, not new field outcomes.
+
+
+## December 16, 2026 — completed healthcare implementations
+
+The two previously open project boundaries were repaired and executed, then published to the existing private `anusharama100` repositories without changing visibility:
+
+- Patient Journey Insights: `f0bf1bab9a7ed0758df9eeb34b6b544c8e85da51`. Explicit-schema constrained transactional publication; shared file/database cohort definitions; real controls; clean Docker path; isolated Airflow runtime. Native and container execution processed 30,100 synthetic records. Nine PostgreSQL integration tests passed, analytical SQL ran, and all three DAG tasks succeeded.
+- Diabetes Readmission Explorer: `d7771ae2dec263a5e526aa1b4c5b7feb1fcc688f`. Explicit training, saved data/environment-versioned artifacts, validated serving, corrected counts/metric labels, and a rebuilt example interface without invented clinical filtering or risk categories. The canonical Linux evaluation uses 101,766 encounters from 71,518 patients, with zero patient overlap and 20,153 held-out encounters. Fourteen application tests passed. A second fit in the same image matched ROC-AUC, average precision and Brier exactly.
+
+The public pages replace their earlier schematics with actual app captures. Downloadable JSON contains aggregate execution evidence and calibration/subgroup summaries, not individual records or private code. Docker-reference XGBoost ROC-AUC is 0.670285 and average precision 0.211066; the native macOS report is retained separately rather than silently mixing platform results. Clinical readiness, external validity, hosted deployment and measured patient/business improvements are not claimed.
+
+Old pending findings in the December 14 notes above are historical. The current case-study narrative identifies their implemented fixes, executed checks and the next research/operational steps.

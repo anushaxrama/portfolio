@@ -30,8 +30,8 @@ const notes: Record<DataProjectSlug, readonly string[]> = {
     'Demonstration records are synthetic. This path does not connect to a hospital EHR.',
     'Bronze Parquet retains an inspectable output from extraction.',
     'The silver layer separates cleaning and derived fields from the source records.',
-    'SQL and warehouse-loading modules form a separate path that still needs integration work.',
-    'The file-based Streamlit dashboard can be reviewed independently of the warehouse path.',
+    'The explicit healthcare schema is published transactionally, preserving keys and views and rolling back interrupted replacements.',
+    'The Streamlit dashboard uses shared cohort logic for either files or PostgreSQL; both completed paths were reconciled.',
   ],
   'diabetes-readmission': [
     'The project examines historical encounters involving diabetes for educational analysis.',

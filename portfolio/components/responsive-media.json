@@ -41,11 +41,23 @@
     "srcSet": "/media/6f7cec6880b8f90c-640.webp 640w, /media/6f7cec6880b8f90c-1280.webp 1280w",
     "preview": "/media/6f7cec6880b8f90c-1280.webp"
   },
+  "/data-projects/diabetes-readmission-evaluation.jpg": {
+    "width": 1469,
+    "height": 1184,
+    "srcSet": "/media/60854c580b4eb5fc-640.webp 640w, /media/60854c580b4eb5fc-1280.webp 1280w",
+    "preview": "/media/60854c580b4eb5fc-1280.webp"
+  },
   "/data-projects/marketpulse.jpg": {
     "width": 1280,
     "height": 1562,
     "srcSet": "/media/bf05ca7fb410c608-640.webp 640w, /media/bf05ca7fb410c608-1280.webp 1280w",
     "preview": "/media/bf05ca7fb410c608-1280.webp"
+  },
+  "/data-projects/patient-journey-dashboard.jpg": {
+    "width": 1469,
+    "height": 716,
+    "srcSet": "/media/a20134e937456217-640.webp 640w, /media/a20134e937456217-1280.webp 1280w",
+    "preview": "/media/a20134e937456217-1280.webp"
   },
   "/data-projects/signalflow.jpg": {
     "width": 1440,

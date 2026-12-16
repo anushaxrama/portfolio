@@ -2,7 +2,7 @@ import type { DataProjectSlug } from './dataProjects'
 
 type EvidenceLink = { label: string; href: string }
 type Dossier = {
-  repo: string; revision: string; updated: string; public: boolean
+  repo: string; revision: string; updated: string; public: boolean; reviewed?: string; execution?: EvidenceLink
   problemTitle: string; problem: string; stakes: string; constraints: string[]
   definitions: { name: string; meaning: string; consequence: string }[]
   tools: { name: string; job: string; artifact: string }[]
@@ -180,92 +180,366 @@ export const dataProjectDossiers: Record<DataProjectSlug, Dossier> = {
     evidence: [sf('docs/architecture.md', 'Trade study and integration plan'), sf('docs/verification.md', 'Acceptance checks'), sf('signalflow/analytics.py', 'Calculation and coverage rules')],
   },
   'patient-journey': {
-    repo: 'Patient-Journey-Insights', revision: revisions.patient, updated: 'November 3, 2026', public: false,
-    problemTitle: 'Related records need a shared analytical meaning.',
-    problem: 'Claims, patients, providers, and prescriptions describe different units. A dashboard can combine them visually while hiding duplicate records, mismatched joins, or inconsistent definitions of cost and readmission. Without inspectable intermediate data, a reviewer cannot tell whether a chart reflects a transformation rule or a source characteristic.',
-    stakes: 'This project explores a traceable route from synthetic source records to cleaned analytical views. I separated extraction, transformation, storage, and presentation so derived fields can be inspected before interpretation. The current implementation demonstrates that structure, while the complete warehouse path still needs integration work.',
-    constraints: ['Use synthetic demonstration records; no hospital EHR integration is demonstrated.', 'Keep raw and cleaned Parquet layers available for inspection.', 'Review the file-backed dashboard separately from the PostgreSQL loading path.'],
-    definitions: [
-      { name: 'Entity and grain', meaning: 'Patient, provider, claim, and prescription have separate identifiers.', consequence: 'A count of claims is not a count of patients. Joins and summary labels must state which entity is being counted.' },
-      { name: 'Cleaned claim', meaning: 'The transformation removes duplicate claim IDs, coerces dates/numbers, and retains positive costs and bounded length of stay.', consequence: 'Cleaning changes the analytical population. Rejected-row counts and reasons should become a stronger first-class artifact in the next iteration.' },
-      { name: 'Derived measure', meaning: 'Readmission flags, cost categories, cost-per-day fields, and prescription adherence are computed from source attributes.', consequence: 'The current claim cost-per-day calculation adds one to length of stay to avoid zero division. That convention needs an explicit analytical definition before interpretation.' },
-    ],
-    tools: [
-      { name: 'Python + pandas', job: 'Extract demonstration records, deduplicate entity IDs, coerce types, and derive analytical fields.', artifact: 'Separate extraction/transformation modules and per-entity cleaned datasets.' },
-      { name: 'Parquet', job: 'Persist bronze source outputs and silver cleaned outputs without requiring the warehouse to inspect each stage.', artifact: 'Reviewable intermediate files, including the dashboard’s file-based input path.' },
-      { name: 'PostgreSQL + SQL', job: 'Define related analytical entities, loading routines, and cost/provider/readmission queries.', artifact: 'Schema, analytical SQL, loader and integrity routines; end-to-end schema alignment remains pending.' },
-      { name: 'Streamlit + Plotly / Airflow', job: 'Present cost and readmission views and define an orchestration path for the ETL stages.', artifact: 'Dashboard views and DAG definition; a fresh full-stack execution is not established.' },
-    ],
-    decisions: [
-      { title: 'Retain intermediate layers', alternative: 'Clean in memory and send only aggregates to the dashboard.', rationale: 'Bronze and silver outputs separate source generation from cleaning. A derived field can be examined before it is loaded or summarized, which makes debugging and review more concrete.', cost: 'Multiple representations must be reconciled. File presence alone is not evidence of matching warehouse values or successful orchestration.' },
-      { title: 'Keep a file-based review path', alternative: 'Make the dashboard depend completely on a correctly configured PostgreSQL installation.', rationale: 'The Streamlit fallback reads silver Parquet so the analytical interface can be reviewed independently of warehouse setup.', cost: 'Two data paths can drift. Their row counts, filters, and derived measures need parity checks before they are described as equivalent.' },
-      { title: 'Define success per delivery path', alternative: 'Treat an available dashboard as proof the entire platform runs end to end.', rationale: 'The loader writes with to_sql without explicitly choosing the healthcare schema, while verification queries read that schema. That is a concrete integration boundary, not a cosmetic documentation issue.', cost: 'Warehouse completion remains an open task. The portfolio identifies it directly instead of attaching an unsupported time or cost improvement.' },
-    ],
-    walkthrough: {
-      title: 'Follow a claim before trusting its cost view.',
-      context: 'Implementation schematic based on the reviewed modules. It contains no real patient record and does not represent a newly executed pipeline run.',
-      steps: [['Extract', 'A synthetic claim carries its own ID and references a patient and provider in the bronze layer.'], ['Transform', 'The silver path deduplicates claim IDs, parses dates, filters invalid costs, and derives readmission and cost fields.'], ['Inspect', 'The dashboard can group the cleaned claims with provider and patient attributes using the file-backed path.'], ['Reconcile next', 'The warehouse path must select the same schema and reconcile counts, relationships, and calculations before full-stack success is claimed.']],
-      conclusion: 'The design question is not simply “does the chart render?” It is whether the same analytical definition survives extraction, cleaning, joining, and presentation.',
+  "repo": "Patient-Journey-Insights",
+  "revision": "f0bf1bab9a7ed0758df9eeb34b6b544c8e85da51",
+  "updated": "December 16, 2026",
+  "public": false,
+  "problemTitle": "Related records need a shared analytical meaning.",
+  "problem": "Claims, patients, providers, and prescriptions describe different units. The original dashboard rendered, but its warehouse loader wrote without an explicit schema, its SQL and file views disagreed on readmission units, and its date/state controls did not change the analysis. A rendered chart was not enough to establish a working analytical product.",
+  "stakes": "I completed the extraction-to-interface workflow, preserving primary and foreign keys, publishing the warehouse atomically, and using one analytical definition for both input paths. The acceptance goal was concrete: regenerate the synthetic records, load them, reconcile the outputs, and keep the last valid publication if a replacement fails.",
+  "constraints": [
+    "Keep the demonstration synthetic and reproducible with seed 42.",
+    "Support a complete Docker setup and a lightweight native file-based review.",
+    "Separate patients, claims, proportions, percentages, and generated financial values."
+  ],
+  "definitions": [
+    {
+      "name": "Entity and grain",
+      "meaning": "Patient, provider, claim, and prescription have separate identifiers.",
+      "consequence": "A count of claims is not a count of patients. Joins and summary labels must state which entity is being counted."
     },
-    interfaceTitle: 'Organize analysis around a question and a denominator.',
-    interfaceRationale: 'The dashboard includes costs, providers, demographics, geography, trends, and readmission views. The next refinement should make each denominator and data path visible. A provider’s average cost per claim, total claims, unique patient count, and readmission proportion answer different questions; presenting them as interchangeable would undermine an otherwise useful interface.',
-    checks: [
-      { name: 'Layer separation', expected: 'Source extraction and cleaning remain independently inspectable.', observed: 'Extraction and transformation modules write bronze and silver Parquet outputs.', kind: 'Code review, December 14' },
-      { name: 'Dashboard input path', expected: 'Analysis can be inspected without assuming the warehouse is ready.', observed: 'The reviewed Streamlit code has a silver-file fallback and separate database-loading functions.', kind: 'Code review, December 14' },
-      { name: 'Schema alignment', expected: 'Load and verification routines address the same schema and tables.', observed: 'The loader does not explicitly pass the healthcare schema to to_sql, while verification reads healthcare tables.', kind: 'Open integration finding' },
-      { name: 'Metric parity', expected: 'File and SQL paths agree on population, joins, units, and derived fields.', observed: 'No fresh clean-install reconciliation was established in this review.', kind: 'Next acceptance check' },
+    {
+      "name": "Accepted claim",
+      "meaning": "A cleaned claim has a unique ID, valid references, positive cent-rounded cost, and a valid admission/discharge sequence.",
+      "consequence": "The completed run retains 10,000 claims. Invalid relationships fail validation before publication, rather than producing an unexplained join loss."
+    },
+    {
+      "name": "Shared measure",
+      "meaning": "Readmission is a recorded return 1–30 days after discharge. Cost per day uses max(length of stay, 1).",
+      "consequence": "Same-day stays use one billable day. SQL percentages multiply the claim proportion by 100. File and database views now use the same denominators and cohort filters."
+    }
+  ],
+  "tools": [
+    {
+      "name": "Python + pandas",
+      "job": "Extract demonstration records, deduplicate entity IDs, coerce types, and derive analytical fields.",
+      "artifact": "Separate extraction/transformation modules and per-entity cleaned datasets."
+    },
+    {
+      "name": "Parquet",
+      "job": "Persist bronze source outputs and silver cleaned outputs without requiring the warehouse to inspect each stage.",
+      "artifact": "Reviewable intermediate files, including the dashboard’s file-based input path."
+    },
+    {
+      "name": "PostgreSQL + SQL",
+      "job": "Publish a constrained snapshot under an advisory lock in the explicit healthcare schema. Roll back failed replacements and retain analytical views.",
+      "artifact": "Primary/foreign keys, reference dimensions, transactional loader, provider and diagnosis views."
+    },
+    {
+      "name": "Streamlit + Plotly / Airflow",
+      "job": "Expose working date/state controls and data-source selection; orchestrate the same extraction, transformation and publication stages in an isolated runtime.",
+      "artifact": "Four analytical views, filtered CSV export, three successfully executed Airflow tasks."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Publish a transaction, not independent table replacements",
+      "alternative": "Use to_sql(replace) independently for each entity and infer success from row counts.",
+      "rationale": "The loader validates relationships first, targets one schema, and replaces the snapshot in a single transaction while preserving constraints and views. An injected failure after partial writing leaves the prior publication intact.",
+      "cost": "This is a bounded full-snapshot loader. Larger sources would need versioned or incremental publication and migration tooling, rather than an unsupported scale claim."
+    },
+    {
+      "title": "One definition across both input paths",
+      "alternative": "Maintain separate SQL and file calculations and round proportions independently inside each chart.",
+      "rationale": "A shared analytical module applies dates, provider states, unique-patient counts and measure definitions to either source. Integration checks compare the results and validate provider SQL percentage units.",
+      "cost": "The database path currently reads the bounded demonstration into pandas. Pushing large cohort queries into SQL would need the same contracts and parity tests."
+    },
+    {
+      "title": "Make orchestration a real executable path",
+      "alternative": "Keep a placeholder file sensor and a broad dependency installation without executing the DAG.",
+      "rationale": "The completed three-task DAG calls the same project stages using a dedicated Python environment, separate from Airflow dependencies. The recorded isolated DAG test executed every task successfully.",
+      "cost": "A local DAG test establishes task execution. Production schedules, alert delivery, access controls and availability remain different operational requirements."
+    }
+  ],
+  "walkthrough": {
+    "title": "Can a failed refresh replace a valid publication?",
+    "context": "Executed rollback scenario against a separate PostgreSQL test database, using the completed synthetic dataset.",
+    "steps": [
+      [
+        "Establish",
+        "Publish the four entities and record the existing analytical totals."
+      ],
+      [
+        "Interrupt",
+        "Inject a failure after truncation and a partial replacement write inside the transaction."
+      ],
+      [
+        "Roll back",
+        "The transaction aborts; the previously committed snapshot remains queryable with its constraints and views."
+      ],
+      [
+        "Compare",
+        "The integration suite confirms the original counts and analytical measures remain unchanged."
+      ]
     ],
-    metrics: [],
-    iterations: [
-      { status: 'Review finding · not yet fixed', title: 'Resolve the warehouse boundary first', finding: 'The schema assumption makes the full-stack result ambiguous even when cleaned files and dashboard code are present.', response: 'Next: explicitly target one schema, load dimensions before facts, and check referential integrity and row reconciliation from a clean environment.' },
-      { status: 'Review finding · not yet fixed', title: 'Make derived measures reproducible', finding: 'Cost-per-day and readmission fields need a clear definition; the file-based and SQL paths can otherwise report similarly named but different values.', response: 'Next: document each numerator, denominator, exclusion, and unit, then run the same small fixture through both paths. A known-answer reconciliation is more useful here than an invented impact percentage.' },
-    ],
-    lessons: [['An inspectable boundary is useful even when incomplete', 'Separating the file-based interface from warehouse integration makes the work easier to assess and gives the next engineering task a precise acceptance criterion.'], ['Definitions need the same care as schemas', 'A valid numeric column does not guarantee a meaningful measure. The next version should treat entity grain, exclusions, and denominator definitions as contracts shared by transformation, SQL, and interface code.']],
-    evidence: [],
+    "conclusion": "The failure check tests the actual publication boundary. A successful interface is supported by a verified database recovery behavior."
   },
+  "interfaceTitle": "Organize analysis around a question and a denominator.",
+  "interfaceRationale": "The finished dashboard has Overview, Providers, Medication supply, and Data quality & method views. Date and provider-state controls now change the selected population and exported records. Explicit source selection makes it possible to compare the same question using Parquet or PostgreSQL, without silently replacing a failed database with files.",
+  "checks": [
+    {
+      "name": "Full pipeline",
+      "expected": "Generate, transform, validate, load, and reconcile all four entities.",
+      "observed": "5,000 patients, 100 providers, 10,000 claims and 15,000 prescriptions; file/database counts and measures match.",
+      "kind": "Executed native and Docker runs · December 16"
+    },
+    {
+      "name": "Repeat and failed replacement",
+      "expected": "A repeat preserves counts; a partial failure preserves the previous publication.",
+      "observed": "Both checks pass against the isolated PostgreSQL test database, with primary/foreign keys and views retained.",
+      "kind": "Executed integration checks"
+    },
+    {
+      "name": "Analytical agreement",
+      "expected": "SQL and file paths agree on counts, cost and readmission units.",
+      "observed": "Provider SQL percentages and shared file measures reconcile; the existing analytical SQL file completes successfully.",
+      "kind": "Executed queries and assertions"
+    },
+    {
+      "name": "Working interface",
+      "expected": "Filters affect the population consistently across analyses and sources.",
+      "observed": "California selects 1,731 claims; California plus January 2020 selects 25 in both paths. Clearing states produces the zero-row state.",
+      "kind": "Desktop/mobile browser review"
+    },
+    {
+      "name": "Orchestration",
+      "expected": "Extract, transform and publish run in sequence using the project runtime.",
+      "observed": "All three Airflow tasks succeeded in the isolated DAG test.",
+      "kind": "Executed local Airflow test"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "30,100",
+      "label": "synthetic records processed",
+      "context": "Four entities: 5,000 patients, 100 providers, 10,000 claims and 15,000 prescriptions."
+    },
+    {
+      "value": "9",
+      "label": "integration tests passed",
+      "context": "Includes repeat load, rollback, relationships, SQL percentage units, filters and analytical parity."
+    },
+    {
+      "value": "3 / 3",
+      "label": "Airflow tasks completed",
+      "context": "Isolated extract → transform → publish execution; no production scheduler claim."
+    }
+  ],
+  "iterations": [
+    {
+      "status": "Implemented and verified",
+      "title": "Keep constraints when replacing data",
+      "finding": "Implicit schema selection and independent table replacement made the warehouse result ambiguous.",
+      "response": "The explicit-schema transaction now preserves reference relationships, views and the prior snapshot on failure. Replay and rollback are executed tests."
+    },
+    {
+      "status": "Implemented and reviewed",
+      "title": "Make controls and units mean the same thing",
+      "finding": "Date/state controls were placeholders, and proportions could be presented as percentages inconsistently.",
+      "response": "Both sources now use the shared cohort logic, real controls, stable filter state, and explicit denominator labels. Browser review confirmed filtered population parity."
+    }
+  ],
+  "lessons": [
+    [
+      "The publication boundary defines success",
+      "The useful check was not whether every table existed. It was whether a failed replacement could change a previously valid analysis. That changed both the loader and the verification strategy."
+    ],
+    [
+      "Analytical definitions belong in shared code",
+      "Fixing the warehouse exposed interface-level inconsistencies. A source selector becomes useful evidence only when both paths apply the same filters, grain and units."
+    ]
+  ],
+  "evidence": [],
+  "reviewed": "December 16, 2026",
+  "execution": {
+    "label": "Executed pipeline and verification record",
+    "href": "/data-projects/evidence/patient-journey-verification.json"
+  }
+},
   'diabetes-readmission': {
-    repo: 'Diabetes-Readmission-Project', revision: revisions.diabetes, updated: 'November 3, 2026', public: false,
-    problemTitle: 'A model score needs an evaluation story.',
-    problem: 'A readmission demo can make a model look persuasive without explaining who was evaluated, what information was available, or how a score should be interpreted. Repeated encounters from the same patient create a specific leakage risk if rows are split randomly. A colored probability label can also imply a decision threshold that has never been validated.',
-    stakes: 'I brought descriptive exploration and model comparison into one educational application. The most consequential design choice is making the evaluation unit clear: the target is readmission within 30 days, encounters are grouped by patient during splitting, and descriptive associations remain separate from predictive performance.',
-    constraints: ['Use historical encounter data for educational analysis.', 'Compare both models on the same patient-grouped validation set.', 'Do not treat the prediction form or prior scores as evidence of clinical readiness.'],
-    definitions: [
-      { name: 'Target', meaning: 'The binary label is readmitted within 30 days, derived from the source readmitted field.', consequence: 'Other readmission timings are not the same outcome. The target definition must stay fixed across charts and model comparison.' },
-      { name: 'Evaluation unit', meaning: 'Rows are encounters; patient_nbr groups encounters belonging to one person.', consequence: 'GroupShuffleSplit reserves 20% of groups for validation with seed 42. This limits patient overlap; it does not establish temporal or external generalization.' },
-      { name: 'Prediction timing', meaning: 'The feature set includes length of stay and discharge disposition.', consequence: 'These attributes are not available at admission. A future evaluation must name the prediction moment and exclude information that would not yet exist at that moment.' },
-      { name: 'Reported metric', meaning: 'The endpoint calculates ROC-AUC and average precision for each model.', consequence: 'Average precision is labeled PR-AUC in the current payload/chart. That terminology should be corrected; neither metric establishes probability calibration or a useful intervention threshold.' },
-    ],
-    tools: [
-      { name: 'pandas + scikit-learn', job: 'Prepare encounter features, split by patient, encode categories, and fit a balanced logistic-regression baseline.', artifact: 'Eight numeric and ten categorical features, grouped validation, reusable preprocessing pipelines.' },
-      { name: 'XGBoost', job: 'Compare a nonlinear boosted-tree approach with the baseline on the same held-out patients.', artifact: 'Second fitted model and endpoint-computed comparison metrics; no fresh score reproduction in this review.' },
-      { name: 'Flask + matplotlib / seaborn', job: 'Serve population summaries, subgroup proportions, visualizations, model metrics, and prediction responses.', artifact: 'Exploration and model endpoints; server-rendered analytical charts.' },
-      { name: 'Express + JavaScript', job: 'Serve the frontend and proxy its API requests to the Python service.', artifact: 'One review interface for historical patterns and model interaction.' },
-    ],
-    decisions: [
-      { title: 'Separate people across the split', alternative: 'Randomly divide encounter rows, allowing the same patient on both sides.', rationale: 'GroupShuffleSplit uses patient_nbr so the held-out set does not contain another encounter from a training patient. This addresses a concrete leakage route before comparing algorithms.', cost: 'A single grouped holdout still leaves variability and time-shift questions open. Repeated grouped evaluation and a temporal check would strengthen the evidence.' },
-      { title: 'Keep a baseline beside the more complex model', alternative: 'Show only XGBoost and select the more sophisticated model by name.', rationale: 'Balanced logistic regression provides a comparison point. Both models use categorical encoding and numeric encounter attributes, and are evaluated on the same held-out patients.', cost: 'A small discrimination difference does not establish a better product. Calibration, subgroup behavior, and threshold utility need separate analysis.' },
-      { title: 'Separate exploration from a risk decision', alternative: 'Use subgroup correlations and the averaged probability as a ready-to-use clinical recommendation.', rationale: 'Age, medication, admission, and length-of-stay charts describe historical proportions. The form averages two model probabilities and assigns application-defined labels; neither behavior validates a clinical intervention.', cost: 'The current interaction is a modeling demonstration. Thresholds, calibration, outcome utility, and external validation remain research questions.' },
-    ],
-    walkthrough: {
-      title: 'Why does the patient identifier change evaluation?',
-      context: 'Methodology schematic of the implemented grouped split. No synthetic participant study or newly measured model outcome is implied.',
-      steps: [['Identify', 'Each encounter belongs to a patient group, even when one person appears on several rows.'], ['Split', 'The grouping key assigns a person’s encounters to training or validation together.'], ['Fit', 'Each pipeline fits preprocessing and its classifier using training data. Both models are compared on the held-out set.'], ['Interpret', 'ROC-AUC and average precision describe discrimination. They do not decide whether a displayed probability is calibrated or actionable.']],
-      conclusion: 'The evaluation question changes from recognizing more encounters of known patients to assessing a held-out patient population. That is a stronger boundary, but still not external clinical validation.',
+  "repo": "Diabetes-Readmission-Project",
+  "revision": "d7771ae2dec263a5e526aa1b4c5b7feb1fcc688f",
+  "updated": "December 16, 2026",
+  "public": false,
+  "problemTitle": "A model score needs an evaluation story.",
+  "problem": "The original application mixed encounter counts with patient counts, fitted models during server startup, mislabeled average precision, and assigned unvalidated clinical risk categories. A comparison could look convincing without identifying the evaluated population or the model version that produced it.",
+  "stakes": "I completed a reproducible training and serving workflow. Training now saves fitted pipelines and evaluation artifacts; the interface loads those models, exposes the grouped split and exact metric names, validates inputs, and shows the two outputs separately. I then executed the full dataset in native and clean-container environments.",
+  "constraints": [
+    "Use historical encounter data for educational analysis.",
+    "Compare both models on the same patient-grouped validation set.",
+    "Do not treat the prediction form or prior scores as evidence of clinical readiness."
+  ],
+  "definitions": [
+    {
+      "name": "Target",
+      "meaning": "The binary label is readmitted within 30 days, derived from the source readmitted field.",
+      "consequence": "Other readmission timings are not the same outcome. The target definition must stay fixed across charts and model comparison."
     },
-    interfaceTitle: 'Make a comparison inspectable before making it persuasive.',
-    interfaceRationale: 'The application connects overview distributions, subgroup readmission charts, model comparison, and a prediction form. A stronger reading path begins with the population and target, then shows the split and metrics before any individual prediction. The current overview’s patient-count label and the form’s threshold language need correction before the interface can support that interpretation consistently.',
-    checks: [
-      { name: 'Patient leakage boundary', expected: 'No patient identifier belongs to both training and validation.', observed: 'Reviewed code uses GroupShuffleSplit with patient_nbr; a saved split-overlap assertion is still needed as an execution artifact.', kind: 'Code-level evidence' },
-      { name: 'Baseline comparison', expected: 'Both models use the same held-out population and target.', observed: 'The endpoint evaluates logistic regression and XGBoost against the same validation frame and binary target.', kind: 'Code-level evidence' },
-      { name: 'Population labels', expected: 'Unique patients and encounter rows have different counts.', observed: 'The current overview assigns len(df) to both fields. The unique-patient label is inaccurate.', kind: 'Open interface/data finding' },
-      { name: 'Score reproduction', expected: 'Versioned input, split, fitted artifacts, and metrics reproduce a claim.', observed: 'Previous report scores were not rerun in this review; none are used as verified headline results.', kind: 'Reproduction pending' },
+    {
+      "name": "Evaluation unit",
+      "meaning": "Rows are encounters; patient_nbr groups encounters belonging to one person.",
+      "consequence": "GroupShuffleSplit reserves 20% of groups for validation with seed 42. This limits patient overlap; it does not establish temporal or external generalization."
+    },
+    {
+      "name": "Prediction timing",
+      "meaning": "The feature set includes length of stay and discharge disposition.",
+      "consequence": "These attributes are not available at admission. A future evaluation must name the prediction moment and exclude information that would not yet exist at that moment."
+    },
+    {
+      "name": "Evaluation metrics",
+      "meaning": "ROC-AUC, average precision and Brier score describe different properties of the same held-out predictions.",
+      "consequence": "The UI now labels average precision correctly and shows the prevalence baseline. Calibration bins and subgroup summaries are saved for inspection; no clinical threshold is assigned."
+    }
+  ],
+  "tools": [
+    {
+      "name": "pandas + scikit-learn",
+      "job": "Prepare encounter features, split by patient, encode categories, and fit a balanced logistic-regression baseline.",
+      "artifact": "Eight numeric and ten categorical features, grouped validation, reusable preprocessing pipelines."
+    },
+    {
+      "name": "XGBoost",
+      "job": "Compare a nonlinear model with the balanced logistic baseline on the same patient-grouped holdout.",
+      "artifact": "Saved classifier, evaluation metrics, calibration bins, and age/gender subgroup summaries."
+    },
+    {
+      "name": "Flask + matplotlib / seaborn",
+      "job": "Serve saved model artifacts, validated inference, historical exploration and analytical charts without fitting during requests.",
+      "artifact": "Dataset-version guard, readiness response, schema endpoint, model comparison and validated prediction responses."
+    },
+    {
+      "name": "JavaScript / CSS + Docker",
+      "job": "Provide one responsive application with population, pattern, evaluation and example views; run training before Gunicorn in a clean setup.",
+      "artifact": "Same-origin frontend, working example flow, container execution and optional repaired Express proxy."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Separate people across the split",
+      "alternative": "Randomly divide encounter rows, allowing the same patient on both sides.",
+      "rationale": "GroupShuffleSplit uses patient_nbr so the held-out set does not contain another encounter from a training patient. This addresses a concrete leakage route before comparing algorithms.",
+      "cost": "A single grouped holdout still leaves variability and time-shift questions open. Repeated grouped evaluation and a temporal check would strengthen the evidence."
+    },
+    {
+      "title": "Keep a baseline beside the more complex model",
+      "alternative": "Show only XGBoost and select the more sophisticated model by name.",
+      "rationale": "Balanced logistic regression provides a comparison point. Both models use categorical encoding and numeric encounter attributes, and are evaluated on the same held-out patients.",
+      "cost": "A small discrimination difference does not establish a better product. Calibration, subgroup behavior, and threshold utility need separate analysis."
+    },
+    {
+      "title": "Separate fitting, serving and interpretation",
+      "alternative": "Train at startup, average the outputs, and label that average as a clinical risk level.",
+      "rationale": "An explicit training command writes versioned artifacts and a dataset/environment fingerprint. Serving loads those pipelines and rejects mismatched data or invalid inputs. The interface presents the two outputs separately without an invented intervention threshold.",
+      "cost": "The outputs remain educational and uncalibrated for care decisions. Changing data or training configuration requires an explicit new artifact and evaluation."
+    }
+  ],
+  "walkthrough": {
+    "title": "What connects a displayed probability to an evaluated model?",
+    "context": "Executed full-data training, clean-container startup and tested inference path.",
+    "steps": [
+      [
+        "Fit",
+        "Split by patient and fit preprocessing on training encounters only."
+      ],
+      [
+        "Save",
+        "Persist fitted pipelines, data/environment identity, split counts and evaluation details."
+      ],
+      [
+        "Serve",
+        "Load the saved bundle; no request refits a model. Missing artifacts or changed data fail visibly."
+      ],
+      [
+        "Inspect",
+        "Validate all example inputs and show separate model outputs with the recorded version and limits."
+      ]
     ],
-    metrics: [],
-    iterations: [
-      { status: 'Review finding · not yet fixed', title: 'Correct the unit before improving the chart', finding: 'The overview counts encounter rows as both encounters and patients. The metric endpoint also labels average precision as PR-AUC.', response: 'Next: count unique patient IDs, label average precision precisely, and test the overview against a fixture containing repeated encounters.' },
-      { status: 'Review finding · not yet fixed', title: 'Move fitting out of application startup', finding: 'Both models train during startup or initial loading. That couples interface availability to model fitting and makes the displayed version harder to audit.', response: 'Next: persist versioned preprocessing/model artifacts and a separate evaluation report, then serve a named model version. Evaluate calibration and thresholds before attaching decision language.' },
-    ],
-    lessons: [['Evaluation design matters more than model branding', 'The patient-grouped split is a more meaningful contribution than simply using a second algorithm. I would establish leakage checks, an interpretable baseline, and reproducible evaluation before optimizing model complexity.'], ['A label can overclaim the analysis', '“Patient,” “PR-AUC,” and “High risk” each carry a methodological assumption. Reviewing those labels against the implementation exposed concrete next steps that a polished chart alone would miss.']],
-    evidence: [],
+    "conclusion": "The interaction is backed by an inspectable artifact, not an implicit fit hidden behind an API request."
   },
+  "interfaceTitle": "Make a comparison inspectable before making it persuasive.",
+  "interfaceRationale": "The completed application has Population, Patterns, Evaluation, and Try an example views. It distinguishes 101,766 encounters from 71,518 patients, explains the discharge-time feature boundary, and makes the grouped evaluation visible before the example form. Unsupported medical filtering, averaged risk categories and stale results after input changes were removed.",
+  "checks": [
+    {
+      "name": "Patient separation",
+      "expected": "A patient cannot appear in both training and validation.",
+      "observed": "57,214 training patients and 14,304 validation patients; zero overlap. The held-out set contains 20,153 encounters.",
+      "kind": "Executed full-data grouped split"
+    },
+    {
+      "name": "Score reproduction",
+      "expected": "A second fit in the same environment reproduces the saved comparison.",
+      "observed": "ROC-AUC, average precision and Brier score matched exactly in a second full-data container fit. Native macOS results are retained separately.",
+      "kind": "Executed same-image reproduction"
+    },
+    {
+      "name": "Service contract",
+      "expected": "Requests load existing artifacts, use accurate labels and reject malformed or unsupported inputs.",
+      "observed": "All 14 application tests pass in the container, including missing-artifact readiness and changed-dataset guards.",
+      "kind": "Executed application tests"
+    },
+    {
+      "name": "Product workflow",
+      "expected": "A reviewer can inspect evaluation, load an example and compare validated outputs.",
+      "observed": "Desktop and 390-pixel review verified the example flow and responsive layout. Separate outputs are shown without clinical risk categories.",
+      "kind": "Browser verification"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "71,518",
+      "label": "unique patients",
+      "context": "101,766 historical encounters; unique people and rows are counted separately."
+    },
+    {
+      "value": "0",
+      "label": "patients shared across the split",
+      "context": "Seed-42 grouped holdout; 14,304 validation patients and 20,153 encounters."
+    },
+    {
+      "value": "0.2111",
+      "label": "XGBoost average precision",
+      "context": "Executed Linux holdout; prevalence 0.1067. One historical evaluation, not clinical validation."
+    }
+  ],
+  "iterations": [
+    {
+      "status": "Implemented and tested",
+      "title": "Correct the analytical unit and metric names",
+      "finding": "The overview used encounter rows for both population labels, and average precision was labeled PR-AUC.",
+      "response": "Unique patients now use distinct identifiers, metric names match their calculations, and tests verify both contracts."
+    },
+    {
+      "status": "Implemented and reproduced",
+      "title": "Make startup independent of model fitting",
+      "finding": "Training during startup obscured readiness and versioning; the UI attached unvalidated medical interpretation.",
+      "response": "Training writes explicit artifacts. Gunicorn loads them, validates requests and checks data identity. The interface removes invented medical filters and risk categories, and both models were refitted and evaluated for this update."
+    }
+  ],
+  "lessons": [
+    [
+      "A baseline needs more than one score",
+      "The balanced logistic model makes the distinction between discrimination and calibration concrete. Reading average precision and Brier alongside ROC-AUC changed the interpretation of the comparison."
+    ],
+    [
+      "Reproducibility is a product requirement",
+      "The displayed result should point to a saved model, a defined population and a recorded evaluation. Making those artifacts visible improved both the engineering boundary and the interface story."
+    ]
+  ],
+  "evidence": [],
+  "reviewed": "December 16, 2026",
+  "execution": {
+    "label": "Executed evaluation and reproduction record",
+    "href": "/data-projects/evidence/diabetes-readmission-evaluation.json"
+  },
+  "analysis": {
+    "question": "Does the more complex model justify a stronger claim?",
+    "method": "Compare both fitted pipelines on 20,153 encounters from 14,304 held-out patients. The Linux reference uses the fixed seed-42 split and records calibration and subgroup summaries.",
+    "finding": "Logistic regression: ROC-AUC 0.6626, average precision 0.2002, Brier 0.2251. XGBoost: 0.6703, 0.2111 and 0.0911 respectively. Validation prevalence is 0.1067; the constant-prevalence Brier baseline is 0.0953.",
+    "interpretation": "XGBoost performs better on this holdout, but the discrimination difference is modest. The balanced logistic baseline has a substantially worse probability error. This supports careful model comparison, not a claim of clinical utility or readiness.",
+    "source": {
+      "label": "Recorded evaluation JSON",
+      "href": "/data-projects/evidence/diabetes-readmission-evaluation.json"
+    }
+  }
+},
 }
