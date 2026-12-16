@@ -157,15 +157,12 @@ describe('Krokos Bio case study', () => {
     expect(container.querySelector('video')).toBeNull()
   })
 
-  it('shows homepage, Press, and flow screenshots in the landing-page carousel', () => {
+  it('links the homepage motion preview to the Krokos case study', () => {
     vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} })
     render(<PortfolioLanding />)
-    const slideshow = screen.getByLabelText('Krokos Bio image slideshow')
-    for (let index = 0; index < krokosDesignPreviews.length; index++) {
-      fireEvent.click(within(slideshow).getByRole('button', { name: `Show Krokos Bio image ${index + 1}` }))
-      expect(within(slideshow).getByRole('img')).toHaveAttribute('src', krokosDesignPreviews[index].src)
-      expect(within(slideshow).getByRole('img')).toHaveAccessibleName(krokosDesignPreviews[index].alt)
-    }
+    const preview = screen.getByLabelText('Krokos Bio project preview')
+    expect(within(preview).getByRole('img')).toHaveAttribute('src', '/project-previews/krokos.webp')
+    expect(within(preview).getByRole('link')).toHaveAttribute('href', '/case-study/krokos/')
     expect(krokosDesignPreviews.map(image => image.src)).toEqual([
       '/krokos/redesign-home-screen.jpg', '/krokos/redesign-press-coverage.jpg', '/krokos/redesign-landing-flow.jpg',
     ])

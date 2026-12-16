@@ -1,48 +1,33 @@
 "use client";
 
-import { PortfolioImage, optimizedImageSource } from './PortfolioImage'
+import { PortfolioImage } from './PortfolioImage'
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   ArrowDownRight,
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
 } from "./LandingIcons";
 import { FlowingArtwork } from "./FlowingArtwork";
 import { PortfolioHeader } from "./PortfolioHeader";
-import { krokosDesignPreviews } from "./krokosDesignEvidence";
-import { toniProjectPreviews } from "./toniProjectPreviews";
 import { traceWorkspaceUrl, projectResources } from "./projectResources";
 import AllWorkShelf from "./AllWorkShelf";
-import { featuredCaseStudyOrder } from "./caseStudyProjects";
+import { featuredCaseStudyOrder, type CaseStudySlug } from "./caseStudyProjects";
+import { ProjectPreview } from "./ProjectPreview";
 import { useLandingMotion } from "./useLandingMotion";
 import { Link } from "@/portfolio/compat";
 
 const ribbon = "/landing/editorial-flow.jpg";
-const crusoeImage = "/landing/project-crusoe.png";
-const crusoeImage2 = "/landing/project-crusoe-2.png";
-const crusoeImage3 = "/landing/project-crusoe-3.png";
-const neuranoteImage = "/neuranote/landing-current.jpg";
-const neuranoteImage2 = "/landing/project-neuranote-2.png";
-const neuranoteImage3 = "/landing/project-neuranote-3.png";
-
 const linkedin = "https://www.linkedin.com/in/anusha-ramachandran-45882724a";
 const github = "https://github.com/anusharama100";
-const projectCatalog = [
+const projectCatalog: { name: string; title: string; type: string; description: string; tags: string[]; path: CaseStudySlug }[] = [
   {
     name: "Crusoe",
     title: "Making the complex cloud feel clear.",
     type: "Cloud infrastructure",
     description:
-      "Product design internship: a reusable first-run guidance system, from interface audit and design decisions to engineering handoff.",
+      "Product design internship: cloud billing and usage, first-run guidance, and a console usability audit.",
     tags: ["Interface systems", "Engineering collaboration"],
     path: "crusoe",
-    images: [
-      { src: crusoeImage, alt: "Crusoe cloud resource provisioning interface" },
-      { src: crusoeImage2, alt: "Crusoe Kubernetes empty state interface" },
-      { src: crusoeImage3, alt: "Crusoe cloud cost breakdown dashboard" },
-    ],
   },
   {
     name: "Krokos Bio",
@@ -52,7 +37,6 @@ const projectCatalog = [
       "A responsive website that brings plant science into a clear digital story, from interaction prototypes to the published Squarespace build.",
     tags: ["Responsive web", "Scroll interactions"],
     path: "krokos",
-    images: krokosDesignPreviews,
   },
   {
     name: "ToniPR",
@@ -62,7 +46,6 @@ const projectCatalog = [
       "An HTML, CSS, and JavaScript frontend connecting onboarding, interview setup, and content review in one guided workflow.",
     tags: ["HTML / CSS / JavaScript", "Interactive prototype"],
     path: "tonipr",
-    images: toniProjectPreviews,
   },
   {
     name: "Nexus",
@@ -72,20 +55,6 @@ const projectCatalog = [
       "A question-to-answer experience shaped by research with 48 users, with visible model controls and conversation history.",
     tags: ["Interaction systems", "Coded prototyping"],
     path: "nexus",
-    images: [
-      {
-        src: "/narbl/nexus-workspace-neutral.png",
-        alt: "Nexus question composer, model controls, and conversation history",
-      },
-      {
-        src: "/narbl/narbl-4.png",
-        alt: "Nexus website feature overview with model selection and study tools",
-      },
-      {
-        src: "/narbl/narbl-7.png",
-        alt: "Nexus website integrations section with connected tools",
-      },
-    ],
   },
   {
     name: "NeuraNote",
@@ -95,11 +64,6 @@ const projectCatalog = [
       "A React and TypeScript study prototype connecting note capture, concept maps, and review flows, with notes saved in the browser.",
     tags: ["React + TypeScript", "Stateful interfaces"],
     path: "neuranote",
-    images: [
-      { src: neuranoteImage, alt: "Updated NeuraNote landing page with a connected concept-map illustration" },
-      { src: neuranoteImage2, alt: "NeuraNote concept mapping interface" },
-      { src: neuranoteImage3, alt: "NeuraNote review experience" },
-    ],
   },
   {
     name: "Trace",
@@ -109,20 +73,6 @@ const projectCatalog = [
       "A working research workspace: source-linked findings, decision review, persistent data, and recovery. Built in React and TypeScript.",
     tags: ["Working demo", "IndexedDB + validated data"],
     path: "trace",
-    images: [
-      {
-        src: "/trace/trace-evidence.jpg",
-        alt: "Trace evidence library with source labels and tag filters",
-      },
-      {
-        src: "/trace/trace-overview.jpg",
-        alt: "Trace study overview with a research brief, connected decisions, and review actions",
-      },
-      {
-        src: "/trace/trace-decision.jpg",
-        alt: "Trace decision detail tracing insights to original observations",
-      },
-    ],
   },
   {
     name: "HABITat",
@@ -132,110 +82,10 @@ const projectCatalog = [
       "A habit-building concept for UC Davis students, connecting study routines, wellbeing, and shared goals through a growing habitat.",
     tags: ["Figma prototype", "Interaction design"],
     path: "habitat",
-    images: [
-      {
-        src: "/habitat/habitat-hero.png",
-        alt: "HABITat sign-in and habitat profile phone previews",
-        // Center the complete phone artwork with balanced transparent margins.
-        artworkBounds: "60 48 476 380",
-      },
-    ],
   },
 ];
 
 const projects = featuredCaseStudyOrder.map((path) => projectCatalog.find((project) => project.path === path)!);
-type Project = (typeof projects)[number];
-
-function ProjectImageSlideshow({ project, compact = false }: { project: Project; compact?: boolean }) {
-  const [activeImage, setActiveImage] = useState(0);
-  const currentImage = project.images[activeImage] ?? project.images[0]!;
-
-  const previousImage = () =>
-    setActiveImage(
-      (current) =>
-        (current - 1 + project.images.length) % project.images.length,
-    );
-  const nextImage = () =>
-    setActiveImage((current) => (current + 1) % project.images.length);
-
-  return (
-    <div
-      className={`project-image-link project-card-slideshow${project.images.length === 1 ? " project-card-slideshow-single" : ""}${project.path === "habitat" ? " project-card-slideshow-habitat" : ""}${project.path === "tonipr" ? " project-card-slideshow-tonipr" : ""}${project.images.length > 5 ? " project-card-slideshow-expanded" : ""}`}
-      aria-label={`${project.name} ${project.images.length === 1 ? "project preview" : "image slideshow"}`}
-      data-reveal
-    >
-      <Link
-        className="project-image-stage"
-        href={`/case-study/${project.path}/`}
-        aria-label={`View ${project.name} case study`}
-      >
-        {"artworkBounds" in currentImage ? (
-          <svg
-            key={`${project.path}-${activeImage}`}
-            className="project-preview-artwork"
-            viewBox={currentImage.artworkBounds}
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label={currentImage.alt}
-          >
-            <image href={optimizedImageSource(currentImage.src)} data-original-src={currentImage.src} width="593" height="421" />
-          </svg>
-        ) : (
-          <PortfolioImage
-            key={`${project.path}-${activeImage}`}
-            src={currentImage.src}
-            alt={currentImage.alt}
-            loading="lazy"
-            sizes={compact ? '(max-width: 600px) calc(100vw - 40px), (max-width: 850px) 45vw, 320px' : '(max-width: 760px) calc(100vw - 40px), 464px'}
-          />
-        )}
-      </Link>
-      <div className="project-slideshow-navigation" aria-hidden={project.images.length === 1 ? true : undefined}>
-        {project.images.length > 1 && (
-          <div
-            className="image-slideshow-controls"
-            aria-label={`${project.name} slideshow controls`}
-          >
-            <button
-              type="button"
-              onClick={previousImage}
-              aria-label={`Previous ${project.name} image`}
-            >
-              <ArrowLeft size={15} strokeWidth={1.5} />
-            </button>
-            <div className="image-slideshow-dots">
-              {project.images.map((image, index) => (
-                <button
-                  className={index === activeImage ? "is-active" : ""}
-                  type="button"
-                  onClick={() => setActiveImage(index)}
-                  aria-label={`Show ${project.name} image ${index + 1}`}
-                  aria-current={index === activeImage ? "true" : undefined}
-                  key={image.src}
-                />
-              ))}
-            </div>
-            {project.images.length > 5 && (
-              <span
-                className="image-slideshow-count"
-                aria-label={`Image ${activeImage + 1} of ${project.images.length}`}
-              >
-                {activeImage + 1} / {project.images.length}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={nextImage}
-              aria-label={`Next ${project.name} image`}
-            >
-              <ArrowRight size={15} strokeWidth={1.5} />
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 export default function PortfolioLanding() {
   const pageRef = useRef<HTMLDivElement>(null);
   useLandingMotion(pageRef);
@@ -296,7 +146,7 @@ export default function PortfolioLanding() {
                 className={`project-row ${index % 2 === 1 ? "reverse" : ""}`}
                 key={project.path}
               >
-                <ProjectImageSlideshow project={project} />
+                <ProjectPreview slug={project.path} />
                 <div className="project-info" data-reveal>
                   <div className="project-topline">
                     <span className="project-number">
@@ -350,7 +200,7 @@ export default function PortfolioLanding() {
           <div className="supporting-work-grid">
             {projects.slice(4).map((project, index) => (
               <article className="supporting-project" key={project.path}>
-                <ProjectImageSlideshow project={project} compact />
+                <ProjectPreview slug={project.path} />
                 <div className="supporting-project-copy" data-reveal>
                   <p className="project-number">
                     0{index + 5} / {project.name}

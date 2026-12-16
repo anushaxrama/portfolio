@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { ComponentProps } from 'react'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import PortfolioLanding from '@/portfolio/components/PortfolioLanding'
 import { toniPlatformPreviews } from '@/portfolio/components/toniPlatformPreviews'
@@ -14,10 +14,10 @@ beforeEach(() => vi.stubGlobal('IntersectionObserver', class { observe() {} unob
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 describe('ToniPR project previews', () => {
-  it('starts the selected-work carousel with the landing page while preserving the case-study cover', () => {
+  it('starts the selected-work preview with a poster while preserving the case-study cover', () => {
     render(<PortfolioLanding />)
-    const gallery = screen.getByLabelText('ToniPR image slideshow')
-    expect(within(gallery).getByRole('img')).toHaveAttribute('src', '/tonipr/case-study/public-hero.png')
+    const gallery = screen.getByLabelText('ToniPR project preview')
+    expect(within(gallery).getByRole('img')).toHaveAttribute('src', '/project-previews/tonipr.webp')
     expect(within(gallery).getByRole('link', { name: 'View ToniPR case study' })).toHaveAttribute('href', '/case-study/tonipr/')
     expect(caseStudyProjects.tonipr.image).toBe(toniPlatformPreviews[0].src)
   })
@@ -32,23 +32,12 @@ describe('ToniPR project previews', () => {
     for (const preview of toniProjectPreviews.slice(1, 4)) expect(preview.alt).toContain('scroll animation still')
   })
 
-  it('navigates all seven actual design images without bringing back the marketing phone demo', () => {
+  it('ships the short ToniPR preview and defers loading it on initial render', () => {
     render(<PortfolioLanding />)
-    const gallery = screen.getByLabelText('ToniPR image slideshow')
-    expect(within(gallery).getAllByRole('button', { name: /Show ToniPR image/ })).toHaveLength(7)
-    expect(gallery).toHaveClass('project-card-slideshow-expanded')
-    for (let index = 0; index < toniProjectPreviews.length; index++) {
-      const preview = toniProjectPreviews[index]
-      fireEvent.click(within(gallery).getByRole('button', { name: `Show ToniPR image ${index + 1}` }))
-      expect(within(gallery).getByRole('img')).toHaveAttribute('src', preview.src)
-      expect(within(gallery).getByRole('img')).toHaveAccessibleName(preview.alt)
-      expect(gallery.querySelector('.image-slideshow-count')).toHaveTextContent(`${index + 1} / 7`)
-      expect(preview.src).not.toMatch(/project-tonipr|content-kit|demo-overview/)
-      expect(existsSync(resolve('public', preview.src.slice(1)))).toBe(true)
-    }
-    fireEvent.click(within(gallery).getByRole('button', { name: 'Next ToniPR image' }))
-    expect(within(gallery).getByRole('img')).toHaveAttribute('src', toniProjectPreviews[0].src)
-    fireEvent.click(within(gallery).getByRole('button', { name: 'Previous ToniPR image' }))
-    expect(within(gallery).getByRole('img')).toHaveAttribute('src', toniProjectPreviews[toniProjectPreviews.length - 1].src)
+    const preview = screen.getByLabelText('ToniPR project preview')
+    expect(preview.querySelector('video')).toHaveAttribute('preload', 'none')
+    expect(preview.querySelector('video')).not.toHaveAttribute('src')
+    expect(within(preview).getByRole('button', { name: 'Play ToniPR preview' })).toBeInTheDocument()
+    expect(existsSync(resolve('public/project-previews/tonipr.mp4'))).toBe(true)
   })
 })

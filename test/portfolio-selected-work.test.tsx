@@ -41,16 +41,12 @@ describe('Featured portfolio projects', () => {
     window.history.replaceState({}, '', '/')
   })
 
-  it('shows only the centered phone composition in the HABITat homepage preview', () => {
+  it('uses the centered phone composition as the HABITat motion poster', () => {
     render(<PortfolioLanding />)
     const preview = screen.getByLabelText('HABITat project preview')
-    expect(preview).toHaveClass('project-card-slideshow-single')
-    expect(within(preview).queryByRole('button')).not.toBeInTheDocument()
     expect(within(preview).getAllByRole('img')).toHaveLength(1)
-    const artwork = within(preview).getByRole('img')
-    expect(artwork).toHaveAttribute('viewBox', '60 48 476 380')
-    expect(artwork).toHaveAttribute('preserveAspectRatio', 'xMidYMid meet')
-    expect(artwork.querySelector('image')).toHaveAttribute('data-original-src', '/habitat/habitat-hero.png')
+    expect(within(preview).getByRole('img', { name: /Two centered HABITat phone mockups/ })).toHaveAttribute('src', '/project-previews/habitat.webp')
+    expect(within(preview).getByRole('button', { name: 'Play HABITat preview' })).toBeInTheDocument()
     expect(within(preview).getByRole('link', { name: 'View HABITat case study' })).toHaveAttribute('href', '/case-study/habitat/')
   })
 

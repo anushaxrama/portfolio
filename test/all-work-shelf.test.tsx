@@ -17,7 +17,9 @@ describe('All work collection', () => {
     for (const slug of caseStudyOrder) {
       expect(collection.querySelector(`a[href="/case-study/${slug}/"]`)).not.toBeNull()
       expect(existsSync(`app/case-study/${slug}/page.tsx`)).toBe(true)
-      expect(existsSync(`public${caseStudyProjects[slug].image.split('?')[0]}`)).toBe(true)
+      expect(existsSync(`public/project-previews/${slug}.webp`)).toBe(true)
+      expect(existsSync(`public/project-previews/${slug}.mp4`)).toBe(true)
+      expect(within(collection).getByRole('button', { name: `Play ${caseStudyProjects[slug].name} preview`, exact: true })).toBeInTheDocument()
     }
   })
   it('lets visitors isolate the five data projects and return to the complete collection', () => {
