@@ -107,7 +107,7 @@ export function ProjectPreview({ slug, children }: { slug: CaseStudySlug; childr
     <div
       className={inCollection ? 'collection-preview' : 'project-preview'}
       aria-label={inCollection ? undefined : `${project.name} project preview`}
-      data-reveal={inCollection ? undefined : true}
+      data-landing-reveal={inCollection ? undefined : true}
     >
       <Link
         className={inCollection ? 'all-work-card' : 'project-preview-link'}

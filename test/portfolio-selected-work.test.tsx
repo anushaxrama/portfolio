@@ -17,6 +17,9 @@ describe('Featured portfolio projects', () => {
     const supporting = [...container.querySelectorAll('.supporting-work-grid > article')]
     expect(primary.map(row => row.querySelector('.project-number')?.textContent)).toEqual(['01 / Crusoe', '02 / Nexus', '03 / NeuraNote', '04 / Trace'])
     expect(supporting.map(row => row.querySelector('.project-number')?.textContent)).toEqual(['05 / ToniPR', '06 / Krokos Bio', '07 / HABITat'])
+    // The legacy marker hides blocks when starting at #projects or focusing a preview control.
+    expect(container.querySelector('.landing-page [data-reveal]')).toBeNull()
+    expect(container.querySelector('.project-preview[data-landing-reveal]')).toBeInTheDocument()
     expect(primary).toHaveLength(4)
     expect(supporting).toHaveLength(3)
     expect([...primary, ...supporting].map(row => row.querySelector('.case-link')?.getAttribute('href'))).toEqual(featuredCaseStudyOrder.map(slug => `/case-study/${slug}/`))

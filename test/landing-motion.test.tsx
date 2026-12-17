@@ -6,7 +6,7 @@ import { useLandingMotion } from '@/portfolio/components/useLandingMotion'
 function Fixture() {
   const root = useRef<HTMLDivElement>(null)
   useLandingMotion(root)
-  return <div ref={root}><section data-reveal><a href="#projects">Explore projects</a></section></div>
+  return <div ref={root}><section data-landing-reveal><a href="#projects">Explore projects</a></section></div>
 }
 
 function setup(top = 1200) {

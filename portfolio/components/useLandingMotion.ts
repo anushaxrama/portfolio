@@ -8,7 +8,7 @@ export function useLandingMotion(root: RefObject<HTMLElement | null>) {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return
 
-    const elements = page.querySelectorAll<HTMLElement>('[data-reveal]')
+    const elements = page.querySelectorAll<HTMLElement>('[data-landing-reveal]')
     const revealed = new WeakSet<Element>()
     let disabled = false
     const observer = new IntersectionObserver(entries => {
@@ -36,7 +36,7 @@ export function useLandingMotion(root: RefObject<HTMLElement | null>) {
     const onPreferenceChange = () => { if (preference.matches) stop() }
     const onFocus = (event: FocusEvent) => {
       // A keyboard user should never have to chase an animating link or control.
-      const block = (event.target as Element).closest<HTMLElement>('[data-reveal]')
+      const block = (event.target as Element).closest<HTMLElement>('[data-landing-reveal]')
       if (!block) return
       revealed.add(block)
       observer.unobserve(block)

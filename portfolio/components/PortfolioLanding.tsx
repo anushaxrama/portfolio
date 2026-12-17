@@ -136,7 +136,7 @@ export default function PortfolioLanding() {
           id="projects"
           aria-labelledby="work-title"
         >
-          <div className="section-heading" data-reveal>
+          <div className="section-heading" data-landing-reveal>
             <h2 id="work-title">Selected work</h2>
             <span>interfaces, interactions & code</span>
           </div>
@@ -147,7 +147,7 @@ export default function PortfolioLanding() {
                 key={project.path}
               >
                 <ProjectPreview slug={project.path} />
-                <div className="project-info" data-reveal>
+                <div className="project-info" data-landing-reveal>
                   <div className="project-topline">
                     <span className="project-number">
                       0{index + 1} / {project.name}
@@ -191,7 +191,7 @@ export default function PortfolioLanding() {
               </article>
             ))}
           </div>
-          <div className="supporting-work-heading" data-reveal>
+          <div className="supporting-work-heading" data-landing-reveal>
             <h2>More work</h2>
             <p>
               Product interfaces, published websites, and mobile interaction design.
@@ -201,7 +201,7 @@ export default function PortfolioLanding() {
             {projects.slice(4).map((project, index) => (
               <article className="supporting-project" key={project.path}>
                 <ProjectPreview slug={project.path} />
-                <div className="supporting-project-copy" data-reveal>
+                <div className="supporting-project-copy" data-landing-reveal>
                   <p className="project-number">
                     0{index + 5} / {project.name}
                   </p>
@@ -225,7 +225,7 @@ export default function PortfolioLanding() {
       </main>
       <footer className="contact-section" id="contact">
         <div className="site-container">
-          <div className="contact-top" data-reveal>
+          <div className="contact-top" data-landing-reveal>
             <div>
               <span className="eyebrow">
                 Good things start with a conversation
@@ -245,7 +245,7 @@ export default function PortfolioLanding() {
               </span>
             </a>
           </div>
-          <div className="footer-bottom" data-reveal>
+          <div className="footer-bottom" data-landing-reveal>
             <span>
               © {new Date().getUTCFullYear()}{" "}
               <span className="person-name">Anusha Ramachandran</span>
