@@ -22,8 +22,9 @@ const projects = {
   crusoe: {
     matte: '141817',
     shots: [
-      clip('crusoe/usage-cost-highlights-screen-only.mp4', 0.15, 2.6, '1280:668:0:0'),
-      clip('crusoe/usage-cost-highlights-screen-only.mp4', 4.1, 3.15, '1280:668:0:0'),
+      // Let visitors read the totals, then show the click that opens the charge details.
+      { ...clip('crusoe/usage-cost-highlights-screen-only.mp4', 0.15, 2.6, '1280:668:0:0'), motionFrames: 1 },
+      { ...clip('crusoe/usage-cost-highlights-screen-only.mp4', 4.38, 3.15, '1280:668:0:0'), motionFrames: 20 },
     ],
   },
   nexus: {
@@ -146,6 +147,9 @@ function normalize(shot, matte) {
   if (shot.start === undefined) {
     // Use a high-resolution canvas so the slow camera push moves smoothly.
     move = `scale=${width * 3}:${height * 3},zoompan=z='1+0.028*(1-cos(PI*on/${frames}))/2':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=${frames}:s=${width}x${height}:fps=${fps}`
+  }
+  if (shot.motionFrames !== undefined) {
+    move += `,trim=end_frame=${shot.motionFrames},tpad=stop_mode=clone:stop=${frames - shot.motionFrames}`
   }
   return `[0:v]${crop}${fit},${move},setsar=1,format=yuv420p[out]`
 }
