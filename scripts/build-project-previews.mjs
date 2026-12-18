@@ -25,6 +25,7 @@ const projects = {
       // Let visitors read the totals, then show the click that opens the charge details.
       { ...clip('crusoe/usage-cost-highlights-screen-only.mp4', 0.15, 2.6, '1280:668:0:0'), motionFrames: 1 },
       { ...clip('crusoe/usage-cost-highlights-screen-only.mp4', 4.38, 3.15, '1280:668:0:0'), motionFrames: 20 },
+      still('images/crusoe/final-instances-empty.png', 2.45),
     ],
   },
   nexus: {

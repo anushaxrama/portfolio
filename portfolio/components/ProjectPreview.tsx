@@ -6,7 +6,7 @@ import { PortfolioImage } from './PortfolioImage'
 import { caseStudyProjects, type CaseStudySlug } from './caseStudyProjects'
 
 const previewDescriptions: Record<CaseStudySlug, string> = {
-  crusoe: 'Crusoe billing prototype showing spend and a drill down into product charges',
+  crusoe: 'Crusoe billing prototype, product charge details, and final Instances empty-state design',
   nexus: 'Nexus workspace, study tools, and model integrations shown in design captures',
   neuranote: 'NeuraNote landing page, saved notes, concept map, and review',
   trace: 'Trace evidence library, insights, and linked decisions shown in workspace captures',

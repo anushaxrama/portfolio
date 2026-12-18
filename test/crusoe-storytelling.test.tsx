@@ -10,12 +10,10 @@ vi.mock('@/portfolio/compat', () => ({ Link: (props: Record<string, unknown>) =>
 beforeEach(() => { window.history.replaceState({}, '', '/case-study/crusoe/'); vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} }) })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 describe('Crusoe evidence and claim integrity', () => {
-  it('leads with the original problem and distinguishes the initial design from proposed V2', () => {
+  it('keeps the original problem and initial design distinct from proposed V2', () => {
     const { container } = render(<CrusoeCaseStudy />)
     fireEvent.click(screen.getByRole('button', { name: 'Read project 02: Empty-state system' }))
     const panel = screen.getByRole('tabpanel', { name: 'Empty-state system project' })
-    const images = [...panel.querySelectorAll('img')].map(image => image.getAttribute('src'))
-    expect(images.indexOf('/images/crusoe/current-resource-empty.png')).toBeLessThan(images.indexOf('/images/crusoe/final-instances-empty.png'))
     const comparison = within(panel).getByRole('group', { name: 'Instances before and final V1 design' })
     expect(within(comparison).getAllByRole('img').map(img => img.getAttribute('src'))).toEqual(['/images/crusoe/current-resource-empty.png', '/images/crusoe/final-instances-empty.png'])
     expect(comparison).toHaveTextContent('After · Final V1 design')

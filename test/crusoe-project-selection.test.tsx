@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import CrusoeCaseStudy from '@/portfolio/pages/case-study-crusoe'
 
@@ -34,7 +34,10 @@ describe('Crusoe project selection', () => {
     const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView')
     window.history.replaceState({}, '', '/case-study/crusoe/#empty-state-system')
     render(<CrusoeCaseStudy />)
-    expect(screen.getByRole('tabpanel', { name: 'Empty-state system project' })).toBeInTheDocument()
+    const panel = screen.getByRole('tabpanel', { name: 'Empty-state system project' })
+    const preview = within(panel).getByRole('link', { name: 'Open the final Instances empty-state design at full size' })
+    expect(preview).toHaveAttribute('href', '/images/crusoe/final-instances-empty.png')
+    expect(within(preview).getByRole('img')).toHaveAttribute('src', '/images/crusoe/final-instances-empty.png')
     await waitFor(() => expect(scroll).toHaveBeenCalledWith({ behavior: 'instant', block: 'start' }))
     cleanup()
     window.history.replaceState({}, '', '/case-study/crusoe/#crusoe-empty-synthesis')

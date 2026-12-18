@@ -3,15 +3,27 @@
 import { PortfolioImage } from './PortfolioImage'
 import { CrusoeV2ResourceExplorer, CrusoeV2BannerGallery } from './CrusoeEmptyStateV2'
 
+const instancesDesign = '/images/crusoe/final-instances-empty.png'
+
 const Screenshot = ({ src, alt, label }: { src: string; alt: string; label: string }) => <figure className="refined-figure"><a href={src} target="_blank" rel="noreferrer"><PortfolioImage src={src} alt={alt} loading="lazy" /></a><figcaption>{label} <span aria-hidden="true">↗</span></figcaption></figure>
 
 export default function CrusoeFocusedStory() {
   return <section id="crusoe-panel-empty-state-system" role="tabpanel" aria-label="Empty-state system project" className="crusoe-case-section crusoe-project-panel refined-story crusoe-focused-story">
-    <header className="refined-heading"><p className="refined-kicker">Project 02 / Console empty states</p><h2>A first step for customers starting with nothing.</h2><p>Before a customer creates their first cloud resource, there is no data to show. I redesigned that moment to explain the resource, offer a useful action, and keep help within reach.</p></header>
+    <div className="crusoe-section-label"><span>Project 02</span><strong>Console empty states</strong></div>
+    <header className="crusoe-project-heading crusoe-project-heading-visual">
+      <h2>A first step for customers starting with nothing.</h2>
+      <p>Before a customer creates their first cloud resource, there is no data to show. I redesigned that moment to explain the resource, offer a useful action, and keep help within reach.</p>
+      <figure className="crusoe-opening-preview">
+        <a href={instancesDesign} target="_blank" rel="noreferrer" aria-label="Open the final Instances empty-state design at full size">
+          <PortfolioImage src={instancesDesign} alt="Final Instances empty state with a description, Create Instance button, and documentation link" width={838} height={768} sizes="(max-width: 900px) 90vw, 440px" loading="eager" />
+        </a>
+        <figcaption>Final V1 design · Instances <span aria-hidden="true">↗</span></figcaption>
+      </figure>
+    </header>
     <dl className="refined-facts"><div><dt>My responsibility</dt><dd>Audit, synthesis, interaction design, product variants, and handoff.</dd></div><div><dt>Partners</dt><dd>Design, product, engineering, brand, and writing.</dd></div><div><dt>Delivery</dt><dd>V1 guidance pattern and V2 setup, banner, and recovery designs for the next cycle.</dd></div></dl>
 
     <section className="refined-chapter" id="crusoe-clean-problem-title-section" aria-labelledby="crusoe-clean-problem-title-section-heading"><div className="refined-heading"><p className="refined-kicker">01 / Understand</p><h3 id="crusoe-clean-problem-title-section-heading">A create button assumed the customer was ready.</h3><p>The original Instances page named what was missing. It gave little explanation of what an instance does or where a first-time customer could learn more.</p></div>
-      <div className="crusoe-version-comparison" role="group" aria-label="Instances before and final V1 design"><Screenshot src="/images/crusoe/current-resource-empty.png" alt="Before: original Instances page with an empty table, No instances message, and Create Instance buttons" label="Before · Existing Instances page" /><Screenshot src="/images/crusoe/final-instances-empty.png" alt="After: final V1 Instances design with a resource explanation, primary create action, and documentation" label="After · Final V1 design" /></div>
+      <div className="crusoe-version-comparison" role="group" aria-label="Instances before and final V1 design"><Screenshot src="/images/crusoe/current-resource-empty.png" alt="Before: original Instances page with an empty table, No instances message, and Create Instance buttons" label="Before · Existing Instances page" /><Screenshot src={instancesDesign} alt="After: final V1 Instances design with a resource explanation, primary create action, and documentation" label="After · Final V1 design" /></div>
       <div className="refined-note"><strong>Research question</strong><p>Was this an isolated screen, or a repeated gap in the first-run experience?</p></div>
       <p>I reviewed first-run pages, tables, charts, dropdowns, and modals, followed a fresh account through setup, and compared how other cloud products introduce unfamiliar resources. This was an interface audit and workflow review; it was not a controlled customer study.</p>
       <details className="refined-details"><summary>See the research synthesis</summary><Screenshot src="/images/crusoe/figjam-research-synthesis.png" alt="FigJam audit notes organizing gaps in resource explanations, next actions, and setup requirements" label="Research artifact · First-run audit synthesis" /></details>
@@ -29,7 +41,7 @@ export default function CrusoeFocusedStory() {
     </section>
 
     <section className="refined-chapter" id="crusoe-clean-design-title-section" aria-labelledby="crusoe-clean-design-title-section-heading"><div className="refined-heading"><p className="refined-kicker">04 / Design the reusable pattern</p><h3 id="crusoe-clean-design-title-section-heading">Reuse the hierarchy. Keep the product-specific explanation.</h3><p>The recurring gap was orientation. I made the resource explanation, primary action, and documentation a consistent pattern, then adapted the wording and illustration for each product.</p></div>
-      <div className="refined-split"><Screenshot src="/images/crusoe/final-instances-empty.png" alt="After: V1 Instances empty state with resource explanation, one create action, and documentation" label="After · Designed V1 guidance pattern" /><div className="refined-decisions"><article><span>01</span><h4>Explain before asking.</h4><p>A short description establishes what the resource is for before asking someone to create it.</p></article><article><span>02</span><h4>Give the action priority.</h4><p>One primary action keeps the next step visible. Documentation supports customers who need more context.</p></article><article><span>03</span><h4>Make consistency adaptable.</h4><p>The structure stays familiar across products; the explanation and requirements stay specific.</p></article></div></div>
+      <div className="refined-split"><Screenshot src={instancesDesign} alt="After: V1 Instances empty state with resource explanation, one create action, and documentation" label="After · Designed V1 guidance pattern" /><div className="refined-decisions"><article><span>01</span><h4>Explain before asking.</h4><p>A short description establishes what the resource is for before asking someone to create it.</p></article><article><span>02</span><h4>Give the action priority.</h4><p>One primary action keeps the next step visible. Documentation supports customers who need more context.</p></article><article><span>03</span><h4>Make consistency adaptable.</h4><p>The structure stays familiar across products; the explanation and requirements stay specific.</p></article></div></div>
       <p><strong>The tradeoff:</strong> a detailed setup checklist could answer more questions, but would also add content and configuration logic to a simple first encounter. I kept the first-release pattern focused and designed the richer setup and resource-state guidance as V2 for the next cycle.</p>
     </section>
 
