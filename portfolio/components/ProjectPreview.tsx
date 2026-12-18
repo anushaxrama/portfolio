@@ -22,24 +22,14 @@ const previewDescriptions: Record<CaseStudySlug, string> = {
   'diabetes-readmission': 'Diabetes Readmission Explorer capture comparing model scores against a baseline',
 }
 
-type PlaybackIntent = 'auto' | 'play' | 'pause'
-
-function playPreview(video: HTMLVideoElement, source: string) {
-  if (!video.getAttribute('src')) video.src = source
-  // Autoplay policies can reject the first attempt. The poster and play button remain available.
-  void video.play().catch(() => {})
-}
-
 export function ProjectPreview({ slug, children }: { slug: CaseStudySlug; children?: ReactNode }) {
   const project = caseStudyProjects[slug]
   const inCollection = children !== undefined
   const stage = useRef<HTMLSpanElement>(null)
   const video = useRef<HTMLVideoElement>(null)
-  const [visibility, setVisibility] = useState({ visible: false, mostlyVisible: false })
+  const [inView, setInView] = useState(false)
   const [reduced, setReduced] = useState(true)
   const [documentVisible, setDocumentVisible] = useState(true)
-  const [intent, setIntent] = useState<PlaybackIntent>('auto')
-  const [playing, setPlaying] = useState(false)
   const [hasFrame, setHasFrame] = useState(false)
   const [failed, setFailed] = useState(false)
   const source = `/project-previews/${slug}.mp4`
@@ -55,19 +45,12 @@ export function ProjectPreview({ slug, children }: { slug: CaseStudySlug; childr
     preference.addEventListener('change', updateMotion)
     document.addEventListener('visibilitychange', updateDocument)
 
-    let observer: IntersectionObserver | undefined
-    if (typeof IntersectionObserver === 'function') {
-      observer = new IntersectionObserver(([entry]) => {
-        setVisibility({
-          visible: entry.isIntersecting,
-          mostlyVisible: entry.intersectionRatio >= 0.55,
-        })
-      }, { threshold: [0, 0.55] })
-      observer.observe(element)
-    } else {
-      // Keep explicit play available when viewport observation is unavailable.
-      setVisibility({ visible: true, mostlyVisible: false })
-    }
+    const observer = typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(([entry]) => {
+        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.55)
+      }, { threshold: 0.55 })
+      : undefined
+    observer?.observe(element)
 
     return () => {
       observer?.disconnect()
@@ -79,29 +62,16 @@ export function ProjectPreview({ slug, children }: { slug: CaseStudySlug; childr
   useEffect(() => {
     const element = video.current
     if (!element) return
-    const automatic = intent === 'auto' && !inCollection && !reduced && visibility.mostlyVisible
-    const requested = intent === 'play' && visibility.visible
-    if (documentVisible && !failed && (automatic || requested)) {
-      playPreview(element, source)
+    if (inView && documentVisible && !reduced && !failed) {
+      if (!element.getAttribute('src')) element.src = source
+      // Keep the poster visible if the browser blocks autoplay.
+      void element.play().catch(() => {})
     } else if (!element.paused) {
       element.pause()
     }
-  }, [documentVisible, failed, inCollection, intent, reduced, source, visibility])
+  }, [documentVisible, failed, inView, reduced, source])
 
-  function toggle() {
-    const element = video.current
-    if (!element) return
-    if (!element.paused) {
-      setIntent('pause')
-      element.pause()
-    } else {
-      setIntent('play')
-      // Keep the user gesture associated with playback on mobile.
-      playPreview(element, source)
-    }
-  }
-
-  const showVideo = hasFrame && !failed && (!reduced || intent !== 'auto')
+  const showVideo = hasFrame && !failed && !reduced
 
   return (
     <div
@@ -132,25 +102,12 @@ export function ProjectPreview({ slug, children }: { slug: CaseStudySlug; childr
             loop
             preload="none"
             aria-hidden="true"
-            onPlaying={() => { setPlaying(true); setHasFrame(true) }}
-            onPause={() => setPlaying(false)}
-            onError={() => { setPlaying(false); setFailed(true) }}
+            onPlaying={() => setHasFrame(true)}
+            onError={() => setFailed(true)}
           />
         </span>
         {children}
       </Link>
-      {!failed && (
-        <button
-          className="project-preview-control"
-          type="button"
-          onClick={toggle}
-          aria-label={`${playing ? 'Pause' : 'Play'} ${project.name} preview`}
-        >
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            {playing ? <path d="M4 3h3v10H4zm5 0h3v10H9z" /> : <path d="M5 2.5 13 8l-8 5.5z" />}
-          </svg>
-        </button>
-      )}
     </div>
   )
 }

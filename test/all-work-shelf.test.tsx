@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import AllWorkShelf from '@/portfolio/components/AllWorkShelf'
-import { caseStudyOrder, caseStudyProjects } from '@/portfolio/components/caseStudyProjects'
+import { caseStudyOrder } from '@/portfolio/components/caseStudyProjects'
 import { dataProjectSlugs } from '@/portfolio/components/dataProjects'
 
 vi.mock('@/portfolio/compat', () => ({ Link: (props: ComponentProps<'a'>) => <a {...props} /> }))
@@ -14,12 +14,13 @@ describe('All work collection', () => {
     render(<AllWorkShelf />)
     const collection = screen.getByRole('list', { name: 'All project case studies' })
     expect(within(collection).getAllByRole('link')).toHaveLength(caseStudyOrder.length)
+    expect(within(collection).queryByRole('button')).not.toBeInTheDocument()
     for (const slug of caseStudyOrder) {
       expect(collection.querySelector(`a[href="/case-study/${slug}/"]`)).not.toBeNull()
       expect(existsSync(`app/case-study/${slug}/page.tsx`)).toBe(true)
       expect(existsSync(`public/project-previews/${slug}.webp`)).toBe(true)
       expect(existsSync(`public/project-previews/${slug}.mp4`)).toBe(true)
-      expect(within(collection).getByRole('button', { name: `Play ${caseStudyProjects[slug].name} preview`, exact: true })).toBeInTheDocument()
+      expect(collection.querySelector(`a[href="/case-study/${slug}/"] video`)).toHaveAttribute('loop')
     }
   })
   it('lets visitors isolate the five data projects and return to the complete collection', () => {

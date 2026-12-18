@@ -49,7 +49,8 @@ describe('Featured portfolio projects', () => {
     const preview = screen.getByLabelText('HABITat project preview')
     expect(within(preview).getAllByRole('img')).toHaveLength(1)
     expect(within(preview).getByRole('img', { name: /Two centered HABITat phone mockups/ })).toHaveAttribute('src', '/project-previews/habitat.webp')
-    expect(within(preview).getByRole('button', { name: 'Play HABITat preview' })).toBeInTheDocument()
+    expect(preview.querySelector('video')).toHaveAttribute('loop')
+    expect(within(preview).queryByRole('button')).not.toBeInTheDocument()
     expect(within(preview).getByRole('link', { name: 'View HABITat case study' })).toHaveAttribute('href', '/case-study/habitat/')
   })
 
